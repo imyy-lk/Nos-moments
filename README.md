@@ -15,7 +15,26 @@ Quatre rubriques :
 
 En plus : un cœur par personne (« Vous deux » quand vous en avez envie tous les deux), le dé « On fait quoi ? », les notes après coup, le thème sombre, et la reprise automatique de l'ancienne liste `restos-v1`.
 
-> **Fnac Spectacles et AlloCiné n'ont pas d'API publique.** Pour Fnac : on colle le lien de l'événement (le titre est extrait du lien) et chaque sortie a un bouton « Chercher sur Fnac Spectacles ». Pour AlloCiné : les données viennent de TMDB et chaque film a un lien « AlloCiné & séances ».
+## Données automatiques (sans clé dans le site)
+
+Chaque nuit, GitHub Actions lance deux scripts Python et enregistre leurs résultats dans `data/` ; le site lit ces fichiers.
+
+| Script | Source | Ce que ça donne |
+|---|---|---|
+| `scripts/allocine.py` | AlloCiné | Films à l'affiche, sorties de la semaine, films attendus, **séances de vos cinémas** (VO/VF). Dans la fiche d'un film, un horaire touché = planifié dans Tout droit. |
+| `scripts/sorties.py` | « Que faire à Paris » (open data Ville de Paris) + Ticketmaster | Concerts, expos, théâtre, humour, sport, gratuit, ce week-end… |
+
+**Première fois :**
+1. Mettre le dossier entier dans le dépôt (avec `.github/`, `scripts/`, `data/`).
+2. Dans `scripts/config.json`, mettre vos cinémas. L'identifiant est dans l'adresse de la page du cinéma sur AlloCiné (`…csalle=C0159.html` → `C0159`).
+3. Onglet **Actions** du dépôt → « Données (AlloCiné + sorties) » → **Run workflow**. Ensuite, c'est automatique chaque nuit.
+4. Facultatif : Settings → Secrets and variables → Actions → nouveau secret `TM_API_KEY` (clé gratuite sur developer.ticketmaster.com) pour ajouter les concerts Ticketmaster. La clé reste chez GitHub, jamais dans le site.
+
+**Pourquoi pas de script Ticketmaster.fr ni TripAdvisor ?** Les deux sites bloquent les requêtes automatiques (Ticketmaster.fr répond `403 dynamic_block`, TripAdvisor utilise DataDome). Ticketmaster passe donc par son API officielle, et TripAdvisor par le bouton ci-dessous.
+
+## Ajout en un clic : le bouton « + Nos moments »
+
+Réglages → « Ajout en un clic » → glisser le bouton dans la barre de favoris. Sur une fiche **TripAdvisor, Ticketmaster, Fnac Spectacles ou AlloCiné**, un clic l'ajoute au site avec photo, note, nombre d'avis, cuisine, prix, adresse, GPS ou date. C'est votre navigateur qui lit la page (les infos structurées que ces sites publient), donc rien n'est bloqué.
 
 ## Mise en ligne
 
@@ -23,7 +42,9 @@ En plus : un cœur par personne (« Vous deux » quand vous en avez envie tous l
 2. Ouvrir le site → ⚙️ Réglages → coller les clés (elles restent **dans le navigateur**, jamais dans le dépôt public).
 3. Bouton « Copier le lien d'invitation » → l'envoyer à l'autre : son téléphone est configuré en un clic.
 
-## Les clés (toutes gratuites)
+## Les clés (facultatives)
+
+Le site fonctionne sans aucune clé grâce aux données automatiques et au bouton « + Nos moments ». Les clés ci-dessous restent possibles pour la recherche en direct.
 
 - **TMDB** : themoviedb.org → compte → Paramètres → API → « Clé d'API » (ou jeton de lecture v4).
 - **Ticketmaster** : developer.ticketmaster.com → My Apps → *Consumer Key*.

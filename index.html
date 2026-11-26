@@ -358,6 +358,15 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
 .sh{font:300 24px/1.1 var(--serif);margin:30px 0 0}
 .status{font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute);margin-left:6px}
 .status.ok{background:rgba(127,216,164,.15);color:#7FD8A4}
+.seances{margin-top:18px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.seances h4{margin:0 0 10px;font:400 20px/1.2 var(--serif)}
+.sday{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+.sday:first-of-type{border-top:0}
+.sd{font-size:13.5px;color:var(--ink-2);padding-top:6px}
+.slist{display:flex;flex-wrap:wrap;gap:6px}
+.st{border:1px solid var(--edge);background:var(--glass);border-radius:99px;padding:5px 11px;font-size:13.5px;font-weight:500;color:var(--ink);display:inline-flex;gap:6px;align-items:baseline;transition:background .2s}
+.st small{font-size:11px;color:var(--mute);font-weight:400}
+.st:hover{background:#F8F2EA;color:#22170f}.st:hover small{color:#6b5a4c}
 .dice{text-align:center;padding:10px 0 6px}
 .dice .slot{height:150px;display:grid;place-items:center;overflow:hidden}
 .dice .slot b{font:300 clamp(32px,6vw,52px)/1.05 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.02em}
@@ -572,6 +581,7 @@ const DB = {
 /* ───────── State ───────── */
 const now0 = new Date();
 const S = {
+  data: { cine: null, sorties: null },
   items: [],
   set: { ...DEFAULT_SET },
   meta: { dirty: [], srv: 0 },
@@ -807,6 +817,7 @@ function card(it, i = 0) {
   } else if (it.kind === 'sortie') {
     cls = 'wide';
     if (it.date) { const d = fromIso(it.date); extra += `<div class="datebox"><small>${esc(fmt(it.date, { month: 'short' }).replace('.', ''))}</small><b>${d.getDate()}</b></div>`; }
+    else if (it.until) extra += `<span class="badge bl">Jusqu’au ${esc(fmt(it.until, { day: 'numeric', month: 'short' }))}</span>`;
     meta = `${it.genre ? `<span class="k">${esc(it.genre)}</span>` : ''}${it.venue || it.city ? `<span>${ic('pin')}${esc([it.venue, it.city].filter(Boolean).join(' · '))}</span>` : ''}${it.time ? `<span>${ic('clock')}${esc(it.time)}</span>` : ''}`;
   } else {
     cls = 'poster';
@@ -829,6 +840,7 @@ function discCard(d, kind, i, cls = '') {
   const added = dupe(d.source, d.extId);
   let extra = '';
   if (kind === 'sortie' && d.date) { const x = fromIso(d.date); extra = `<div class="datebox"><small>${esc(fmt(d.date, { month: 'short' }).replace('.', ''))}</small><b>${x.getDate()}</b></div>`; }
+  else if (kind === 'sortie' && d.until) extra = `<span class="badge bl">Jusqu’au ${esc(fmt(d.until, { day: 'numeric', month: 'short' }))}</span>`;
   if (kind === 'film' && d.vote) extra = `<span class="badge tl">${ic('star')}${(d.vote / 2).toFixed(1).replace('.', ',')}</span>`;
   const meta = kind === 'film' ? `${d.date ? `<span class="${d.date > todayIso() ? 'k' : ''}">${d.date > todayIso() ? 'Le ' + esc(fmt(d.date, { day: 'numeric', month: 'short' })) : 'En salle'}</span>` : ''}${d.genre ? `<span>${esc(d.genre.split(',')[0])}</span>` : ''}`
     : `${d.genre ? `<span class="k">${esc(d.genre)}</span>` : ''}<span>${esc([d.venue, d.city].filter(Boolean).join(' · '))}</span>${d.price ? `<span>${esc(d.price)}</span>` : ''}`;
@@ -888,29 +900,73 @@ function viewResto(v) {
   if (S.list.resto.view === 'map') drawMap();
 }
 
+/* ───────── Données du script nocturne (data/*.json) ───────── */
+async function loadData() {
+  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [cine, sorties] = await Promise.all([get('data/cine.json'), get('data/sorties.json')]);
+  S.data = { cine: cine && (cine.affiche || []).length ? cine : null, sorties: sorties && (sorties.events || []).length ? sorties : null };
+}
+const filmsOK = () => !!(S.data?.cine || hasKey('tmdb'));
+const sortiesOK = () => !!(S.data?.sorties || hasKey('tm'));
+function acFilm(f) {
+  return { kind: 'film', source: 'allocine', extId: String(f.id), title: f.title, image: f.poster || '', backdrop: '', date: f.date || '', genre: f.genres || '',
+    desc: f.synopsis || '', vote: f.spectators ? f.spectators * 2 : f.press ? f.press * 2 : 0, popularity: 0, runtime: f.runtime || 0, director: f.director || '', cast: f.cast || '', url: f.url || '' };
+}
+function dataSortie(e) {
+  const t = todayIso();
+  return { kind: 'sortie', source: e.source, extId: e.id, title: e.title, image: e.image || '', url: e.url || '', date: e.date >= t ? e.date : '', time: e.date >= t ? e.time || '' : '',
+    until: e.until || '', venue: e.venue || '', city: e.city || '', address: e.address || '', lat: e.lat || null, lng: e.lng || null, genre: e.genre || '', price: e.price || '', desc: e.desc || '' };
+}
+function seancesFor(it) {
+  const c = S.data?.cine; if (!c || it.kind !== 'film') return [];
+  let id = it.source === 'allocine' ? it.extId : (c.affiche.find(f => norm(f.title) === norm(it.title))?.id);
+  const n = new Date(Date.now() - 15 * 60e3); const now = `${iso(n)}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
+  return (c.seances?.[id] || []).filter(s => s.start >= now);
+}
+const SRC_LABEL = { ticketmaster: 'Ticketmaster', paris: 'Que faire à Paris', tripadvisor: 'TripAdvisor', tmdb: 'TMDB', fnac: 'Fnac Spectacles', allocine: 'AlloCiné', thefork: 'TheFork' };
+
 /* ───────── Vue Sorties ───────── */
 function viewSortie(v) {
-  const d = S.disc.sortie;
-  const res = d.res;
+  const d = S.disc.sortie; const res = d.res; const local = !!S.data?.sorties;
+  const chips = local ? [...SORTIE_CHIPS, { id: 'expo', label: 'Expos' }, { id: 'free', label: 'Gratuit' }] : SORTIE_CHIPS;
   v.innerHTML = `
     <section class="sec">
-      <div class="sec-h"><div><h2>Idées de sorties</h2><p>Concerts, spectacles, humour, sport… en direct de Ticketmaster${S.set.city ? ` à <b>${esc(S.set.city)}</b>` : ''}. Un clic sur <b>+</b> et c'est dans notre liste.</p></div></div>
-      ${hasKey('tm') ? `
+      <div class="sec-h"><div><h2>Idées de sorties</h2><p>${local
+        ? `Concerts, expos, théâtre, humour, sport à <b>${esc(S.data.sorties.ville || 'Paris')}</b>, d’après l’agenda de la Ville de Paris${S.data.sorties.events.some(e => e.source === 'ticketmaster') ? ' et Ticketmaster' : ''}. Mis à jour ${esc(fmtDay((S.data.sorties.updated || '').slice(0, 10)) || 'chaque nuit')}.`
+        : `Concerts, spectacles, humour, sport… en direct de Ticketmaster${S.set.city ? ` à <b>${esc(S.set.city)}</b>` : ''}.`} Un clic sur <b>+</b> et c'est dans notre liste.</p></div></div>
+      ${sortiesOK() ? `
         <div class="row" style="margin-bottom:12px">
           <label class="field">${ic('search')}<span class="sr">Chercher un événement</span><input data-in="tmq" value="${esc(d.q)}" placeholder="Un artiste, un spectacle, une salle…"></label>
-          <label class="field" style="flex:0 1 190px">${ic('pin')}<span class="sr">Ville</span><input data-in="city" value="${esc(S.set.city)}" placeholder="Ville (vide = toute la France)"></label>
+          ${local ? '' : `<label class="field" style="flex:0 1 190px">${ic('pin')}<span class="sr">Ville</span><input data-in="city" value="${esc(S.set.city)}" placeholder="Ville (vide = toute la France)"></label>`}
         </div>
-        <div class="chips" role="group" aria-label="Filtres">${SORTIE_CHIPS.map(c => `<button class="chip" data-act="chip" data-v="${c.id}" aria-pressed="${d.chip === c.id}">${c.label}</button>`).join('')}</div>
+        <div class="chips" role="group" aria-label="Filtres">${chips.map(c => `<button class="chip" data-act="chip" data-v="${c.id}" aria-pressed="${d.chip === c.id}">${c.label}</button>`).join('')}</div>
         <div class="rail-wrap" style="margin-top:12px">${railNav('sRail')}<div class="rail wide" id="sRail">${d.loading || !res ? skels(5, 'wide') : res.length ? res.map((x, i) => discCard(x, 'sortie', i, 'wide')).join('') : `<div class="empty" style="min-width:280px">Aucun événement trouvé.</div>`}</div></div>
         ${d.err ? `<p class="err">${esc(d.err)}</p>` : ''}
-        <p class="help">Vu sur Fnac Spectacles ? Colle simplement le lien avec « Coller un lien ».</p>`
-      : setupBox('sortie', `<b>Ticketmaster n'est pas encore branché.</b> La clé est gratuite. En attendant, colle un lien Fnac Spectacles, Ticketmaster, Shotgun… le titre est extrait automatiquement.`)}
+        <p class="help">Vu sur Fnac Spectacles ou ticketmaster.fr ? Le bouton « + Nos moments » de vos favoris l’ajoute en un clic (voir les réglages).</p>`
+      : setupBox('sortie', `<b>Les idées de sorties arrivent avec le script nocturne.</b> Lancez une première fois « Données » dans l’onglet Actions du dépôt GitHub. En attendant, collez un lien Fnac Spectacles ou Ticketmaster.`)}
     </section>
     ${listSection('sortie')}`;
-  if (hasKey('tm') && !res && !d.loading) loadSorties();
+  if (sortiesOK() && !res && !d.loading) loadSorties();
 }
+function weekend() { const now = new Date(); const dow = now.getDay(); const fri = addDays(now, dow === 0 ? -2 : dow === 6 ? -1 : 5 - dow); return [iso(fri), iso(addDays(fri, 2))]; }
 async function loadSorties() {
-  const d = S.disc.sortie; d.loading = true; d.err = ''; if (S.tab === 'sortie') viewSortie($('#view'));
+  const d = S.disc.sortie;
+  if (S.data?.sorties) {
+    const t = todayIso(); const q = norm(d.q); const [fri, sun] = weekend();
+    const eom = iso(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0));
+    const cat = { music: 'music', arts: 'arts', comedy: 'comedy', sport: 'sport', family: 'family', expo: 'expo' }[d.chip];
+    let ev = S.data.sorties.events.filter(e => (e.until ? e.until >= t : e.date >= t));
+    if (d.chip === 'we') ev = ev.filter(e => e.date >= fri && e.date <= sun || (e.until && e.date <= sun && e.until >= fri));
+    if (d.chip === 'month') ev = ev.filter(e => e.date <= eom);
+    if (d.chip === 'free') ev = ev.filter(e => e.free);
+    if (cat) ev = ev.filter(e => e.cat === cat);
+    if (q) ev = ev.filter(e => norm([e.title, e.venue, e.genre, e.address].join(' ')).includes(q));
+    if (d.chip === 'we' || d.chip === 'month') ev.sort((a, b) => (a.date || t).localeCompare(b.date || t));
+    d.res = ev.slice(0, 40).map(dataSortie); d.err = ''; d.loading = false;
+    if (S.tab === 'sortie') { viewSortie($('#view')); renderHero(); }
+    return;
+  }
+  d.loading = true; d.err = ''; if (S.tab === 'sortie') viewSortie($('#view'));
   const now = new Date(); const p = { sort: 'relevance,desc', city: S.set.city || undefined, keyword: d.q || undefined, startDateTime: tmStamp(now) };
   const c = SORTIE_CHIPS.find(x => x.id === d.chip);
   if (d.chip === 'we') { const dow = now.getDay(); const fri = addDays(now, dow === 0 ? -2 : (5 - dow + 7) % 7); fri.setHours(17, 0, 0, 0); const sun = addDays(fri, 2); sun.setHours(23, 59, 0, 0); if (fri > now) p.startDateTime = tmStamp(fri); p.endDateTime = tmStamp(sun); p.sort = 'date,asc'; }
@@ -926,26 +982,35 @@ async function loadSorties() {
 
 /* ───────── Vue Ciné ───────── */
 function viewFilm(v) {
-  const d = S.disc.film;
+  const d = S.disc.film; const ac = !!S.data?.cine;
+  const cins = ac ? (S.data.cine.cinemas || []).map(c => c.nom).join(', ') : '';
   v.innerHTML = `
-    ${hasKey('tmdb') ? `
+    ${filmsOK() ? `
     <section class="sec">
-      <div class="sec-h"><div><h2>À l’affiche cette semaine</h2><p>Les films en salle en France, par popularité. Ajoutez-les à la wishlist d'un clic.</p></div></div>
+      <div class="sec-h"><div><h2>À l’affiche cette semaine</h2><p>${ac ? `Les films en salle d’après AlloCiné${cins ? `, avec les séances de ${esc(cins)} dans chaque fiche` : ''}.` : 'Les films en salle en France, par popularité.'} Ajoutez-les à la wishlist d'un clic.</p></div></div>
       <div class="rail-wrap">${railNav('fNow')}<div class="rail" id="fNow">${d.now ? d.now.map((x, i) => discCard(x, 'film', i, 'poster')).join('') : skels(7, 'poster')}</div></div>
     </section>
     <section class="sec">
-      <div class="sec-h"><div><h2>Bientôt au ciné</h2><p>Les prochaines sorties françaises — idéal pour bloquer une date dans Tout droit.</p></div></div>
+      <div class="sec-h"><div><h2>Bientôt au ciné</h2><p>Les prochaines sorties françaises, pour bloquer une date dans Tout droit.</p></div></div>
       <div class="rail-wrap">${railNav('fSoon')}<div class="rail" id="fSoon">${d.soon ? d.soon.map((x, i) => discCard(x, 'film', 1000 + i, 'poster')).join('') : skels(7, 'poster')}</div></div>
       ${d.err ? `<p class="err">${esc(d.err)}</p>` : ''}
-    </section>` : `<section class="sec">${setupBox('film', `<b>Les films à l'affiche ne sont pas encore branchés.</b> AlloCiné n'a pas d'API publique : l'appli utilise TMDB (gratuit, données françaises) et met un lien AlloCiné sur chaque film.`)}</section>`}
+    </section>` : `<section class="sec">${setupBox('film', `<b>Les films à l'affiche arrivent avec le script AlloCiné.</b> Lancez une première fois « Données » dans l’onglet Actions du dépôt GitHub : ensuite tout se met à jour chaque nuit.`)}</section>`}
     ${listSection('film')}`;
-  if (hasKey('tmdb') && !d.now && !d.loading) loadFilms();
+  if (filmsOK() && !d.now && !d.loading) loadFilms();
 }
 async function loadFilms() {
-  const d = S.disc.film; d.loading = true; d.err = '';
+  const d = S.disc.film; const t = todayIso();
+  if (S.data?.cine) {
+    const c = S.data.cine; const withShows = new Set(Object.keys(c.seances || {}));
+    d.now = c.affiche.map(acFilm).sort((a, b) => (withShows.has(b.extId) ? 1 : 0) - (withShows.has(a.extId) ? 1 : 0)).slice(0, 30);
+    const nowIds = new Set(d.now.map(x => x.extId));
+    d.soon = (c.a_venir || []).filter(f => f.date > t && !nowIds.has(String(f.id))).map(acFilm).slice(0, 30);
+    d.err = ''; if (S.tab === 'film') { viewFilm($('#view')); renderHero(); }
+    return;
+  }
+  d.loading = true; d.err = '';
   try {
     const [n, n2, s, s2] = await Promise.all([tmdb('/movie/now_playing', { region: 'FR', page: 1 }), tmdb('/movie/now_playing', { region: 'FR', page: 2 }), tmdb('/movie/upcoming', { region: 'FR', page: 1 }), tmdb('/movie/upcoming', { region: 'FR', page: 2 })]);
-    const t = todayIso();
     d.now = [...n.results, ...n2.results].map(tmdbBasic).sort((a, b) => b.popularity - a.popularity).slice(0, 24);
     const nowIds = new Set(d.now.map(x => x.extId));
     d.soon = [...s.results, ...s2.results].map(tmdbBasic).filter(x => x.date > t && !nowIds.has(x.extId)).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 24);
@@ -1287,6 +1352,47 @@ function renderChrome() {
   setSync(syncReady() ? (S.sync === 'off' ? 'busy' : S.sync) : 'off');
 }
 
+/* ───────── Séances AlloCiné dans les fiches ───────── */
+function seancesHtml(it, ref) {
+  const sts = seancesFor(it); if (!sts.length) return '';
+  const days = {}; sts.forEach(s => (days[s.start.slice(0, 10)] ||= []).push(s));
+  const attrs = ref ? `data-kind="${ref.kind}" data-i="${ref.i}"` : `data-id="${it.id}"`;
+  const cinemas = [...new Set(sts.map(s => s.cinema))];
+  return `<div class="seances"><h4>Séances${cinemas.length === 1 ? ' à ' + esc(cinemas[0]) : ''}</h4>
+    ${Object.entries(days).slice(0, 5).map(([d, list]) => `<div class="sday"><span class="sd">${esc(capFirst(fmtDay(d)))}</span><div class="slist">${list.slice(0, 14).map(s =>
+      `<button class="st" data-act="plan-at" ${attrs} data-d="${d}" data-t="${s.start.slice(11, 16)}" data-c="${esc(s.cinema)}" data-v="${esc(s.version)}" title="Planifier cette séance${cinemas.length > 1 ? ' à ' + esc(s.cinema) : ''}">${s.start.slice(11, 16)}${s.version ? `<small>${esc(s.version)}</small>` : ''}</button>`).join('')}</div></div>`).join('')}
+    <p class="help">Touchez un horaire pour le mettre dans Tout droit.</p></div>`;
+}
+
+/* ───────── Bouton « + Nos moments » (favori) ───────── */
+function bookmarklet() {
+  const app = location.origin + location.pathname;
+  const code = `(()=>{const A=${JSON.stringify(app)};let o;const T=x=>[].concat(x&&x['@type']||[]).join(' ');const W=x=>{if(!x||o)return;if(Array.isArray(x))return x.forEach(W);if(x['@graph'])W(x['@graph']);if(/Restaurant|FoodEstablishment|LocalBusiness|Event|Movie|CafeOrCoffeeShop|BarOrPub/.test(T(x)))o=x};document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{W(JSON.parse(s.textContent))}catch(e){}});o=o||{};const M=p=>(document.querySelector('meta[property="'+p+'"]')||{}).content;const I=x=>!x?'':typeof x=='string'?x:Array.isArray(x)?I(x[0]):x.url||x.contentUrl||'';const L=o.location||{},P=o.address||L.address||{},R=o.aggregateRating||{},G=o.geo||L.geo||{},D=[].concat(o.director||[])[0]||{};const d={t:T(o),n:o.name||M('og:title')||document.title,i:I(o.image)||M('og:image')||'',u:location.href.split('#')[0],s:o.startDate||'',l:L.name||'',a:typeof P=='string'?P:[P.streetAddress,P.postalCode,P.addressLocality].filter(Boolean).join(', '),c:P.addressLocality||'',r:R.ratingValue||'',v:R.reviewCount||R.ratingCount||'',k:[].concat(o.servesCuisine||[]).join(', '),p:o.priceRange||'',g:G.latitude?[G.latitude,G.longitude]:'',x:String(o.description||M('og:description')||'').slice(0,500),du:o.duration||'',ge:[].concat(o.genre||[]).join(', '),dp:o.datePublished||o.dateCreated||'',di:D.name||''};window.open(A+'#add='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(d))))),'_blank')})()`;
+  return 'javascript:' + encodeURIComponent(code);
+}
+function prettyTitle(n) {
+  n = String(n || '').replace(/\s+[-|–]\s+(Tripadvisor|AlloCiné|Ticketmaster|Fnac Spectacles).*$/i, '').trim();
+  return n && n === n.toUpperCase() && /[A-Z]/.test(n) ? n.toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : n;
+}
+function checkAdd() {
+  const m = location.hash.match(/#add=(.+)/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let d; try { d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch { return toast('Ce lien d’ajout est illisible.'); }
+  let host = ''; try { host = new URL(d.u).hostname; } catch {}
+  const t = d.t || '';
+  const kind = /Movie/.test(t) ? 'film' : /Event/.test(t) ? 'sortie' : /Restaurant|Food|LocalBusiness|Cafe|Bar/.test(t) ? 'resto'
+    : /allocine/.test(host) ? 'film' : /ticketmaster|fnac|francebillet|seetickets|shotgun/.test(host) ? 'sortie' : 'resto';
+  const source = /tripadvisor/.test(host) ? 'tripadvisor' : /ticketmaster/.test(host) ? 'ticketmaster' : /fnac|francebillet/.test(host) ? 'fnac' : /allocine/.test(host) ? 'allocine' : /thefork/.test(host) ? 'thefork' : 'lien';
+  const extId = ((d.u || '').match(/-d(\d+)-|cfilm=(\d+)|idmanif\/(\d+)/) || []).slice(1).find(Boolean) || d.u;
+  const ex = dupe(source, extId); if (ex) { toast('Déjà dans notre liste'); S.tab = ex.kind; render(); return openDetail(ex.id); }
+  const me = S.set.me; const it = { id: uid(), kind, source, extId, title: prettyTitle(d.n), image: d.i || '', url: d.u || '', created: Date.now(), addedBy: me || '', likes: me ? { [me]: true } : {} };
+  if (kind === 'resto') Object.assign(it, { cuisine: d.k || '', address: d.a || '', city: d.c || '', rating: +d.r || 0, reviews: +d.v || 0, priceLevel: d.p || '', lat: d.g ? +d.g[0] : null, lng: d.g ? +d.g[1] : null });
+  if (kind === 'sortie') { const tm = (d.s || '').slice(11, 16); Object.assign(it, { date: (d.s || '').slice(0, 10), time: tm && tm !== '00:00' ? tm : '', venue: d.l || '', address: d.a || '', city: d.c || '', desc: d.x || '' }); }
+  if (kind === 'film') { const du = (d.du || '').match(/(\d+)H(\d+)M/i); Object.assign(it, { date: (d.dp || '').slice(0, 10), genre: d.ge || '', desc: d.x || '', runtime: du ? +du[1] * 60 + +du[2] : 0, director: d.di || '' }); }
+  upsert(it, { silent: true }); S.tab = kind; H.view = 'tab'; render();
+  toast(`Ajouté depuis ${SRC_LABEL[source] || host || 'le lien'}`); setTimeout(() => openDetail(it.id), 300);
+}
+
 /* ═════════════ Dialogs ═════════════ */
 const dlg = $('#dlg');
 function openDlg(html, kind = S.tab) { const b = $('#dlgBody'); b.dataset.kind = kind; b.innerHTML = html; if (!dlg.open) dlg.showModal(); b.scrollTop = 0; }
@@ -1312,8 +1418,8 @@ function openDetail(id) {
     if (it.vote) facts.push(['star', `${(it.vote / 2).toFixed(1).replace('.', ',')}/5 TMDB`]); if (it.director) facts.push(['edit', 'De ' + it.director]);
   }
   const links = [];
-  if (it.url) links.push([it.url, { tripadvisor: 'TripAdvisor', ticketmaster: 'Ticketmaster', tmdb: 'TMDB', fnac: 'Fnac Spectacles' }[it.source] || 'Lien', 'ext']);
-  if (it.kind === 'film') links.push([allocine(it.title), 'AlloCiné & séances', 'film']);
+  if (it.url) links.push([it.url, SRC_LABEL[it.source] || 'Lien', 'ext']);
+  if (it.kind === 'film' && !/allocine\./.test(it.url || '')) links.push([allocine(it.title), 'AlloCiné & séances', 'film']);
   if (it.kind === 'sortie' && it.source !== 'fnac') links.push([fnacSearch(it.title), 'Chercher sur Fnac Spectacles', 'ticket']);
   if (it.address || it.lat) links.push([`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.lat && it.lng ? `${it.lat},${it.lng}` : it.title + ' ' + it.address)}`, 'Itinéraire', 'pin']);
   if (it.website) links.push([it.website, 'Site du resto', 'link']);
@@ -1326,6 +1432,7 @@ function openDetail(id) {
       <div class="facts">${facts.map(([i, f]) => `<span class="fact">${ic(i)}${esc(f)}</span>`).join('')}</div>
       ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${it.cast ? `<p class="help">Avec ${esc(it.cast)}</p>` : ''}
       ${it.trailer ? `<div class="trailer" id="trl"><button class="btn hi" style="margin:auto;display:flex;height:100%;width:100%;border-radius:0;background:#000 center/cover;color:#fff;font-size:16px${it.backdrop ? `;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('${esc(it.backdrop)}')` : ''}" data-act="trailer" data-k="${esc(it.trailer)}">${ic('play')}Bande-annonce</button></div>` : ''}
+      ${seancesHtml(it)}
       <div class="links">${links.map(([u, l, i]) => http(u) ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(l)}</a>` : '').join('')}</div>
       <div class="kv" style="margin-top:18px"><div><b>Envie ?</b><small>${both(it) ? 'Vous deux 💛' : 'Chacun clique sur son initiale'}</small></div>${likesHtml(it)}</div>
       <div class="kv"><div><b>Dans Tout droit</b><small>${it.plannedAt ? esc(fmtLong(it.plannedAt)) + (it.plannedTime ? ' à ' + esc(it.plannedTime) : '') : 'Pas encore planifié'}</small></div><button class="btn sm ${it.plannedAt ? 'ghost' : ''}" data-act="plan" data-id="${it.id}">${ic('cal')}${it.plannedAt ? 'Changer' : 'Planifier'}</button></div>
@@ -1352,7 +1459,8 @@ function previewDisc(kind, i) {
       <div class="dhead">${kind === 'film' && d.image ? `<div class="poster-sm" style="background-image:url('${esc(d.image)}')"></div>` : ''}<div><h2 class="dtitle">${esc(d.title)}</h2>
       <div class="meta">${d.date ? `${ic('cal')}${esc(fmtLong(d.date))}${d.time ? ' · ' + esc(d.time) : ''}` : ''}${d.venue ? ` ${ic('pin')}${esc(d.venue)}${d.city ? ', ' + esc(d.city) : ''}` : ''}${d.genre ? ` · <span class="k">${esc(d.genre)}</span>` : ''}</div></div></div>
       ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}
-      <div class="links">${d.url ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}Ticketmaster</a>` : ''}${kind === 'film' ? `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>` : `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>`}</div>
+      ${kind === 'film' ? seancesHtml(d, { kind, i }) : ''}
+      <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>`}</div>
     </div>
     <div class="dlg-f">${added ? `<button class="btn ghost" data-act="open" data-id="${added.id}">Déjà dans notre liste — ouvrir</button>` : `<button class="btn ghost" data-act="disc-add" data-kind="${kind}" data-i="${i}" data-plan="1">${ic('cal')}Ajouter & planifier</button><button class="btn" data-act="disc-add" data-kind="${kind}" data-i="${i}">${ic('plus')}Ajouter à notre liste</button>`}</div>`, kind);
 }
@@ -1365,7 +1473,7 @@ async function addFromDisc(kind, i, plan) {
   toast(`« ${it.title} » ajouté`, 'Voir', () => openDetail(it.id));
   if (dlg.open) closeDlg();
   if (plan) openPlan(it.id);
-  if (kind === 'film') { try { const full = await tmdbFull(d.extId); const cur = getItem(it.id); if (cur && !cur.deleted) patch(it.id, { ...full, id: it.id, created: cur.created, likes: cur.likes, addedBy: cur.addedBy, plannedAt: cur.plannedAt, plannedTime: cur.plannedTime, note: cur.note }); } catch {} }
+  if (kind === 'film' && d.source === 'tmdb' && hasKey('tmdb')) { try { const full = await tmdbFull(d.extId); const cur = getItem(it.id); if (cur && !cur.deleted) patch(it.id, { ...full, id: it.id, created: cur.created, likes: cur.likes, addedBy: cur.addedBy, plannedAt: cur.plannedAt, plannedTime: cur.plannedTime, note: cur.note }); } catch {} }
 }
 
 /* Planifier */
@@ -1448,7 +1556,9 @@ async function handleLink(url) {
   if (p.title) { $('#ft').value = p.title; }
   if (p.city && $('#fa') && !$('#fa').value) $('#fa').value = p.city;
   f.ext = { ...f.ext, source: p.site === 'fnac' ? 'fnac' : p.site === 'allocine' ? 'allocine' : f.ext.source || 'lien', url: p.url };
-  if (p.site === 'tripadvisor' && p.extId && taReady()) await pickResto(p.extId);
+  const acId = (p.url.match(/cfilm=(\d+)/) || [])[1]; const acF = acId && S.data?.cine && [...S.data.cine.affiche, ...(S.data.cine.a_venir || [])].find(f => String(f.id) === acId);
+  if (acF) { const x = acFilm(acF); formState.ext = { ...formState.ext, ...x }; showPicked(x); }
+  else if (p.site === 'tripadvisor' && p.extId && taReady()) await pickResto(p.extId);
   else if (p.site === 'tmdb' && p.extId && hasKey('tmdb')) await pickFilm(p.extId);
   else if (p.title) { $('#ft').dispatchEvent(new Event('input')); }
   else if (p.site === 'allocine') { $('#fs').innerHTML = `<p class="help">Lien AlloCiné enregistré. Tapez le titre du film pour récupérer l’affiche et la date de sortie.</p>`; $('#ft').focus(); }
@@ -1549,6 +1659,11 @@ function openSettings(sec) {
       <div class="row"><input class="input" id="ksp" value="${esc(s.space)}" style="flex:1;font-family:var(--mono);font-size:13px" placeholder="16 caractères minimum"><button class="btn ghost sm" data-act="gen-space">Générer</button></div>
       <div class="row" style="margin-top:14px"><button class="btn soft sm" data-act="invite">${ic('link')}Copier le lien d'invitation</button><button class="btn ghost sm" data-act="sync-test">${ic('cloud')}Tester la synchro</button></div>
       <p class="help">Le lien d'invitation configure l'autre téléphone en un clic (clés + espace). Ne l'envoyez qu'à ${esc(s.names[1] === s.me ? s.names[0] : s.names[1])}.</p>
+
+      <h3 class="sh" id="quick">Ajout en un clic</h3>
+      <p class="help">Glissez ce bouton dans la barre de favoris de votre navigateur. Ensuite, sur une fiche TripAdvisor, Ticketmaster, Fnac Spectacles ou AlloCiné, cliquez dessus : le resto, la sortie ou le film arrive ici avec sa photo, sa note, son adresse et sa date.</p>
+      <div class="row" style="margin-top:10px"><a class="btn hi" href="${esc(bookmarklet())}" onclick="return false" draggable="true" title="À glisser dans vos favoris">${ic('plus')}Nos moments</a><button class="btn ghost sm" data-act="copy-bm">Copier le code</button></div>
+      <p class="help">Sur téléphone : créez un favori n’importe lequel, puis remplacez son adresse par le code copié.</p>
 
       <h3 class="sh">Données</h3>
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="export">${ic('down')}Exporter (.json)</button><button class="btn ghost sm" data-act="import">${ic('up')}Importer</button><button class="btn ghost sm" data-act="ics">${ic('cal')}Calendrier (.ics)</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
@@ -1651,6 +1766,14 @@ document.addEventListener('click', async e => {
     case 'del': closeDlg(); remove(id); break;
     case 'edit': { const it = getItem(id); openForm(it.kind, { ...it }); break; }
     case 'plan': openPlan(id); break;
+    case 'plan-at': {
+      let pid = id;
+      if (!pid) { const d = discItem(el.dataset.kind, el.dataset.i); if (!d) break; const ex = dupe(d.source, d.extId); pid = ex ? ex.id : upsert({ ...d, id: uid(), created: Date.now(), addedBy: S.set.me || '', likes: S.set.me ? { [S.set.me]: true } : {} }, { silent: true }).id; }
+      const it = getItem(pid); const note = [it.note, `Séance ${el.dataset.v || ''} à ${el.dataset.c}`.replace('  ', ' ')].filter(Boolean).join('\n');
+      patch(pid, { plannedAt: el.dataset.d, plannedTime: el.dataset.t, note: it.note && it.note.includes(el.dataset.c) ? it.note : note });
+      if (dlg.open) closeDlg(); toast(`${it.title} : ${fmtDay(el.dataset.d)} à ${el.dataset.t}`, 'Voir', () => { const [y, m] = el.dataset.d.split('-'); S.cal.y = +y; S.cal.m = m - 1; S.cal.sel = el.dataset.d; setTab('cal', true); });
+      break;
+    }
     case 'plan-save': { const d = $('#pd').value; if (!d) return; patch(id, { plannedAt: d, plannedTime: $('#pt').value }); S.cal.sel = d; closeDlg(); toast(`Dans Tout droit : ${fmtDay(d)}`, S.tab === 'cal' ? null : 'Voir', () => { const [y, m] = d.split('-'); S.cal.y = +y; S.cal.m = m - 1; setTab('cal'); }); break; }
     case 'qd': $('#pd').value = el.dataset.d; break;
     case 'unplan': patch(id, { plannedAt: '', plannedTime: '' }); if (dlg.open) closeDlg(); toast('Retiré du calendrier'); break;
@@ -1688,6 +1811,7 @@ document.addEventListener('click', async e => {
     case 'sync-test': readSettingsForm(); syncNow(true); break;
     case 'sync': syncNow(true); break;
     case 'export': exportJson(); break;
+    case 'copy-bm': navigator.clipboard?.writeText(decodeURIComponent(bookmarklet())).then(() => toast('Code copié'), () => prompt('Copiez ce code :', decodeURIComponent(bookmarklet()))); break;
     case 'import': $('#impf').click(); break;
     case 'ics': exportIcs(); break;
   }
@@ -1731,7 +1855,7 @@ document.addEventListener('click', async e => {
   if (!Array.isArray(S.set.names) || S.set.names.length !== 2) S.set.names = [...DEFAULT_SET.names];
   applyTheme();
   try { const t = localStorage.getItem('np-tab'); if (['resto', 'sortie', 'film', 'cal'].includes(t)) S.tab = t; } catch {}
-  await DB.open();
+  await Promise.all([DB.open(), loadData()]);
   S.items = (await DB.get('items')) || [];
   S.meta = { dirty: [], srv: 0, ...((await DB.get('meta')) || {}) };
   /* Migration depuis l'ancienne version (restos-v1) */
@@ -1744,7 +1868,8 @@ document.addEventListener('click', async e => {
     }
   } catch {}
   S.items.sort((a, b) => (b.created || b.ts || 0) - (a.created || a.ts || 0));
-  initHero(); render(); checkJoin(); syncNow();
+  initHero(); render(); checkJoin(); checkAdd(); syncNow();
+  addEventListener('hashchange', () => { checkJoin(); checkAdd(); });
   if (!S.set.me && !location.hash) setTimeout(() => { if (!dlg.open) openDlg(`${dHead('Bienvenue 👋')}<div class="dlg-b"><p class="desc">Qui utilise ce téléphone ? Ça sert aux « envies » (chacun son cœur) et à savoir qui a ajouté quoi.</p><div class="row" style="margin-top:14px">${S.set.names.map(n => `<button class="btn" data-act="me-first" data-n="${esc(n)}">C'est ${esc(n)}</button>`).join('')}</div><p class="help" style="margin-top:16px">Les prénoms se changent dans les réglages.</p></div>`, 'resto'); }, 500);
 })();
 document.addEventListener('click', e => { const b = e.target.closest('[data-act=me-first]'); if (b) { S.set.me = b.dataset.n; saveSet(); closeDlg(); toast(`Salut ${b.dataset.n} !`); } });

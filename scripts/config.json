@@ -1,0 +1,9 @@
+{
+  "cinemas": [
+    { "id": "C0159", "nom": "UGC Ciné Cité Les Halles" }
+  ],
+  "jours_seances": 7,
+  "ville": "Paris",
+  "pages_affiche": 3,
+  "jours_sorties": 60
+}
