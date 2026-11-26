@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nos restos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🍽️%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2F4A3A">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4EF;--card:#FFFFFF;--ink:#1D2A22;--mute:#5E6B62;--line:#D6DCD3;--acc:#B3304A;--accink:#fff;--ok:#2F6B4A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141B17;--card:#1D2822;--ink:#EAF0EA;--mute:#9AA89E;--line:#2E3B33;--acc:#E0647D;--accink:#1A0D11;--ok:#6CC796;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141B17;--card:#1D2822;--ink:#EAF0EA;--mute:#9AA89E;--line:#2E3B33;--acc:#E0647D;--accink:#1A0D11;--ok:#6CC796;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Karla,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Bricolage Grotesque',Georgia,serif;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.bar input{flex:1 1 200px;width:auto}
+.bar select{width:auto}
+button{font:600 15px Karla,sans-serif;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--acc);color:var(--accink)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{font:700 21px/1.15 'Bricolage Grotesque',Georgia,serif;margin:0}
+.cuisine{color:var(--acc);font-weight:600}
+.addr{color:var(--mute);font-size:14px;text-decoration:none}
+.addr:hover{text-decoration:underline}
+.note{font-size:14px;margin:2px 0 0}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px}
+.tag{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;background:none;color:var(--mute)}
+.tag.done{color:var(--ok);border-color:var(--ok)}
+.act button{background:none;color:var(--mute);padding:4px 8px;font-size:14px}
+.empty{padding:40px 10px;text-align:center;color:var(--mute);grid-column:1/-1}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);width:min(480px,94vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.prev{margin-top:8px;max-height:160px;border-radius:10px;display:none}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nos restos</h1>
+  <p class="sub">Les adresses à tester et celles qu’on a adorées.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Rechercher un nom, une cuisine, un quartier" aria-label="Rechercher">
+    <select id="f" aria-label="Filtrer"><option value="">Tous</option><option value="todo">À tester</option><option value="done">Déjà testés</option></select>
+    <button id="add">Ajouter un resto</button>
+    <button id="exp" class="ghost">Exporter</button>
+    <button id="imp" class="ghost">Importer</button>
+    <input type="file" id="impf" accept="application/json" hidden>
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+
+<dialog id="dlg">
+  <h2 id="dt" style="font:700 22px 'Bricolage Grotesque',serif;margin:0 0 4px">Nouveau resto</h2>
+  <label for="n">Nom</label><input id="n" placeholder="Chez Marcel">
+  <label for="c">Type de cuisine</label><input id="c" list="cl" placeholder="Italienne, japonaise, bistrot…">
+  <datalist id="cl"><option>Française</option><option>Italienne</option><option>Japonaise</option><option>Libanaise</option><option>Indienne</option><option>Mexicaine</option><option>Thaï</option><option>Coréenne</option><option>Méditerranéenne</option><option>Burger</option><option>Végétarienne</option></datalist>
+  <label for="a">Adresse</label><input id="a" placeholder="12 rue Paradis, 13001 Marseille">
+  <label for="p">Photo</label><input id="p" type="file" accept="image/*">
+  <img id="prev" class="prev" alt="Aperçu">
+  <label for="t">Notes</label><textarea id="t" rows="3" placeholder="Plat à goûter, réservation, prix…"></textarea>
+  <div class="row"><button class="ghost" id="cancel">Annuler</button><button id="save">Enregistrer</button></div>
+</dialog>
+
+<script>
+const KEY='restos-v1';
+let data=[],editId=null,photo='';
+try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Stockage plein : supprime des photos ou exporte ta liste.')}}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+  const q=$('q').value.toLowerCase(),f=$('f').value;
+  const items=data.filter(r=>(!f||(f==='done')===!!r.done)&&((r.name||'')+(r.cuisine||'')+(r.address||'')+(r.note||'')).toLowerCase().includes(q));
+  $('list').innerHTML=items.length?items.map(r=>`
+  <article class="card">
+    <div class="ph">${r.photo?`<img src="${esc(r.photo)}" alt="${esc(r.name)}">`:'Pas de photo'}</div>
+    <div class="body">
+      <h2>${esc(r.name)}</h2>
+      ${r.cuisine?`<span class="cuisine">${esc(r.cuisine)}</span>`:''}
+      ${r.address?`<a class="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+' '+r.address)}">${esc(r.address)}</a>`:''}
+      ${r.note?`<p class="note">${esc(r.note)}</p>`:''}
+      <div class="meta">
+        <button class="tag ${r.done?'done':''}" data-a="tog" data-id="${esc(r.id)}">${r.done?'Testé ✓':'À tester'}</button>
+        <span class="act"><button data-a="edit" data-id="${esc(r.id)}">Modifier</button><button data-a="del" data-id="${esc(r.id)}">Supprimer</button></span>
+      </div>
+    </div>
+  </article>`).join(''):`<p class="empty">${data.length?'Aucun résultat.':'Aucun resto pour l’instant. Ajoutez votre première adresse.'}</p>`;
+}
+function open(r){
+  editId=r?r.id:null;photo=r?r.photo||'':'';
+  $('dt').textContent=r?'Modifier le resto':'Nouveau resto';
+  $('n').value=r?r.name:'';$('c').value=r?r.cuisine:'';$('a').value=r?r.address:'';$('t').value=r?r.note:'';$('p').value='';
+  $('prev').style.display=photo?'block':'none';$('prev').src=photo;
+  $('dlg').showModal();
+}
+$('add').onclick=()=>open(null);
+$('cancel').onclick=()=>$('dlg').close();
+$('q').oninput=render;$('f').onchange=render;
+$('exp').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download='nos-restos.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const inc=JSON.parse(rd.result);if(!Array.isArray(inc))throw 0;
+      inc.forEach(r=>{const i=data.findIndex(x=>x.id===r.id);if(i<0)data.push(r);else if((r.ts||0)>=(data[i].ts||0))data[i]=r});
+      data.sort((a,b)=>(b.ts||0)-(a.ts||0));persist();render();
+    }catch(err){alert('Ce fichier n’est pas une liste de restos valide.')}
+  };rd.readAsText(file);e.target.value='';
+};
+$('p').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+    const s=Math.min(1,700/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    photo=c.toDataURL('image/jpeg',.7);$('prev').src=photo;$('prev').style.display='block';URL.revokeObjectURL(url);
+  };img.src=url;
+};
+$('save').onclick=()=>{
+  const name=$('n').value.trim();if(!name){$('n').focus();return}
+  const i=data.findIndex(x=>x.id===editId),old=data[i];
+  const r={id:editId||String(Date.now()),name,cuisine:$('c').value.trim(),address:$('a').value.trim(),note:$('t').value.trim(),photo,done:old?!!old.done:false,ts:Date.now()};
+  if(old)data[i]=r;else data.unshift(r);
+  persist();render();$('dlg').close();
+};
+$('list').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=data.findIndex(x=>x.id===b.dataset.id),r=data[i];if(!r)return;
+  if(b.dataset.a==='tog'){r.done=!r.done;r.ts=Date.now();persist();render()}
+  if(b.dataset.a==='edit')open(r);
+  if(b.dataset.a==='del'&&confirm('Supprimer « '+r.name+' » ?')){data.splice(i,1);persist();render()}
+};
+render();
+</script>
+</body>
+</html>
