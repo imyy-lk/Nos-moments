@@ -72,16 +72,23 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .sync::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.3);box-shadow:0 0 0 2px rgba(60,46,38,.9)}
 .sync[data-s=ok]::after{background:#7FD8A4}.sync[data-s=busy]::after{background:var(--brass);animation:pulse 1s infinite}.sync[data-s=err]::after{background:var(--danger)}
 @keyframes pulse{50%{opacity:.3}}
-.cue{position:absolute;z-index:40;left:50%;bottom:4vh;transform:translateX(-50%);display:inline-flex;gap:8px;align-items:center;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);border-radius:99px;padding:9px 16px 9px 18px;font-size:14px;color:var(--ink)}
-.cue svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.hero-cta{position:absolute;z-index:40;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+.cmd-btn{display:inline-flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.34);background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 45%),linear-gradient(var(--tile-hi),var(--tile-hi)),#4c413a;box-shadow:var(--glass-sh);border-radius:99px;padding:12px 14px 12px 20px;font-size:15px;color:var(--ink);min-width:min(440px,70vw);transition:transform .3s var(--spring)}
+.cmd-btn span{flex:1;text-align:left;color:var(--ink-2)}
+.cmd-btn kbd{font:500 12px var(--ui);border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:2px 7px;color:var(--ink-2)}
+.cmd-btn:hover{transform:translateY(-2px)}
+.cue{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);border-radius:99px;color:var(--ink)}
+.cue svg{width:18px;height:18px;transition:transform .3s var(--ease)}
 .cue:hover svg{transform:translateY(3px)}
+#heroEnd{position:absolute;left:0;bottom:120px;width:1px;height:1px}
+.fab{display:none}
 
 #scene{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);height:min(56.25vw,100vh);transform:translate(-50%,-50%);--u:calc(min(100vw,177.78vh) / 100);perspective:calc(var(--u) * 140)}
-#plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--py,0deg)) rotateX(var(--px,0deg))}
+#plane{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:rotateY(var(--py,0deg)) rotateX(var(--px,0deg))}
 #win{position:absolute;left:19.4%;top:20.5%;width:32.4%;height:58%;transform:rotateY(-7deg) rotateZ(-.8deg);transform-origin:0 50%;transform-style:preserve-3d}
 .frame{position:absolute;inset:0;border-radius:calc(var(--u) * 1.45);border:1px solid rgba(255,255,255,.34);background:linear-gradient(165deg,rgba(255,255,255,.16),transparent 35%),var(--frame);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 60px 110px -40px rgba(0,0,0,.75),0 24px 40px -24px rgba(0,0,0,.55)}
 .photo{position:absolute;left:2.6%;right:2.6%;top:3.4%;bottom:3.4%;border-radius:calc(var(--u) * .55);overflow:hidden;background:#2b2019}
-.layer{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background:#2b2019 center/cover no-repeat}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;background:#2b2019 center/cover no-repeat;pointer-events:none;z-index:1}
 .layer.on{opacity:1}
 .layer.noimg[data-k=resto]{background-image:radial-gradient(60% 70% at 30% 35%,rgba(233,162,122,.55),transparent 70%),radial-gradient(80% 60% at 85% 90%,rgba(120,60,30,.7),transparent 70%),linear-gradient(160deg,#4a3022,#22150d)}
 .layer.noimg[data-k=sortie]{background-image:radial-gradient(40% 90% at 70% 0%,rgba(189,178,242,.5),transparent 70%),radial-gradient(30% 80% at 30% 0%,rgba(228,197,142,.35),transparent 70%),linear-gradient(180deg,#2c2440,#160f14)}
@@ -90,13 +97,13 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .layer.item{background:radial-gradient(70% 80% at 35% 50%,#8a7d70,#5c5047 60%,#3f352e)}
 .print{position:absolute;left:5%;top:14%;width:40%;height:68%;border-radius:calc(var(--u) * .45);background:#3b2e25 center/cover no-repeat;box-shadow:0 20px 26px rgba(0,0,0,.45);transform:translateY(6%);transition:transform .8s var(--ease)}
 .layer.item.on .print{transform:none}
-.ov{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,12,8,.55),rgba(18,12,8,.1) 55%,transparent),linear-gradient(0deg,rgba(18,12,8,.35),transparent 45%)}
+.ov{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(18,12,8,.55),rgba(18,12,8,.1) 55%,transparent),linear-gradient(0deg,rgba(18,12,8,.35),transparent 45%)}
 .cap{position:absolute;left:4.5%;bottom:8.5%;right:22%;transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 .cap.out{opacity:0;transform:translateY(10px)}
 .cap small,.side small{display:block;font:500 max(10px,calc(var(--u) * .5))/1.3 var(--ui);font-variant-caps:all-small-caps;letter-spacing:.12em;color:rgba(255,255,255,.8);margin-bottom:calc(var(--u) * .55)}
 .cap h2{text-wrap:balance;font:300 calc(var(--u) * 2.15)/1.08 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.015em;margin:0;color:#FBF6F0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .side{position:absolute;left:49%;top:50%;width:30%;transform:translateY(-50%);opacity:0;transition:opacity .45s ease .1s;pointer-events:none}
-.side.on{opacity:1;pointer-events:auto}
+.side.on{opacity:1;pointer-events:auto;z-index:5}
 .side h3{font:300 calc(var(--u) * 1.45)/1.08 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.015em;margin:0 0 calc(var(--u) * .5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .side p{margin:0 0 calc(var(--u) * 1.1);font-size:max(11px,calc(var(--u) * .72));color:rgba(255,255,255,.82);line-height:1.4}
 .pills{display:flex;gap:calc(var(--u) * .45);flex-wrap:wrap}
@@ -104,13 +111,13 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .pill.w{background:#F8F2EA;color:#22170f;border-color:#F8F2EA}
 .pill:hover{background:rgba(255,255,255,.14)}.pill.w:hover{background:#FBF6F0}
 #tabs{position:absolute;left:3%;bottom:100%;margin-bottom:calc(var(--u) * 1.15);display:flex;gap:calc(var(--u) * .9);align-items:flex-end;transform:rotateZ(-4deg);transform-origin:0 100%}
-.tp{position:relative;height:calc(var(--u) * 2.05);padding:0 calc(var(--u) * 1.25);margin-bottom:calc(var(--u) * .35);border-radius:99px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);font:500 max(9px,calc(var(--u) * .55))/1 var(--pill);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);white-space:nowrap;transition:height .5s var(--spring),padding .5s var(--spring),font-size .5s var(--spring),margin .5s var(--spring),background .5s,letter-spacing .5s}
+.tp{pointer-events:auto;position:relative;height:calc(var(--u) * 2.05);padding:0 calc(var(--u) * 1.25);margin-bottom:calc(var(--u) * .35);border-radius:99px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);font:500 max(9px,calc(var(--u) * .55))/1 var(--pill);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);white-space:nowrap;transition:height .5s var(--spring),padding .5s var(--spring),font-size .5s var(--spring),margin .5s var(--spring),background .5s,letter-spacing .5s}
 .tp:hover{background:var(--glass-hi)}
 .tp[aria-selected=true]{height:calc(var(--u) * 3.1);padding:0 calc(var(--u) * 1.7);margin-bottom:0;font-size:calc(var(--u) * 1.05);font-weight:600;letter-spacing:.12em;background:var(--glass-hi);color:#FBF6F0}
 .tp::after{content:"";position:absolute;left:50%;top:100%;width:calc(var(--u) * 1.6);height:calc(var(--u) * 1.25);margin-left:calc(var(--u) * -.8);background:var(--frame);border-left:1px solid var(--edge);border-right:1px solid var(--edge);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s var(--spring)}
 .tp[aria-selected=true]::after{transform:scaleY(1)}
 #wall{position:absolute;left:52.2%;top:2.5%;width:28.6%;height:88%;transform:rotateY(-24deg);transform-origin:0 50%;transform-style:preserve-3d}
-.tile{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);padding:0;border-radius:calc(var(--u) * 1.05);border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);color:#FBF6F0;transition:transform .45s cubic-bezier(.25,1.3,.45,1),background .45s,opacity .35s}
+.tile{pointer-events:auto;position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);padding:0;border-radius:calc(var(--u) * 1.05);border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);color:#FBF6F0;transition:transform .45s cubic-bezier(.25,1.3,.45,1),background .45s,opacity .35s}
 .tile:hover,.tile:focus-visible{transform:translateZ(calc(var(--u) * 2.4));background:var(--glass-hi)}
 .tile.gone{opacity:0;pointer-events:none}
 .tile .ti,#popCard .pi{position:absolute;left:14%;right:14%;top:10%;bottom:30%;border-radius:calc(var(--u) * .5);background:#3b2e25 center/cover no-repeat;box-shadow:0 6px 8px rgba(0,0,0,.35);overflow:hidden}
@@ -119,6 +126,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .tile .tl{position:absolute;left:8%;right:8%;bottom:11%;text-align:center;font:400 max(11px,calc(var(--u) * .78))/1.2 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .plus{position:absolute;top:6%;right:6%;width:calc(var(--u) * 1.2);height:calc(var(--u) * 1.2);border-radius:99px;background:#F8F2EA;color:#22170f;display:grid;place-items:center}
 .tile .plus svg{width:70%;height:70%;stroke-width:2.4}
+.tile .plus{width:calc(var(--u) * 1.6);height:calc(var(--u) * 1.6);min-width:22px;min-height:22px;cursor:copy;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .3s var(--spring)}
+.tile .plus:hover{transform:scale(1.18)}
 .tile.swap{animation:tin .6s var(--ease) both;animation-delay:calc(var(--n) * 45ms)}
 @keyframes tin{from{opacity:0;transform:translateZ(calc(var(--u) * -3))}}
 #pop{position:absolute;z-index:30;left:45.3%;top:41%;width:18.2%;height:28.5%;will-change:transform}
@@ -358,6 +367,45 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
 .sh{font:300 24px/1.1 var(--serif);margin:30px 0 0}
 .status{font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute);margin-left:6px}
 .status.ok{background:rgba(127,216,164,.15);color:#7FD8A4}
+/* Barre d'ajout universelle */
+dialog.is-cmd{width:min(720px,calc(100vw - 24px));margin-top:9vh}
+.cmd-h{display:flex;align-items:center;gap:12px;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}
+.cmd-h>svg{width:22px;height:22px;color:var(--mute)}
+.cmd-h input{flex:1;border:0;background:none;outline:none;font:400 19px var(--ui);color:var(--ink);padding:8px 0;min-width:0}
+.cmd-h input::placeholder{color:#9c8e82}
+.cmd-b{padding-top:6px;max-height:68vh}
+.cmd-sec{font:500 13px var(--ui);color:var(--mute);margin:16px 4px 6px}
+.cr{--k:var(--brass);display:flex;align-items:center;gap:10px;padding:5px;border-radius:16px;transition:background .2s}
+.cr[data-kind=resto]{--k:var(--resto)}.cr[data-kind=sortie]{--k:var(--sortie)}.cr[data-kind=film]{--k:var(--film)}
+.cr:hover{background:rgba(255,255,255,.06)}
+.cr-main{flex:1;min-width:0;display:flex;gap:12px;align-items:center;border:0;background:none;padding:3px;text-align:left;color:var(--ink);border-radius:12px}
+.cr .th{width:48px;height:48px;border-radius:11px;background:#3b2e25 center/cover;flex:none;display:grid;place-items:center;font:italic 300 20px var(--serif);color:var(--k)}
+.cr .tx{min-width:0}
+.cr b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-acts{display:flex;gap:6px;align-items:center;flex:none}
+.cr .in{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--k)}
+.cr .in svg{width:15px;height:15px}
+.ib{width:36px;height:36px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);display:grid;place-items:center}
+.ib:hover{background:var(--glass-hi)}
+.ib svg{width:16px;height:16px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}
+.qk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:16px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);text-align:left;transition:background .2s,transform .3s var(--spring)}
+.qk svg{color:var(--k);width:20px;height:20px;margin-bottom:4px}
+.qk span{font-weight:500}.qk small{color:var(--mute);font-size:12.5px}
+.qk:hover{background:var(--glass-hi);transform:translateY(-2px)}
+.quick.sm .qk{flex-direction:row;align-items:center;padding:10px 12px}.quick.sm .qk svg{margin:0}
+/* Ce soir et ce week-end */
+.moments{margin-bottom:20px}
+.mo-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(330px,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.mo{--k:var(--brass);scroll-snap-align:start;display:grid;grid-template-columns:112px 1fr;gap:14px;padding:10px;border-radius:22px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh)}
+.mo[data-kind=resto]{--k:var(--resto)}.mo[data-kind=sortie]{--k:var(--sortie)}.mo[data-kind=film]{--k:var(--film)}
+.mo-img{border:0;padding:0;border-radius:14px;background:#3b2e25 center/cover no-repeat;min-height:140px;display:grid;place-items:center;font:italic 300 40px var(--serif);color:var(--k);cursor:pointer}
+.mo-b{min-width:0;display:flex;flex-direction:column;gap:4px;padding:4px 4px 4px 0}
+.mo-b small{font-size:12.5px;font-weight:500;color:var(--k)}
+.mo-b h3{margin:0;font:400 20px/1.15 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mo-b p{margin:0 0 6px;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mo-b .row,.mo-b .slist{margin-top:auto}
 .seances{margin-top:18px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .seances h4{margin:0 0 10px;font:400 20px/1.2 var(--serif)}
 .sday{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
@@ -386,7 +434,7 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
   #win{left:5%;top:14%;width:90%;height:34%;transform:none}
   #wall{left:6%;top:56%;width:88%;height:40%;transform:none}
   #pop{left:56%;top:30%;width:38%;height:24%}
-  .corner.bl,.corner.br,.cue{display:none}
+  .corner.bl,.corner.br,.hero-cta{display:none}
   .corner.tl{top:3.2vh}
   .corner.tr{top:2.4vh}
   .cap{right:10%}
@@ -402,6 +450,15 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
   .dtab svg{width:19px;height:19px}
   main{padding-top:36px}
   .rail-nav{display:none}
+  .fab{display:grid;place-items:center;position:fixed;z-index:61;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:#F8F2EA;color:#22170f;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}
+  .fab svg{width:26px;height:26px;stroke-width:2.2}
+  .mo-rail{grid-auto-columns:86%}
+  .mo{grid-template-columns:92px 1fr}
+  .quick{grid-template-columns:1fr 1fr 1fr}
+  .qk small{display:none}
+  dialog.is-cmd{width:100vw;max-width:100vw;margin:auto 0 0;max-height:92vh}
+  .cr-acts .btn.sm{width:40px;height:40px;padding:0}
+  .cr-acts .btn.sm span{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:12px}
   .body{padding:10px 11px 12px}
   .body h3{font-size:17px}
@@ -458,7 +515,11 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
     </div>
     <div id="pop"><button id="popCard" data-act="pop"></button></div>
   </div>
-  <button class="cue" data-act="to-content">Voir notre liste <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  <div class="hero-cta">
+    <button class="cmd-btn" data-act="cmd"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ajouter un resto, un film, une sortie…</span><kbd>/</kbd></button>
+    <button class="cue" data-act="to-content" aria-label="Voir notre liste" title="Voir notre liste"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
+  <i id="heroEnd" aria-hidden="true"></i>
 </header>
 
 <nav class="dock" id="dock" aria-label="Navigation">
@@ -473,7 +534,8 @@ details.more summary{cursor:pointer;font-weight:500;font-size:14px;margin-top:16
   </div>
 </nav>
 
-<div class="content" id="content"><div class="wrap"><main id="view"></main></div></div>
+<div class="content" id="content"><div class="wrap"><div id="moments"></div><main id="view"></main></div></div>
+<button class="fab" data-act="cmd" aria-label="Ajouter ou chercher"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script type="module">
@@ -780,14 +842,14 @@ addEventListener('online', () => syncNow());
 
 /* ═════════════ Render ═════════════ */
 function render(anim) {
-  renderChrome(); renderHero(anim);
+  renderChrome(); renderHero(anim); renderMoments();
   const v = $('#view'); v.dataset.kind = S.tab;
   ({ resto: viewResto, sortie: viewSortie, film: viewFilm, cal: viewCal })[S.tab](v);
 }
 /* Rafraîchit sans recharger les rails ni perdre le scroll */
 function refresh() {
   if (S.tab === 'cal' || !$('#list')) return render();
-  renderChrome(); renderHero();
+  renderChrome(); renderHero(); renderMoments();
   const tmp = document.createElement('div'); tmp.innerHTML = listSection(S.tab); $('#list').replaceWith(tmp.firstElementChild);
   $$('.add-fab').forEach(b => { const d = discItem(b.dataset.kind, b.dataset.i); const a = d && dupe(d.source, d.extId); b.classList.toggle('added', !!a); b.innerHTML = ic(a ? 'check' : 'plus'); });
   if (S.tab === 'resto' && S.list.resto.view === 'map') drawMap();
@@ -1240,8 +1302,8 @@ function markGone() { $$('#wall .tile').forEach(el => el.classList.toggle('gone'
 
 function initHero() {
   $('#tabs').innerHTML = HTABS.map(([k, l]) => `<button class="tp" role="tab" data-act="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
-  const io = new IntersectionObserver(([e]) => $('#dock').classList.toggle('on', e.intersectionRatio < .2), { threshold: [0, .2, .5] });
-  io.observe($('#hero'));
+  const io = new IntersectionObserver(([e]) => $('#dock').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
+  io.observe($('#heroEnd'));
   setTimeout(() => document.body.classList.remove('intro'), 2200);
   // Parallaxe : une seule transformation lissée, écrite seulement pendant le mouvement
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1285,7 +1347,7 @@ function renderHero(anim) {
       const [x, y, w, h] = SLOTS[n];
       return `<button class="tile ${anim ? 'swap' : ''}" style="--x:${x};--y:${y};--w:${w};--h:${h};--n:${n}" data-kind="${t.kind}" data-act="tile" data-key="${esc(t.key)}" aria-label="${esc(t.title)}${t.sub ? ', ' + esc(t.sub) : ''}">
         ${t.image ? `<span class="ti" style="background-image:${esc(cssUrl(t.image))}"></span>` : t.ref.t === 'add' ? `<span class="ti art" data-kind="${t.kind}"><span>+</span></span>` : `<span class="ti art" data-kind="${t.kind}"><span>${esc(initials(t.title))}</span></span>`}
-        ${t.disc ? `<span class="plus">${ic('plus')}</span>` : ''}<span class="tl">${esc(t.title)}</span></button>`;
+        ${t.disc ? `<span class="plus" data-act="tile-add" data-key="${esc(t.key)}" title="Ajouter à notre liste">${ic('plus')}</span>` : ''}<span class="tl">${esc(t.title)}</span></button>`;
     }).join('');
   }
   // Carte qui jaillit
@@ -1303,11 +1365,11 @@ function fillSide(t) {
   const facts = t.kind === 'resto' ? [it.rating && `${String(it.rating).replace('.', ',')} sur TripAdvisor`, it.priceLevel, shortAddr(it)]
     : t.kind === 'sortie' ? [it.date && fmtLong(it.date) + (it.time ? ' à ' + it.time : ''), it.venue, it.price]
     : [it.date && (it.date > todayIso() ? 'Sortie le ' + fmt(it.date, { day: 'numeric', month: 'long' }) : 'En salle'), it.genre, it.runtime && `${Math.floor(it.runtime / 60)} h ${pad(it.runtime % 60)}`];
-  const kick = t.ref.t === 'disc' ? (t.kind === 'film' ? 'À l’affiche' : 'Idée de sortie') : (both(it) ? 'Envie à deux' : it.plannedAt ? 'Prévu ' + fmtDay(it.plannedAt) : k.todoLabel);
+  const kick = t.ref.t === 'disc' ? (t.kind === 'film' ? 'À l’affiche' : 'Idée de sortie') : (both(it) ? 'Envie à deux' : it.plannedAt ? 'Prévu ' + fmtDay(it.plannedAt) : 'Dans notre liste');
   $('#side').innerHTML = `<small>${esc(kick)}</small><h3>${esc(it.title)}</h3><p>${esc(facts.filter(Boolean).join(', '))}</p>
     <div class="pills">${t.ref.t === 'item'
       ? `<button class="pill w" data-act="plan" data-id="${it.id}">${it.plannedAt ? 'Changer la date' : 'Planifier'}</button><button class="pill" data-act="open" data-id="${it.id}">Voir la fiche</button>`
-      : `<button class="pill w" data-act="disc-add" data-kind="${t.ref.kind}" data-i="${t.ref.i}">Ajouter à la liste</button><button class="pill" data-act="preview" data-kind="${t.ref.kind}" data-i="${t.ref.i}">Aperçu</button>`}
+      : `<button class="pill w" data-act="cand-add" data-kind="${t.ref.kind}" data-i="${t.ref.i}">+ Ajouter à la liste</button><button class="pill" data-act="cand-plan" data-kind="${t.ref.kind}" data-i="${t.ref.i}">Planifier</button><button class="pill" data-act="preview" data-kind="${t.ref.kind}" data-i="${t.ref.i}">Détails</button>`}
       <button class="pill" data-act="hero-back">← Retour</button></div>`;
 }
 function openHeroItem(t) { H.view = 'item'; H.cur = t; fillSide(t); renderHero(); }
@@ -1317,12 +1379,7 @@ function heroTile(key, el) {
   const t = H.tiles.find(x => x.key === key); if (!t) return;
   if (t.ref.t === 'add') return openForm(t.ref.kind);
   if (t.ref.t === 'cat') return catAction(t);
-  const from = el.getBoundingClientRect();
-  H.pop = t; H.popAuto = false; fillPop(t); markGone();
-  const card = $('#popCard'); const to = card.getBoundingClientRect();
-  if (to.width && card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-    card.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`, opacity: .6 }, { transform: 'none', opacity: 1 }],
-      { duration: 650, easing: 'cubic-bezier(.2,.85,.25,1.05)' });
+  flyToPop(el, t);
   openHeroItem(t);
 }
 function catAction(t) {
@@ -1356,7 +1413,7 @@ function renderChrome() {
 function seancesHtml(it, ref) {
   const sts = seancesFor(it); if (!sts.length) return '';
   const days = {}; sts.forEach(s => (days[s.start.slice(0, 10)] ||= []).push(s));
-  const attrs = ref ? `data-kind="${ref.kind}" data-i="${ref.i}"` : `data-id="${it.id}"`;
+  const attrs = ref || `data-id="${it.id}"`;
   const cinemas = [...new Set(sts.map(s => s.cinema))];
   return `<div class="seances"><h4>Séances${cinemas.length === 1 ? ' à ' + esc(cinemas[0]) : ''}</h4>
     ${Object.entries(days).slice(0, 5).map(([d, list]) => `<div class="sday"><span class="sd">${esc(capFirst(fmtDay(d)))}</span><div class="slist">${list.slice(0, 14).map(s =>
@@ -1393,12 +1450,145 @@ function checkAdd() {
   toast(`Ajouté depuis ${SRC_LABEL[source] || host || 'le lien'}`); setTimeout(() => openDetail(it.id), 300);
 }
 
+/* ═════════════ Ajout universel, suggestions du moment ═════════════ */
+const CMD = { rows: [], q: '' };
+const MO = { rows: [] };
+function candFrom(el) {
+  const ds = el.dataset;
+  if (ds.cmd != null) return CMD.rows[+ds.cmd];
+  if (ds.mo != null) return MO.rows[+ds.mo];
+  if (ds.kind && ds.i != null) return discItem(ds.kind, ds.i);
+  return null;
+}
+function addObj(d, opts = {}) {
+  if (!d) return null;
+  const ex = dupe(d.source, d.extId);
+  if (ex) { if (!opts.quiet) toast('Déjà dans notre liste'); if (opts.plan) openPlan(ex.id); return ex; }
+  const it = upsert({ ...d, id: uid(), created: Date.now(), addedBy: S.set.me || '', likes: S.set.me ? { [S.set.me]: true } : {} });
+  for (const f of ['cur', 'pop']) {
+    const t = H[f]; if (t?.ref.t !== 'disc') continue;
+    const dd = discItem(t.ref.kind, t.ref.i);
+    if (dd && dd.source === d.source && String(dd.extId) === String(d.extId)) H[f] = tileItem(it);
+  }
+  if (H.view === 'item' && H.cur) fillSide(H.cur);
+  renderHero();
+  const where = { resto: 'nos restos', sortie: 'nos sorties', film: 'notre wishlist' }[it.kind];
+  if (opts.plan) openPlan(it.id); else toast(`Ajouté à ${where}`, 'Planifier', () => openPlan(it.id));
+  if (d.kind === 'film' && d.source === 'tmdb' && hasKey('tmdb')) tmdbFull(d.extId).then(full => { const cur = getItem(it.id); if (cur && !cur.deleted) patch(it.id, { ...full, id: it.id, created: cur.created, likes: cur.likes, addedBy: cur.addedBy, plannedAt: cur.plannedAt, plannedTime: cur.plannedTime, note: cur.note }); }).catch(() => {});
+  return it;
+}
+function flyToPop(fromEl, t) {
+  const from = fromEl.getBoundingClientRect();
+  H.pop = t; H.popAuto = false; fillPop(t); markGone();
+  const card = $('#popCard'); const to = card.getBoundingClientRect();
+  if (to.width && card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    card.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})`, opacity: .6 }, { transform: 'none', opacity: 1 }],
+      { duration: 650, easing: 'cubic-bezier(.2,.85,.25,1.05)' });
+}
+
+/* Ligne de résultat réutilisable */
+function subOf(d) {
+  const t = todayIso();
+  if (d.kind === 'film') { const n = seancesFor(d).filter(s => s.start.slice(0, 10) === t).length;
+    return [d.date > t ? 'Sortie le ' + fmt(d.date, { day: 'numeric', month: 'short' }) : 'À l’affiche', (d.genre || '').split(',')[0], n ? `${n} séance${n > 1 ? 's' : ''} aujourd’hui` : ''].filter(Boolean).join(', '); }
+  if (d.kind === 'sortie') return [d.date ? capFirst(fmtDay(d.date)) + (d.time ? ' à ' + d.time : '') : d.until ? 'Jusqu’au ' + fmt(d.until, { day: 'numeric', month: 'short' }) : '', d.venue, d.price].filter(Boolean).join(', ');
+  return [(d.cuisine || '').split(',')[0], shortAddr(d)].filter(Boolean).join(', ');
+}
+function rowHtml(d, attr) {
+  const added = d.id && getItem(d.id) ? getItem(d.id) : dupe(d.source, d.extId);
+  return `<div class="cr" data-kind="${d.kind}">
+    <button class="cr-main" ${added ? `data-act="open" data-id="${added.id}"` : `data-act="cand-preview" ${attr}`}>
+      <span class="th" style="${d.image ? `background-image:${esc(cssUrl(d.image))}` : ''}">${d.image ? '' : esc(initials(d.title))}</span>
+      <span class="tx"><b>${esc(d.title)}</b><small>${esc(subOf(d))}</small></span></button>
+    <div class="cr-acts">${added
+      ? `<span class="in">${ic('check')}Dans la liste</span><button class="ib" data-act="plan" data-id="${added.id}" title="Planifier" aria-label="Planifier">${ic('cal')}</button>`
+      : `<button class="btn sm" data-act="cand-add" ${attr} aria-label="Ajouter">${ic('plus')}<span>Ajouter</span></button><button class="ib" data-act="cand-plan" ${attr} title="Ajouter et planifier" aria-label="Ajouter et planifier">${ic('cal')}</button>`}</div></div>`;
+}
+
+/* ───────── Barre « Ajouter ou chercher » ───────── */
+function openCmd(q = '') {
+  openDlg(`<div class="cmd-h">${ic('search')}<input id="cq" type="text" inputmode="search" enterkeyhint="search" placeholder="Un resto, un film, une sortie… ou un lien" autocomplete="off" value="${esc(q)}" aria-label="Ajouter ou chercher"><button class="close" data-act="close" aria-label="Fermer">${ic('x')}</button></div><div class="dlg-b cmd-b" id="cr" aria-live="polite"></div>`, 'cal');
+  dlg.classList.add('is-cmd');
+  const inp = $('#cq'); setTimeout(() => inp.focus(), 60);
+  inp.addEventListener('input', debounce(() => cmdSearch(inp.value), 160));
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeDlg(); return; } if (e.key === 'Enter') { e.preventDefault(); const b = $('#cr [data-act=cand-add], #cr [data-act=cmd-link], #cr [data-act=ta-add], #cr [data-act=cmd-new]'); b?.click(); } });
+  cmdSearch(q);
+}
+async function cmdSearch(raw) {
+  const box = $('#cr'); if (!box) return; const q = raw.trim(); CMD.q = q; const n = norm(q); const t = todayIso();
+  const sec = (title, html) => html ? `<h4 class="cmd-sec">${title}</h4>${html}` : '';
+  CMD.rows = [];
+  const push = d => { CMD.rows.push(d); return rowHtml(d, `data-cmd="${CMD.rows.length - 1}"`); };
+  if (!q) {
+    const films = S.data?.cine ? S.data.cine.affiche.slice(0, 4).map(acFilm) : (S.disc.film.now || []).slice(0, 4);
+    const [fri, sun] = weekend();
+    const we = S.data?.sorties ? S.data.sorties.events.filter(e => e.date >= fri && e.date <= sun && e.image).slice(0, 4).map(dataSortie) : [];
+    box.innerHTML = `<div class="quick">${[['resto', 'Un resto', 'resto'], ['sortie', 'Une sortie', 'ticket'], ['film', 'Un film', 'film']].map(([k, l, i]) => `<button class="qk" data-act="add" data-kind="${k}" style="--k:var(--${k})">${ic(i)}<span>${l}</span><small>à la main</small></button>`).join('')}</div>
+      <p class="help">Tapez un nom pour chercher dans votre liste, les films AlloCiné et l’agenda de Paris. Vous pouvez aussi coller un lien TripAdvisor, AlloCiné, Fnac Spectacles ou Ticketmaster.</p>
+      ${sec('À l’affiche', films.map(push).join(''))}${sec('Ce week-end à Paris', we.map(push).join(''))}`;
+    return;
+  }
+  if (/^https?:\/\/\S+$/i.test(q)) {
+    const p = parseLink(q); const k = p?.kind || (S.tab === 'cal' ? 'resto' : S.tab);
+    box.innerHTML = `<div class="cr"><button class="cr-main" data-act="cmd-link" data-kind="${k}"><span class="th">${ic('link')}</span><span class="tx"><b>${esc(p?.title || 'Ajouter depuis ce lien')}</b><small>${esc(KINDS[k].one)} détecté${k === 'sortie' ? 'e' : ''} sur ${esc((p?.url || q).replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</small></span></button><div class="cr-acts"><button class="btn sm" data-act="cmd-link" data-kind="${k}">${ic('plus')}Ajouter</button></div></div>`;
+    return;
+  }
+  const score = s => { s = norm(s); return s.startsWith(n) ? 3 : new RegExp('(^|[^a-z0-9])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(s) ? 2 : s.includes(n) ? 1 : 0; };
+  const rank = (arr, f) => arr.map(x => [score(f(x)), x]).filter(([sc]) => sc).sort((a, b) => b[0] - a[0]).map(([, x]) => x);
+  const mine = rank(live(), i => [i.title, i.cuisine, i.venue, i.genre, i.address, i.city].join(' ')).slice(0, 4);
+  const films = S.data?.cine ? rank([...S.data.cine.affiche, ...(S.data.cine.a_venir || [])].filter((f, i, a) => a.findIndex(x => x.id === f.id) === i), f => f.title).slice(0, 5).map(acFilm)
+    : rank((S.disc.film.now || []).concat(S.disc.film.soon || []), f => f.title).slice(0, 5);
+  const sorties = S.data?.sorties ? rank(S.data.sorties.events.filter(e => (e.until || e.date) >= t), e => [e.title, e.venue, e.genre].join(' ')).slice(0, 6).map(dataSortie) : [];
+  box.innerHTML = sec('Dans notre liste', mine.map(i => rowHtml(i, `data-id="${i.id}"`)).join(''))
+    + sec('Films', films.map(push).join('')) + sec('Sorties', sorties.map(push).join(''))
+    + (taReady() ? `<h4 class="cmd-sec">Restos sur TripAdvisor</h4><div id="crTa"><p class="help">Recherche…</p></div>` : '')
+    + `<h4 class="cmd-sec">Ajouter « ${esc(q)} » à la main</h4><div class="quick sm">${[['resto', 'Resto'], ['sortie', 'Sortie'], ['film', 'Film']].map(([k, l]) => `<button class="qk" data-act="cmd-new" data-kind="${k}" style="--k:var(--${k})">${ic('plus')}<span>${l}</span></button>`).join('')}</div>`;
+  if (taReady()) {
+    try {
+      const res = await taSearch(q); if (CMD.q !== q || !$('#crTa')) return;
+      $('#crTa').innerHTML = res.length ? res.slice(0, 5).map(r => `<div class="cr" data-kind="resto"><div class="cr-main"><span class="th">${esc(initials(r.name))}</span><span class="tx"><b>${esc(r.name)}</b><small>${esc(r.address_obj?.address_string || '')}</small></span></div><div class="cr-acts">${dupe('tripadvisor', r.location_id) ? `<span class="in">${ic('check')}Dans la liste</span>` : `<button class="btn sm" data-act="ta-add" data-id="${esc(r.location_id)}">${ic('plus')}Ajouter</button>`}</div></div>`).join('') : '<p class="help">Rien trouvé sur TripAdvisor.</p>';
+    } catch (e) { if ($('#crTa')) $('#crTa').innerHTML = `<p class="err">TripAdvisor : ${esc(e.message)}</p>`; }
+  }
+}
+
+/* ───────── Ce soir et ce week-end ───────── */
+function momentsHtml() {
+  const t = todayIso(); const in7 = iso(addDays(new Date(), 7)); const [fri, sun] = weekend(); MO.rows = [];
+  const cards = []; const used = new Set();
+  const nowHM = (() => { const d = new Date(Date.now() + 20 * 60e3); return `${t}T${pad(d.getHours())}:${pad(d.getMinutes())}`; })();
+  live().filter(i => !i.done && i.plannedAt && i.plannedAt >= t && i.plannedAt <= in7).sort(byPlan).slice(0, 3).forEach(i => {
+    used.add(i.id); cards.push({ label: i.plannedAt === t ? 'Aujourd’hui' + (i.plannedTime ? ' à ' + i.plannedTime : '') : capFirst(fmtDay(i.plannedAt)) + (i.plannedTime ? ' à ' + i.plannedTime : ''), d: i, own: true, kindLabel: 'C’est prévu' });
+  });
+  const tonight = d => seancesFor(d).filter(s => s.start >= nowHM && s.start.slice(0, 10) === t);
+  let films = byKind('film').filter(i => !i.done && !used.has(i.id)).map(i => ({ d: i, own: true, s: tonight(i) })).filter(x => x.s.length);
+  if (films.length < 2 && S.data?.cine) films = films.concat(S.data.cine.affiche.map(acFilm).filter(f => !dupe(f.source, f.extId)).map(f => ({ d: f, own: false, s: tonight(f) })).filter(x => x.s.length).slice(0, 2 - films.length));
+  films.slice(0, 2).forEach(x => cards.push({ label: x.own ? 'Ce soir, dans votre wishlist' : 'Ce soir au ciné', d: x.d, own: x.own, seances: x.s.slice(0, 4) }));
+  const weOwn = byKind('sortie').filter(i => !i.done && !used.has(i.id) && i.date >= fri && i.date <= sun).slice(0, 2);
+  weOwn.forEach(i => cards.push({ label: 'Ce week-end, ' + fmtDay(i.date), d: i, own: true }));
+  if (S.data?.sorties) S.data.sorties.events.filter(e => e.date >= (fri > t ? fri : t) && e.date <= sun && e.image && !dupe(e.source, e.id)).slice(0, 3 - weOwn.length).map(dataSortie)
+    .forEach(d => cards.push({ label: 'Ce week-end, ' + fmtDay(d.date), d, own: false }));
+  const resto = byKind('resto').filter(i => !i.done && !i.plannedAt).sort((a, b) => both(b) - both(a) || (b.created || 0) - (a.created || 0))[0];
+  if (resto) cards.push({ label: both(resto) ? 'Envie à deux' : 'À tester bientôt', d: resto, own: true });
+  if (!cards.length) return '';
+  return `<section class="sec moments"><div class="sec-h"><div><h2>Ce soir et ce week-end</h2><p>Ce qui est prévu, les séances de ce soir et les idées pour samedi et dimanche.</p></div>
+    <button class="btn ghost sm" data-act="cmd">${ic('search')}Ajouter ou chercher</button></div>
+    <div class="mo-rail">${cards.map(c => {
+      let attr; if (c.own) attr = `data-id="${c.d.id}"`; else { MO.rows.push(c.d); attr = `data-mo="${MO.rows.length - 1}"`; }
+      const acts = c.seances ? `<div class="slist">${c.seances.map(s => `<button class="st" data-act="plan-at" ${attr} data-d="${t}" data-t="${s.start.slice(11, 16)}" data-c="${esc(s.cinema)}" data-v="${esc(s.version)}" title="Planifier cette séance">${s.start.slice(11, 16)}${s.version ? `<small>${esc(s.version)}</small>` : ''}</button>`).join('')}</div>`
+        : c.own ? `<div class="row"><button class="btn sm" data-act="${c.kindLabel ? 'open' : 'plan'}" data-id="${c.d.id}">${c.kindLabel ? 'Voir' : ic('cal') + 'Planifier'}</button>${c.kindLabel ? '' : `<button class="btn ghost sm" data-act="open" data-id="${c.d.id}">Voir</button>`}</div>`
+        : `<div class="row"><button class="btn sm" data-act="cand-add" ${attr}>${ic('plus')}Ajouter</button><button class="btn ghost sm" data-act="cand-plan" ${attr}>${ic('cal')}Planifier</button></div>`;
+      return `<article class="mo" data-kind="${c.d.kind}"><button class="mo-img" ${c.own ? `data-act="open" data-id="${c.d.id}"` : `data-act="cand-preview" ${attr}`} style="${c.d.image ? `background-image:${esc(cssUrl(c.d.image))}` : ''}" aria-label="${esc(c.d.title)}">${c.d.image ? '' : `<span>${esc(initials(c.d.title))}</span>`}</button>
+        <div class="mo-b"><small>${esc(c.kindLabel ? c.kindLabel + ' · ' + c.label : c.label)}</small><h3>${esc(c.d.title)}</h3><p>${esc(subOf(c.d))}</p>${acts}</div></article>`;
+    }).join('')}</div></section>`;
+}
+function renderMoments() { const m = $('#moments'); if (m) m.innerHTML = momentsHtml(); }
+
 /* ═════════════ Dialogs ═════════════ */
 const dlg = $('#dlg');
-function openDlg(html, kind = S.tab) { const b = $('#dlgBody'); b.dataset.kind = kind; b.innerHTML = html; if (!dlg.open) dlg.showModal(); b.scrollTop = 0; }
+function openDlg(html, kind = S.tab) { dlg.classList.remove('is-cmd'); const b = $('#dlgBody'); b.dataset.kind = kind; b.innerHTML = html; if (!dlg.open) dlg.showModal(); b.scrollTop = 0; }
 function closeDlg() { dlg.close(); }
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
-dlg.addEventListener('close', () => { if (!dlg.open) $('#dlgBody').innerHTML = ''; });
+dlg.addEventListener('close', () => { if (!dlg.open) { $('#dlgBody').innerHTML = ''; dlg.classList.remove('is-cmd'); } });
 const dHead = t => `<div class="dlg-h"><h2 id="dlgTitle">${t}</h2><button class="close" data-act="close" aria-label="Fermer">${ic('x')}</button></div>`;
 
 /* Fiche détaillée */
@@ -1450,19 +1640,20 @@ function openDetail(id) {
 }
 
 /* Aperçu d'un résultat (avant ajout) */
-function previewDisc(kind, i) {
-  const d = discItem(kind, i); if (!d) return;
+function previewDisc(kind, i) { previewObj(discItem(kind, i), `data-kind="${kind}" data-i="${i}"`); }
+function previewObj(d, attr) {
+  if (!d) return; const kind = d.kind;
   const added = dupe(d.source, d.extId);
-  openDlg(`${dHead(`<span class="ctx">${kind === 'film' ? 'à l’affiche' : 'idée de sortie'}</span>`)}
+  openDlg(`${dHead(`<span class="ctx">${kind === 'film' ? (d.date > todayIso() ? 'bientôt au ciné' : 'à l’affiche') : kind === 'sortie' ? 'idée de sortie' : 'resto'}</span>`)}
     <div class="dlg-b">
-      <div class="hero ${kind === 'film' ? 'film' : ''}" style="background-image:url('${esc(d.backdrop || d.image)}')"></div>
-      <div class="dhead">${kind === 'film' && d.image ? `<div class="poster-sm" style="background-image:url('${esc(d.image)}')"></div>` : ''}<div><h2 class="dtitle">${esc(d.title)}</h2>
-      <div class="meta">${d.date ? `${ic('cal')}${esc(fmtLong(d.date))}${d.time ? ' · ' + esc(d.time) : ''}` : ''}${d.venue ? ` ${ic('pin')}${esc(d.venue)}${d.city ? ', ' + esc(d.city) : ''}` : ''}${d.genre ? ` · <span class="k">${esc(d.genre)}</span>` : ''}</div></div></div>
-      ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}
-      ${kind === 'film' ? seancesHtml(d, { kind, i }) : ''}
-      <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>`}</div>
+      <div class="hero ${kind === 'film' ? 'film' : ''}" style="background-image:${esc(cssUrl(d.backdrop || d.image))}"></div>
+      <div class="dhead">${kind === 'film' && d.image ? `<div class="poster-sm" style="background-image:${esc(cssUrl(d.image))}"></div>` : ''}<div><h2 class="dtitle">${esc(d.title)}</h2>
+      <div class="meta">${esc(subOf(d))}</div></div></div>
+      ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}${d.director ? `<p class="help">De ${esc(d.director)}${d.cast ? ', avec ' + esc(d.cast) : ''}</p>` : ''}
+      ${kind === 'film' ? seancesHtml(d, attr) : ''}
+      <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : kind === 'sortie' ? `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>` : ''}${d.address ? `<a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.lat && d.lng ? d.lat + ',' + d.lng : d.title + ' ' + d.address)}" target="_blank" rel="noopener">${ic('pin')}Itinéraire</a>` : ''}</div>
     </div>
-    <div class="dlg-f">${added ? `<button class="btn ghost" data-act="open" data-id="${added.id}">Déjà dans notre liste — ouvrir</button>` : `<button class="btn ghost" data-act="disc-add" data-kind="${kind}" data-i="${i}" data-plan="1">${ic('cal')}Ajouter & planifier</button><button class="btn" data-act="disc-add" data-kind="${kind}" data-i="${i}">${ic('plus')}Ajouter à notre liste</button>`}</div>`, kind);
+    <div class="dlg-f">${added ? `<button class="btn ghost" data-act="open" data-id="${added.id}">${ic('check')}Déjà dans notre liste, ouvrir</button>` : `<button class="btn ghost" data-act="cand-plan" ${attr}>${ic('cal')}Ajouter et planifier</button><button class="btn" data-act="cand-add" ${attr} data-close="1">${ic('plus')}Ajouter à notre liste</button>`}</div>`, kind);
 }
 function discItem(kind, i) { i = +i; if (kind === 'sortie') return S.disc.sortie.res?.[i]; if (kind === 'film') return i >= 1000 ? S.disc.film.soon?.[i - 1000] : S.disc.film.now?.[i]; }
 
@@ -1768,7 +1959,7 @@ document.addEventListener('click', async e => {
     case 'plan': openPlan(id); break;
     case 'plan-at': {
       let pid = id;
-      if (!pid) { const d = discItem(el.dataset.kind, el.dataset.i); if (!d) break; const ex = dupe(d.source, d.extId); pid = ex ? ex.id : upsert({ ...d, id: uid(), created: Date.now(), addedBy: S.set.me || '', likes: S.set.me ? { [S.set.me]: true } : {} }, { silent: true }).id; }
+      if (!pid) { const d = candFrom(el); if (!d) break; const ex = dupe(d.source, d.extId); pid = ex ? ex.id : upsert({ ...d, id: uid(), created: Date.now(), addedBy: S.set.me || '', likes: S.set.me ? { [S.set.me]: true } : {} }, { silent: true }).id; }
       const it = getItem(pid); const note = [it.note, `Séance ${el.dataset.v || ''} à ${el.dataset.c}`.replace('  ', ' ')].filter(Boolean).join('\n');
       patch(pid, { plannedAt: el.dataset.d, plannedTime: el.dataset.t, note: it.note && it.note.includes(el.dataset.c) ? it.note : note });
       if (dlg.open) closeDlg(); toast(`${it.title} : ${fmtDay(el.dataset.d)} à ${el.dataset.t}`, 'Voir', () => { const [y, m] = el.dataset.d.split('-'); S.cal.y = +y; S.cal.m = m - 1; S.cal.sel = el.dataset.d; setTab('cal', true); });
@@ -1795,8 +1986,19 @@ document.addEventListener('click', async e => {
     case 'st': S.list[el.dataset.kind].st = el.dataset.v; refresh(); break;
     case 'rview': S.list.resto.view = el.dataset.v; refresh(); break;
     case 'chip': S.disc.sortie.chip = el.dataset.v; S.disc.sortie.res = null; loadSorties(); break;
-    case 'disc-add': await addFromDisc(el.dataset.kind, el.dataset.i, !!el.dataset.plan); break;
+    case 'disc-add': { if (dlg.open) closeDlg(); addObj(discItem(el.dataset.kind, el.dataset.i), { plan: !!el.dataset.plan }); renderMoments(); break; }
     case 'preview': previewDisc(el.dataset.kind, el.dataset.i); break;
+    case 'cand-preview': previewObj(candFrom(el), [...el.attributes].filter(a => /^data-(cmd|mo|kind|i)$/.test(a.name)).map(a => `${a.name}="${esc(a.value)}"`).join(' ')); break;
+    case 'cand-add': { const it = addObj(candFrom(el)); if (el.dataset.close && dlg.open) closeDlg(); else if (dlg.classList.contains('is-cmd')) cmdSearch(CMD.q); if (it) renderMoments(); break; }
+    case 'cand-plan': addObj(candFrom(el), { plan: true }); renderMoments(); break;
+    case 'tile-add': {
+      const tl = H.tiles.find(x => x.key === el.dataset.key); if (!tl || tl.ref.t !== 'disc') break;
+      const it = addObj(discItem(tl.ref.kind, tl.ref.i), { quiet: true }); if (it) flyToPop(el.closest('.tile'), tileItem(it));
+      break;
+    }
+    case 'cmd': openCmd(); break;
+    case 'cmd-link': openForm(el.dataset.kind, null, { url: CMD.q }); break;
+    case 'cmd-new': { const q = CMD.q; openForm(el.dataset.kind, { title: q }); setTimeout(() => $('#ft')?.dispatchEvent(new Event('input')), 80); break; }
     case 'scroll': { const r = $('#' + el.dataset.r); r?.scrollBy({ left: +el.dataset.d * r.clientWidth * .85, behavior: 'smooth' }); break; }
     case 'near': nearMe(); break;
     case 'random': openRandom(); break;
@@ -1823,7 +2025,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const ks = HTABS.map(x => x[0]); const n = ks.indexOf(S.tab); const nx = ks[(n + (e.key === 'ArrowRight' ? 1 : -1) + ks.length) % ks.length]; if (scrollY < innerHeight * .6 || e.target.closest('#tabs,.dtabs')) { e.preventDefault(); setTab(nx); $(`#tabs [data-t=${nx}]`)?.focus({ preventScroll: true }); } }
     if (e.key === 'Escape') heroBack();
   }
-  if (e.key === '/' && !e.target.matches('input,textarea') && !dlg.open) { const i = $('#view input[data-in]'); if (i) { e.preventDefault(); i.focus(); } }
+  if ((e.key === '/' && !e.target.matches('input,textarea') && !dlg.open) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); if (!dlg.classList.contains('is-cmd')) openCmd(); }
 });
 const onInput = debounce(e => {
   const el = e.target; const w = el.dataset.in; if (!w) return;
