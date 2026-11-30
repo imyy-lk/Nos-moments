@@ -8,7 +8,7 @@ Quatre rubriques :
 
 | Onglet | Source | Ce que ça fait |
 |---|---|---|
-| **Restos** | TripAdvisor Content API | On tape un nom → photo, note, nombre d'avis, prix, cuisine et adresse se remplissent. Bouton « Autour de nous ». Vue carte. |
+| **Restos** | OpenStreetMap + Mon Resto' Halal (TripAdvisor en option) | Annuaire de tous les restos de Paris et autour : recherche, quartier, « Près de nous », ouvert ce soir, halal, bien notés, terrasse, végé, cuisines. Horaires, note, score halal, site, Instagram, téléphone. Vue carte de notre liste. |
 | **Sorties** | Ticketmaster Discovery API | Top du moment, ce week-end, ce mois-ci, concerts, spectacles, humour, sport… dans votre ville. Ajout en un clic. |
 | **Ciné** | TMDB (données FR) | Films à l'affiche et prochaines sorties en France, bande-annonce, lien AlloCiné sur chaque film. Wishlist. |
 | **Tout droit** | — | Calendrier : on glisse une envie sur un jour. Les dates de sortie des films et des événements apparaissent en pointillés. Export `.ics` (Google Agenda, iPhone). |
@@ -17,18 +17,22 @@ En plus : un cœur par personne (« Vous deux » quand vous en avez envie tous l
 
 ## Données automatiques (sans clé dans le site)
 
-Chaque nuit, GitHub Actions lance deux scripts Python et enregistre leurs résultats dans `data/` ; le site lit ces fichiers.
+Chaque nuit, GitHub Actions lance des scripts Python et enregistre leurs résultats dans `data/` ; le site lit ces fichiers.
 
 | Script | Source | Ce que ça donne |
 |---|---|---|
 | `scripts/allocine.py` | AlloCiné | Films à l'affiche, sorties de la semaine, films attendus, **séances de vos cinémas** (VO/VF). Dans la fiche d'un film, un horaire touché = planifié dans Tout droit. |
 | `scripts/sorties.py` | « Que faire à Paris » (open data Ville de Paris) + Ticketmaster | Concerts, expos, théâtre, humour, sport, gratuit, ce week-end… |
+| `scripts/restos.py` | OpenStreetMap (API Overpass, sans clé) | Environ 10 800 restos de Paris et de la petite couronne : cuisine, adresse, quartier, horaires, site, téléphone, terrasse, végé, halal… Zone réglable dans `config.json` (`restos.bbox`). |
+| `scripts/halal.py` | Mon Resto' Halal (pages publiques) | Environ 1 400 restos halal d'Île-de-France avec photo, note, nombre d'avis, score halal, alcool ou non, horaires et ce qu'en disent les clients. Une fois par semaine seulement (`FORCE=1` pour forcer). |
 
 **Première fois :**
 1. Mettre le dossier entier dans le dépôt (avec `.github/`, `scripts/`, `data/`).
 2. Dans `scripts/config.json`, mettre vos cinémas. L'identifiant est dans l'adresse de la page du cinéma sur AlloCiné (`…csalle=C0159.html` → `C0159`).
-3. Onglet **Actions** du dépôt → « Données (AlloCiné + sorties) » → **Run workflow**. Ensuite, c'est automatique chaque nuit.
+3. Onglet **Actions** du dépôt → « Données (AlloCiné, sorties, restos) » → **Run workflow**. Ensuite, c'est automatique chaque nuit.
 4. Facultatif : Settings → Secrets and variables → Actions → nouveau secret `TM_API_KEY` (clé gratuite sur developer.ticketmaster.com) pour ajouter les concerts Ticketmaster. La clé reste chez GitHub, jamais dans le site.
+
+Les restos d'OpenStreetMap sont © les contributeurs d'OpenStreetMap, sous licence ODbL : le crédit est affiché sous l'annuaire.
 
 **Pourquoi pas de script Ticketmaster.fr ni TripAdvisor ?** Les deux sites bloquent les requêtes automatiques (Ticketmaster.fr répond `403 dynamic_block`, TripAdvisor utilise DataDome). Ticketmaster passe donc par son API officielle, et TripAdvisor par le bouton ci-dessous.
 

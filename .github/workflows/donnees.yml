@@ -1,4 +1,4 @@
-name: Données (AlloCiné + sorties)
+name: Données (AlloCiné, sorties, restos)
 
 on:
   schedule:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +34,14 @@ jobs:
         continue-on-error: true
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
+
+      - name: Restos (OpenStreetMap)
+        run: python scripts/restos.py
+        continue-on-error: true
+
+      - name: Restos halal (Mon Resto' Halal, une fois par semaine)
+        run: python scripts/halal.py
+        continue-on-error: true
 
       - name: Enregistrer les nouvelles données
         run: |
