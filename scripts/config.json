@@ -1,9 +1,27 @@
 {
   "cinemas": [
-    { "id": "C0159", "nom": "UGC Ciné Cité Les Halles" }
+    {
+      "id": "C0159",
+      "nom": "UGC Ciné Cité Les Halles"
+    }
   ],
   "jours_seances": 7,
   "ville": "Paris",
   "pages_affiche": 3,
-  "jours_sorties": 60
+  "jours_sorties": 60,
+  "restos": {
+    "nom": "Paris",
+    "bbox": [
+      48.815,
+      2.224,
+      48.902,
+      2.47
+    ]
+  },
+  "halal": {
+    "villes": [
+      "75056-paris"
+    ],
+    "pages_max": 80
+  }
 }

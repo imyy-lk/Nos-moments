@@ -385,6 +385,39 @@ dialog.is-cmd{width:min(720px,calc(100vw - 24px));margin-top:9vh}
 .cr small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cr-acts{display:flex;gap:6px;align-items:center;flex:none}
 .cr .in{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--k)}
+
+/* ───────── Trouver un resto (annuaire OSM + halal) ───────── */
+.find-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.find-bar .zsel{flex:1 1 170px;max-width:240px;width:auto;border-radius:99px;padding:11px 16px}
+.find-bar>.btn{flex:none}
+.find-bar .zsel option{background:#2a1d15;color:var(--ink)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.rc{--k:var(--resto);position:relative;display:flex;gap:13px;padding:8px;border-radius:18px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);cursor:pointer;transition:background .3s,transform .35s var(--spring)}
+.rc:hover{background:var(--glass-hi);transform:translateY(-2px)}
+.rc .th{width:88px;min-height:88px;flex:none;border-radius:12px;background:#3b2e25 center/cover;display:grid;place-items:center;font:italic 300 32px var(--serif);color:var(--k)}
+.rc .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;padding:3px 44px 3px 0}
+.rc h3{font:400 18px/1.2 var(--serif);font-variation-settings:"opsz" 30;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .sub{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.rc .add-fab{top:8px;right:8px;bottom:auto;width:36px;height:36px}
+.tg{display:inline-flex;gap:3px;align-items:center;font:500 11.5px/1 var(--ui);padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--ink-2)}
+.tg svg{width:11px;height:11px}
+.tg small{font-size:inherit;color:var(--mute);font-weight:400}
+.tg.open{background:rgba(127,209,155,.16);color:#BDEBCB}
+.tg.shut{color:var(--mute);background:rgba(255,255,255,.05)}
+.tg.hal{background:color-mix(in oklab,var(--brass) 22%,transparent);color:var(--brass)}
+.more-row{display:flex;justify-content:center;margin-top:18px}
+.mini-h{font:500 13px var(--ui);color:var(--mute);margin:20px 0 6px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;color:var(--ink-2)}
+.hours b{font-weight:500}
+.hours .today{color:var(--k)}
+.fb{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px;color:var(--ink-2)}
+.fb li{display:flex;gap:9px}
+.fb li::before{content:"+";flex:none;width:10px;color:#9FE0B3;font-weight:600}
+.fb.neg{margin-top:6px}
+.fb.neg li::before{content:"−";color:var(--danger)}
+.osm-note{font-size:12px;color:var(--mute);margin:14px 0 0}
+.osm-note a{color:inherit}
 .cr .in svg{width:15px;height:15px}
 .ib{width:36px;height:36px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);display:grid;place-items:center}
 .ib:hover{background:var(--glass-hi)}
@@ -594,6 +627,7 @@ const P = {
   locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 
@@ -652,7 +686,7 @@ const S = {
   disc: {
     sortie: { chip: 'top', q: '', res: null, loading: false, err: '' },
     film: { now: null, soon: null, err: '', loading: false },
-    resto: { near: null, loading: false, err: '' },
+    resto: { near: null, loading: false, err: '', q: '', zone: '', cuis: '', pos: null, n: 24, list: null, res: [], picks: [] },
   },
   cal: { y: now0.getFullYear(), m: now0.getMonth(), sel: todayIso() },
   sync: 'off',
@@ -914,7 +948,7 @@ const skels = (n, cls) => Array.from({ length: n }, () => `<div class="skel ${cl
 
 /* ───────── Liste commune (filtres) ───────── */
 const LIST_META = {
-  resto: ['Notre liste', ['Aucun resto pour l’instant', 'Cherchez une adresse ci-dessus ou collez un lien TripAdvisor.']],
+  resto: ['Notre liste', ['Aucun resto pour l’instant', 'Piochez dans l’annuaire ci-dessus ou collez un lien.']],
   sortie: ['Nos sorties', ['Aucune sortie prévue', 'Piochez dans les idées ci-dessus ou collez un lien Fnac Spectacles.']],
   film: ['Notre wishlist', ['Aucun film dans la wishlist', 'Ajoutez un film depuis l’affiche ou cherchez-le par son titre.']],
 };
@@ -945,21 +979,223 @@ function listSection(kind) {
 }
 function setupBox(kind, txt) { return `<div class="setup"><p>${txt}</p><button class="btn soft" data-act="settings" data-sec="keys">${ic('sliders')}Brancher</button></div>`; }
 
+/* ───────── Annuaire des restos : OpenStreetMap + Mon Resto' Halal (data/*.json) ───────── */
+const RD = { ready: false, p: null, err: '', all: [], zones: [] };
+const ARR = z => /^\d{1,2}(er|e)$/.test(z || '');
+const zoneLabel = z => ARR(z) ? 'Paris ' + z : (z || '');
+const distM = (a, b) => Math.hypot((a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180), (a.lat - b.lat) * 111320);
+const fmtDist = m => m < 950 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(m < 9500 ? 1 : 0).replace('.', ',') + ' km';
+const FLAG_FR = ['Terrasse', 'Végétarien', 'Vegan', 'Halal', 'Sans gluten', 'Réservation', 'Livraison', 'À emporter', '', 'Casher'];
+const RCHIPS = [['open', 'Ouvert ce soir'], ['halal', 'Halal'], ['top', 'Bien notés'], ['terr', 'Terrasse'], ['veg', 'Végé']];
+const RCUIS = ['Japonais', 'Italien', 'Libanais', 'Marocain', 'Coréen', 'Indien', 'Thaï', 'Français', 'Bistrot', 'Brunch', 'Burger', 'Pizza', 'Chinois', 'Vietnamien'];
+const RSRC = { osm: 'osm', mrh: 'monrestohalal' };
+
+function ensureRestos() {
+  if (RD.p) return RD.p;
+  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  RD.p = Promise.all([get('data/restos.json'), get('data/halal.json')]).then(([o, h]) => {
+    const all = [], cell = .002, grid = new Map(), gk = (a, b) => Math.floor(a / cell) + ':' + Math.floor(b / cell);
+    for (const r of h?.restos || []) {
+      const [id, name, lat, lng, cuis, addr, cp, zone, rating, reviews, budget, grade, score, alcohol, hours, photo, tel, gmaps, plus, moins, closed] = r;
+      const x = { src: 'mrh', id, name, lat, lng, cuis, addr, cp, zone, rating, reviews, budget, grade, score, alcohol, hours, photo, tel, gmaps, plus, moins, closed, halal: true, flags: 0, site: '', insta: '' };
+      all.push(x); const k = gk(lat, lng); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(x);
+    }
+    const STOP = new Set(['restaurant', 'resto', 'the', 'les', 'chez', 'paris', 'cafe', 'bar', 'grill', 'burger', 'pizza', 'sushi']);
+    const words = s => norm(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w));
+    for (const r of o?.restos || []) {
+      const [id, name, lat, lng, cuis, addr, cp, zone, site, tel, hours, flags, insta] = r;
+      const x = { src: 'osm', id, name, lat, lng, cuis, addr, cp, zone, site, tel, hours, flags, insta, halal: !!(flags & 8), rating: 0, reviews: 0, photo: '' };
+      // Même resto déjà dans l'annuaire halal ? On complète sa fiche et on n'en garde qu'une.
+      const ws = words(name), nn = norm(name); let twin = null;
+      for (let dx = -1; dx <= 1 && !twin; dx++) for (let dy = -1; dy <= 1 && !twin; dy++)
+        twin = (grid.get((Math.floor(lat / cell) + dx) + ':' + (Math.floor(lng / cell) + dy)) || []).find(hx => distM(hx, x) < 90 && (norm(hx.name) === nn || words(hx.name).some(w => ws.includes(w)))) || null;
+      if (twin) { twin.site ||= site; twin.insta ||= insta; twin.flags |= flags; twin.cuis ||= cuis; continue; }
+      all.push(x);
+    }
+    for (const x of all) { x.n = norm(x.name); x.s = norm([x.name, x.cuis, x.zone, zoneLabel(x.zone), x.addr].join(' ')); }
+    const cnt = {}; all.forEach(x => { if (x.zone) cnt[x.zone] = (cnt[x.zone] || 0) + 1; });
+    RD.zones = [...Object.keys(cnt).filter(ARR).sort((a, b) => parseInt(a) - parseInt(b)), ...Object.keys(cnt).filter(z => !ARR(z) && cnt[z] >= 5).sort((a, b) => a.localeCompare(b, 'fr'))];
+    RD.all = all; RD.ready = all.length > 0; RD.err = RD.ready ? '' : 'L’annuaire des restos n’est pas disponible pour l’instant.';
+    // Idées du moment pour le hero : bien notés avec photo, qui tournent chaque jour
+    const PC = { lat: 48.8566, lng: 2.3488 }; const top = all.filter(x => x.photo && !x.closed && x.rating >= 4.5 && x.reviews >= 150 && distM(PC, x) < 8000).sort((a, b) => rScore(b) - rScore(a)).slice(0, 48);
+    const day = Math.floor(Date.now() / 864e5); S.disc.resto.picks = Array.from({ length: Math.min(8, top.length) }, (_, i) => restoItem(top[(day * 8 + i) % top.length]));
+  }).then(() => {
+    if (S.tab === 'resto' && $('#find')) { if ($('#find').contains(document.activeElement)) paintFind(); else viewResto($('#view')); }
+    renderHero();
+  });
+  return RD.p;
+}
+const rScore = x => (x.rating ? x.rating * Math.log10(x.reviews + 10) / 3 : 2.2) + (x.photo ? .6 : 0) + (x.hours ? .3 : 0) + (x.site ? .2 : 0) + (x.cuis ? .2 : 0) - (x.flags & 256 ? 1.5 : 0);
+
+function restoItem(x) {
+  const city = ARR(x.zone) ? 'Paris' : x.zone;
+  return { kind: 'resto', source: RSRC[x.src], extId: x.id, title: x.name, image: x.photo || '', cuisine: x.cuis || '',
+    address: [x.addr, [x.cp, city].filter(Boolean).join(' ')].filter(Boolean).join(', '), city: zoneLabel(x.zone), lat: x.lat, lng: x.lng,
+    rating: x.rating || 0, reviews: x.reviews || 0, priceLevel: x.budget ? '€'.repeat(x.budget) : '',
+    website: http(x.site), phone: x.tel || '', hours: x.hours || '', insta: http(x.insta), gmaps: http(x.gmaps),
+    halal: x.halal ? (x.grade || 'oui') : '', halalScore: x.score || 0, alcohol: x.src === 'mrh' ? !!x.alcohol : null,
+    plus: x.plus || [], moins: x.moins || [], tags: FLAG_FR.filter((t, b) => t && b !== 3 && x.flags & (1 << b)),
+    url: x.src === 'mrh' ? 'https://mon-resto-halal.com/restaurant/' + x.id : `https://www.openstreetmap.org/${{ n: 'node', w: 'way', r: 'relation' }[x.id[0]]}/${x.id.slice(1)}` };
+}
+
+/* Horaires au format OpenStreetMap (« Mo-Fr 12:00-14:30,19:00-22:30; Su off ») */
+const OHD = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], OHFR = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const ohCache = new Map();
+function parseOH(h) {
+  if (!h) return null; if (ohCache.has(h)) return ohCache.get(h);
+  let week = null;
+  try {
+    if (/^\s*24\/7\s*$/.test(h)) week = Array(7).fill([[0, 1440]]);
+    else {
+      week = Array(7).fill(null);
+      for (const rule of h.trim().split(/\s*(?:;|\|\|)\s*/)) rule.split(/,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/).forEach((part, pi) => {
+        const m = part.trim().match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)*)(.*)$/); if (!m) return;
+        const ds = m[1].trim().replace(/,$/, ''), rest = m[2].trim();
+        let days = [];
+        if (!ds) days = [0, 1, 2, 3, 4, 5, 6];
+        else for (const tok of ds.split(/\s*,\s*/)) {
+          const p = tok.split(/\s*-\s*/), a = OHD.indexOf(p[0]); if (a < 0) continue;
+          if (p.length < 2) { days.push(a); continue; }
+          const b = OHD.indexOf(p[1]); if (b < 0) continue;
+          for (let d = a, n = 0; n < 7; d = (d + 1) % 7, n++) { days.push(d); if (d === b) break; }
+        }
+        if (!days.length) return;
+        let spans = [];
+        if (!/^(off|closed)$/i.test(rest)) {
+          for (const t of rest.split(/\s*,\s*/)) {
+            const mm = t.match(/^(\d{1,2}):(\d\d)\s*-\s*(\d{1,2}):(\d\d)\+?$/); if (!mm) continue;
+            const a = +mm[1] * 60 + +mm[2]; let b = +mm[3] * 60 + +mm[4]; if (b <= a) b += 1440; spans.push([a, b]);
+          }
+          if (!spans.length) return;
+        }
+        days.forEach(d => { week[d] = pi > 0 && week[d] ? week[d].concat(spans) : spans; });
+      });
+      if (week.every(x => x === null)) week = null;
+    }
+  } catch { week = null; }
+  ohCache.set(h, week); return week;
+}
+function openAt(week, dt) {
+  if (!week) return null;
+  const d = (dt.getDay() + 6) % 7, m = dt.getHours() * 60 + dt.getMinutes(), today = week[d], prev = week[(d + 6) % 7];
+  if (today?.some(([a, b]) => m >= a && m < b)) return true;
+  if (prev?.some(([, b]) => b > 1440 && m + 1440 < b)) return true;
+  return today == null ? null : false;
+}
+const ohHM = x => `${pad(Math.floor(x / 60) % 24)}:${pad(x % 60)}`;
+function ohStatus(h, dt = new Date()) {
+  const w = parseOH(h), o = openAt(w, dt); if (o == null) return null;
+  const d = (dt.getDay() + 6) % 7, m = dt.getHours() * 60 + dt.getMinutes();
+  if (o) {
+    const sp = (w[d] || []).find(([a, b]) => m >= a && m < b) || (w[(d + 6) % 7] || []).map(([a, b]) => [a - 1440, b - 1440]).find(([a, b]) => m >= a && m < b);
+    return { open: true, txt: sp && sp[1] - m < 1440 ? 'Ouvert jusqu’à ' + ohHM(sp[1]) : 'Ouvert' };
+  }
+  const nxt = (w[d] || []).filter(([a]) => a > m).sort((x, y) => x[0] - y[0])[0];
+  return { open: false, txt: nxt ? 'Ouvre à ' + ohHM(nxt[0]) : 'Fermé' };
+}
+function hoursHtml(h) {
+  const w = parseOH(h); if (!w) return h ? `<p class="help">${esc(h)}</p>` : '';
+  const td = (new Date().getDay() + 6) % 7, f = x => ohHM(x).replace(':', ' h ').replace(' h 00', ' h');
+  return `<div class="hours">${w.map((s, i) => `<b class="${i === td ? 'today' : ''}">${OHFR[i]}</b><span class="${i === td ? 'today' : ''}">${s == null ? '—' : s.length ? s.map(([a, b]) => f(a) + ' – ' + f(b)).join(', ') : 'Fermé'}</span>`).join('')}</div>`;
+}
+
+/* Recherche dans l'annuaire */
+function findRestos() {
+  const f = S.disc.resto, q = norm(f.q.trim()), toks = q.split(/\s+/).filter(Boolean), cu = norm(f.cuis);
+  const ev = new Date(); if (ev.getHours() * 60 + ev.getMinutes() < 20 * 60 + 30) ev.setHours(20, 30, 0, 0);
+  let res = RD.all.filter(x => !x.closed && (!f.zone || x.zone === f.zone)
+    && (!cu || norm(x.cuis).includes(cu) || (cu === 'pizza' && x.n.includes('pizz')))
+    && (!f.halal || x.halal) && (!f.terr || x.flags & 1) && (!f.veg || x.flags & 6)
+    && (!f.top || (x.rating >= 4.5 && x.reviews >= 80))
+    && (!toks.length || toks.every(t => x.s.includes(t)))
+    && (!f.open || openAt(parseOH(x.hours), ev) === true));
+  const nameSc = x => !q ? 0 : x.n === q ? 30 : x.n.startsWith(q) ? 20 : x.n.includes(q) ? 10 : 0;
+  if (f.pos) { res.forEach(x => { x.d = distM(f.pos, x); }); res = res.filter(x => x.d < 5000).sort((a, b) => a.d - b.d); }
+  else res.sort((a, b) => (nameSc(b) + rScore(b)) - (nameSc(a) + rScore(a)));
+  return res;
+}
+function quickRestos(q, n = 6) {
+  const toks = norm(q.trim()).split(/\s+/).filter(Boolean); if (!RD.ready || !toks.length) return [];
+  const nq = norm(q.trim()), sc = x => (x.n.startsWith(nq) ? 20 : x.n.includes(nq) ? 10 : 0) + rScore(x);
+  return RD.all.filter(x => toks.every(t => x.s.includes(t))).sort((a, b) => sc(b) - sc(a)).slice(0, n).map(restoItem);
+}
+
 /* ───────── Vue Restos ───────── */
+function rcCard(x, i) {
+  const st = ohStatus(x.hours), added = dupe(RSRC[x.src], x.id), f = S.disc.resto;
+  const sub = [(x.cuis || '').split(', ').slice(0, 2).join(', '), zoneLabel(x.zone), f.pos && x.d != null ? fmtDist(x.d) : ''].filter(Boolean).join(', ');
+  return `<article class="rc" data-act="preview" data-kind="resto" data-i="${i}" tabindex="0">
+    <div class="th" style="${x.photo ? `background-image:${esc(cssUrl(x.photo))}` : ''}">${x.photo ? '' : esc(initials(x.name))}</div>
+    <div class="tx"><h3>${esc(x.name)}</h3><div class="sub">${esc(sub || 'Restaurant')}</div>
+      <div class="tags">${st ? `<span class="tg ${st.open ? 'open' : 'shut'}">${esc(st.txt)}</span>` : ''}${x.rating ? `<span class="tg">${ic('star')}${String(x.rating).replace('.', ',')}<small>(${x.reviews.toLocaleString('fr-FR')})</small></span>` : ''}${x.halal ? `<span class="tg hal">Halal${x.grade ? ' ' + esc(x.grade) : ''}</span>` : ''}${x.budget ? `<span class="tg">${'€'.repeat(x.budget)}</span>` : ''}${x.flags & 1 ? '<span class="tg">Terrasse</span>' : ''}</div></div>
+    <button class="add-fab ${added ? 'added' : ''}" data-act="disc-add" data-kind="resto" data-i="${i}" title="${added ? 'Déjà dans notre liste' : 'Ajouter à notre liste'}" aria-label="${added ? 'Déjà dans notre liste' : 'Ajouter ' + esc(x.name)}">${ic(added ? 'check' : 'plus')}</button></article>`;
+}
+function findInner() {
+  const f = S.disc.resto;
+  if (!RD.ready) return RD.err ? '' : `<div class="rgrid">${Array.from({ length: 6 }, () => '<div class="skel" style="height:106px;border-radius:18px"></div>').join('')}</div>`;
+  if (!f.list) f.list = findRestos();
+  f.res = f.list.slice(0, f.n).map(restoItem);
+  const n = f.list.length;
+  return `<div class="chips" role="group" aria-label="Filtres">${RCHIPS.map(([k, l]) => `<button class="chip" data-act="rchip" data-v="${k}" aria-pressed="${!!f[k]}">${l}</button>`).join('')}${RCUIS.map(c => `<button class="chip" data-act="rcuis" data-v="${c}" aria-pressed="${f.cuis === c}">${c}</button>`).join('')}</div>
+    <p class="help" style="margin:4px 0 14px">${n ? `${n.toLocaleString('fr-FR')} resto${n > 1 ? 's' : ''}${f.pos ? ' à moins de 5 km, du plus proche au plus loin' : f.open ? ' ouverts ce soir à 20 h 30 (d’après les horaires connus)' : ''}` : ''}</p>
+    ${n ? `<div class="rgrid">${f.list.slice(0, f.n).map(rcCard).join('')}</div>` : `<div class="empty"><h4>Aucun resto avec ces filtres</h4><p>Retirez un filtre ou changez de quartier.</p></div>`}
+    ${n > f.n ? `<div class="more-row"><button class="btn ghost" data-act="rmore">Voir ${Math.min(24, n - f.n)} restos de plus</button></div>` : ''}`;
+}
+function paintFind(reset) {
+  const f = S.disc.resto; if (reset) { f.list = null; f.n = 24; }
+  const el = $('#rFind'); if (el) el.innerHTML = findInner();
+}
 function viewResto(v) {
   const d = S.disc.resto;
   v.innerHTML = `
-    <section class="sec">
-      <div class="sec-h"><div><h2>Nos restos</h2><p>Tape un nom : la fiche TripAdvisor (photo, note, prix, adresse) se remplit toute seule.</p></div></div>
-      ${taReady() ? `<div class="row">
-          <label class="field">${ic('search')}<span class="sr">Chercher un resto</span><input data-in="taq" placeholder="Chercher sur TripAdvisor : « Bouillon Chartier », « ramen Paris 2 »…" autocomplete="off"></label>
-          <button class="btn ghost" data-act="near">${ic('locate')}Autour de nous</button></div>
-        <div class="sugg" id="taSugg"></div>
-        ${d.loading ? `<p class="help">Recherche autour de vous…</p>` : ''}${d.err ? `<p class="err">${esc(d.err)}</p>` : ''}`
-      : setupBox('resto', `<b>TripAdvisor n'est pas encore branché.</b> En attendant, colle un lien TripAdvisor (le nom et la ville sont extraits du lien) ou ajoute à la main.`)}
+    <section class="sec" id="find">
+      <div class="sec-h"><div><h2>Trouver un resto</h2><p>${RD.ready ? `${RD.all.length.toLocaleString('fr-FR')} adresses à Paris et autour : tous les restos d’OpenStreetMap, et les adresses halal de Mon Resto’ Halal avec photo, note et horaires. Un clic sur <b>+</b> et c’est dans notre liste.` : RD.err ? esc(RD.err) : 'Chargement de l’annuaire…'}</p></div></div>
+      <div class="find-bar">
+        <label class="field">${ic('search')}<span class="sr">Chercher un resto</span><input data-in="rq" value="${esc(d.q)}" placeholder="Un nom, une cuisine, une rue…" autocomplete="off" enterkeyhint="search"></label>
+        <select class="input zsel" data-in="rzone" aria-label="Quartier"><option value="">Tous les quartiers</option>${RD.zones.map(z => `<option value="${esc(z)}" ${d.zone === z ? 'selected' : ''}>${esc(zoneLabel(z))}</option>`).join('')}</select>
+        <button class="btn ${d.pos ? '' : 'ghost'}" data-act="rnear" aria-pressed="${!!d.pos}">${ic('locate')}Près de nous</button>
+      </div>
+      <div id="rFind">${findInner()}</div>
+      <p class="osm-note">Restos : <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a> et <a href="https://mon-resto-halal.com/" target="_blank" rel="noopener">Mon Resto’ Halal</a>, mis à jour automatiquement.</p>
     </section>
+    ${taReady() ? `<section class="sec">
+      <div class="sec-h"><div><h2>Sur TripAdvisor</h2><p>Tape un nom : la fiche TripAdvisor (photo, note, prix, adresse) se remplit toute seule.</p></div></div>
+      <div class="row">
+        <label class="field">${ic('search')}<span class="sr">Chercher sur TripAdvisor</span><input data-in="taq" placeholder="« Bouillon Chartier », « ramen Paris 2 »…" autocomplete="off"></label>
+        <button class="btn ghost" data-act="near">${ic('locate')}Autour de nous</button></div>
+      <div class="sugg" id="taSugg"></div>
+      ${d.loading ? `<p class="help">Recherche autour de vous…</p>` : ''}${d.err ? `<p class="err">${esc(d.err)}</p>` : ''}
+    </section>` : ''}
     ${listSection('resto')}`;
   if (S.list.resto.view === 'map') drawMap();
+  ensureRestos();
+}
+function restoNear(btn) {
+  const f = S.disc.resto;
+  if (f.pos) { f.pos = null; paintFind(true); viewResto($('#view')); return; }
+  if (!navigator.geolocation) return toast('Géolocalisation indisponible sur cet appareil');
+  btn.disabled = true;
+  navigator.geolocation.getCurrentPosition(p => { f.pos = { lat: p.coords.latitude, lng: p.coords.longitude }; f.list = null; f.n = 24; viewResto($('#view')); },
+    () => { btn.disabled = false; toast('Position refusée : autorisez la localisation pour ce site.'); }, { timeout: 12000, maximumAge: 300000 });
+}
+function restoExtra(d) {
+  const facts = [];
+  if (d.rating && d.source !== 'tripadvisor') facts.push(['star', `${String(d.rating).replace('.', ',')}/5, ${(d.reviews || 0).toLocaleString('fr-FR')} avis`]);
+  if (d.halal) facts.push(['check', /^[A-E]$/.test(d.halal) ? `Halal, score ${d.halal}${d.halalScore ? ` (${d.halalScore}/100)` : ''}` : 'Halal']);
+  if (d.alcohol === false) facts.push(['check', 'Sans alcool']); else if (d.alcohol === true) facts.push(['x', 'Sert de l’alcool']);
+  (d.tags || []).forEach(t => facts.push(['check', t]));
+  const st = ohStatus(d.hours); if (st) facts.unshift(['clock', st.txt]);
+  return `${facts.length ? `<div class="facts">${facts.map(([i, f]) => `<span class="fact">${ic(i)}${esc(f)}</span>`).join('')}</div>` : ''}
+    ${d.hours ? `<h4 class="mini-h">Horaires</h4>${hoursHtml(d.hours)}` : ''}
+    ${d.plus?.length ? `<h4 class="mini-h">Ce qu’en disent les clients, d’après Mon Resto’ Halal</h4><ul class="fb">${d.plus.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${d.moins?.length ? `<ul class="fb neg">${d.moins.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}` : ''}`;
+}
+function restoLinks(d) {
+  const out = [];
+  if (http(d.website)) out.push(`<a class="btn ghost sm" href="${esc(d.website)}" target="_blank" rel="noopener">${ic('link')}Site du resto</a>`);
+  if (http(d.insta)) out.push(`<a class="btn ghost sm" href="${esc(d.insta)}" target="_blank" rel="noopener">${ic('ext')}Instagram</a>`);
+  if (http(d.gmaps)) out.push(`<a class="btn ghost sm" href="${esc(d.gmaps)}" target="_blank" rel="noopener">${ic('pin')}Google Maps</a>`);
+  if (d.phone) out.push(`<a class="btn ghost sm" href="tel:${esc(d.phone.replace(/[^\d+]/g, ''))}">${ic('phone')}${esc(d.phone)}</a>`);
+  return out.join('');
 }
 
 /* ───────── Données du script nocturne (data/*.json) ───────── */
@@ -985,7 +1221,7 @@ function seancesFor(it) {
   const n = new Date(Date.now() - 15 * 60e3); const now = `${iso(n)}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
   return (c.seances?.[id] || []).filter(s => s.start >= now);
 }
-const SRC_LABEL = { ticketmaster: 'Ticketmaster', paris: 'Que faire à Paris', tripadvisor: 'TripAdvisor', tmdb: 'TMDB', fnac: 'Fnac Spectacles', allocine: 'AlloCiné', thefork: 'TheFork' };
+const SRC_LABEL = { ticketmaster: 'Ticketmaster', paris: 'Que faire à Paris', tripadvisor: 'TripAdvisor', tmdb: 'TMDB', fnac: 'Fnac Spectacles', allocine: 'AlloCiné', thefork: 'TheFork', osm: 'OpenStreetMap', monrestohalal: 'Mon Resto’ Halal' };
 
 /* ───────── Vue Sorties ───────── */
 function viewSortie(v) {
@@ -1233,7 +1469,7 @@ function subFor(i) {
 }
 const tileItem = i => ({ key: 'i:' + i.id, kind: i.kind, title: i.title, image: i.backdrop || i.image, poster: i.image, sub: subFor(i), ref: { t: 'item', id: i.id } });
 const tileDisc = (d, kind, idx) => ({ key: 'd:' + kind + ':' + idx, kind, title: d.title, image: d.backdrop || d.image, poster: d.image, disc: true,
-  sub: kind === 'film' ? (d.date > todayIso() ? 'Sortie le ' + fmt(d.date, { day: 'numeric', month: 'short' }) : 'À l’affiche') : capFirst(fmtDay(d.date)), ref: { t: 'disc', kind, i: idx } });
+  sub: kind === 'film' ? (d.date > todayIso() ? 'Sortie le ' + fmt(d.date, { day: 'numeric', month: 'short' }) : 'À l’affiche') : kind === 'resto' ? [(d.cuisine || '').split(',')[0], d.city].filter(Boolean).join(', ') : capFirst(fmtDay(d.date)), ref: { t: 'disc', kind, i: idx } });
 function refValid(t) {
   if (!t) return false;
   if (t.ref.t === 'item') { const it = getItem(t.ref.id); return !!(it && !it.deleted); }
@@ -1252,7 +1488,7 @@ function heroTiles(kind) {
   }
   byKind(kind).filter(i => !i.done).sort((a, b) => both(b) - both(a) || (b.plannedAt ? 1 : 0) - (a.plannedAt ? 1 : 0) || (b.created || 0) - (a.created || 0)).forEach(i => push(tileItem(i)));
   const disc = kind === 'film' ? [...(S.disc.film.now || []).map((d, i) => [d, i]), ...(S.disc.film.soon || []).map((d, i) => [d, 1000 + i])]
-    : kind === 'sortie' ? (S.disc.sortie.res || []).map((d, i) => [d, i]) : [];
+    : kind === 'sortie' ? (S.disc.sortie.res || []).map((d, i) => [d, i]) : (S.disc.resto.picks || []).map((d, i) => [d, 1000 + i]);
   disc.forEach(([d, i]) => { if (!dupe(d.source, d.extId)) push(tileDisc(d, kind, i)); });
   CATS[kind].forEach(([l, v]) => push({ key: 'c:' + kind + ':' + l, kind, title: l, sub: '', ref: { t: 'cat', kind, v: v || l } }));
   return out;
@@ -1362,10 +1598,10 @@ function fillSide(t) {
   setBg($('#print'), t.kind === 'film' ? (t.poster || t.image) : (t.image || t.poster));
   $('#print').classList.toggle('noimg', !(t.image || t.poster));
   const k = KINDS[t.kind];
-  const facts = t.kind === 'resto' ? [it.rating && `${String(it.rating).replace('.', ',')} sur TripAdvisor`, it.priceLevel, shortAddr(it)]
+  const facts = t.kind === 'resto' ? [it.rating && (it.source === 'tripadvisor' ? `${String(it.rating).replace('.', ',')} sur TripAdvisor` : `${String(it.rating).replace('.', ',')}/5 (${(it.reviews || 0).toLocaleString('fr-FR')} avis)`), it.halal && 'halal', it.priceLevel, shortAddr(it)]
     : t.kind === 'sortie' ? [it.date && fmtLong(it.date) + (it.time ? ' à ' + it.time : ''), it.venue, it.price]
     : [it.date && (it.date > todayIso() ? 'Sortie le ' + fmt(it.date, { day: 'numeric', month: 'long' }) : 'En salle'), it.genre, it.runtime && `${Math.floor(it.runtime / 60)} h ${pad(it.runtime % 60)}`];
-  const kick = t.ref.t === 'disc' ? (t.kind === 'film' ? 'À l’affiche' : 'Idée de sortie') : (both(it) ? 'Envie à deux' : it.plannedAt ? 'Prévu ' + fmtDay(it.plannedAt) : 'Dans notre liste');
+  const kick = t.ref.t === 'disc' ? (t.kind === 'film' ? 'À l’affiche' : t.kind === 'resto' ? 'Bien noté en ce moment' : 'Idée de sortie') : (both(it) ? 'Envie à deux' : it.plannedAt ? 'Prévu ' + fmtDay(it.plannedAt) : 'Dans notre liste');
   $('#side').innerHTML = `<small>${esc(kick)}</small><h3>${esc(it.title)}</h3><p>${esc(facts.filter(Boolean).join(', '))}</p>
     <div class="pills">${t.ref.t === 'item'
       ? `<button class="pill w" data-act="plan" data-id="${it.id}">${it.plannedAt ? 'Changer la date' : 'Planifier'}</button><button class="pill" data-act="open" data-id="${it.id}">Voir la fiche</button>`
@@ -1385,8 +1621,8 @@ function heroTile(key, el) {
 function catAction(t) {
   const k = t.ref.kind;
   if (k === 'resto') {
-    if (!taReady()) return openForm('resto', { cuisine: t.title });
-    toContent(); setTimeout(() => { const i = $('[data-in=taq]'); if (i) { i.value = `${t.title.toLowerCase()} ${S.set.city || 'Paris'}`; i.focus(); taInline(i.value); } }, 450);
+    const f = S.disc.resto; f.cuis = RCUIS.includes(t.title) ? t.title : ''; f.q = f.cuis ? '' : t.title; f.list = null; f.n = 24;
+    if (S.tab === 'resto') viewResto($('#view')); toContent();
   } else if (k === 'sortie') {
     if (!hasKey('tm')) return openSettings('keys');
     S.disc.sortie.chip = t.ref.v; S.disc.sortie.res = null; toContent(); loadSorties();
@@ -1439,8 +1675,8 @@ function checkAdd() {
   const t = d.t || '';
   const kind = /Movie/.test(t) ? 'film' : /Event/.test(t) ? 'sortie' : /Restaurant|Food|LocalBusiness|Cafe|Bar/.test(t) ? 'resto'
     : /allocine/.test(host) ? 'film' : /ticketmaster|fnac|francebillet|seetickets|shotgun/.test(host) ? 'sortie' : 'resto';
-  const source = /tripadvisor/.test(host) ? 'tripadvisor' : /ticketmaster/.test(host) ? 'ticketmaster' : /fnac|francebillet/.test(host) ? 'fnac' : /allocine/.test(host) ? 'allocine' : /thefork/.test(host) ? 'thefork' : 'lien';
-  const extId = ((d.u || '').match(/-d(\d+)-|cfilm=(\d+)|idmanif\/(\d+)/) || []).slice(1).find(Boolean) || d.u;
+  const source = /mon-resto-halal/.test(host) ? 'monrestohalal' : /tripadvisor/.test(host) ? 'tripadvisor' : /ticketmaster/.test(host) ? 'ticketmaster' : /fnac|francebillet/.test(host) ? 'fnac' : /allocine/.test(host) ? 'allocine' : /thefork/.test(host) ? 'thefork' : 'lien';
+  const extId = ((d.u || '').match(/-d(\d+)-|cfilm=(\d+)|idmanif\/(\d+)|mon-resto-halal\.com\/restaurant\/([a-z0-9-]+)/) || []).slice(1).find(Boolean) || d.u;
   const ex = dupe(source, extId); if (ex) { toast('Déjà dans notre liste'); S.tab = ex.kind; render(); return openDetail(ex.id); }
   const me = S.set.me; const it = { id: uid(), kind, source, extId, title: prettyTitle(d.n), image: d.i || '', url: d.u || '', created: Date.now(), addedBy: me || '', likes: me ? { [me]: true } : {} };
   if (kind === 'resto') Object.assign(it, { cuisine: d.k || '', address: d.a || '', city: d.c || '', rating: +d.r || 0, reviews: +d.v || 0, priceLevel: d.p || '', lat: d.g ? +d.g[0] : null, lng: d.g ? +d.g[1] : null });
@@ -1524,7 +1760,7 @@ async function cmdSearch(raw) {
     const [fri, sun] = weekend();
     const we = S.data?.sorties ? S.data.sorties.events.filter(e => e.date >= fri && e.date <= sun && e.image).slice(0, 4).map(dataSortie) : [];
     box.innerHTML = `<div class="quick">${[['resto', 'Un resto', 'resto'], ['sortie', 'Une sortie', 'ticket'], ['film', 'Un film', 'film']].map(([k, l, i]) => `<button class="qk" data-act="add" data-kind="${k}" style="--k:var(--${k})">${ic(i)}<span>${l}</span><small>à la main</small></button>`).join('')}</div>
-      <p class="help">Tapez un nom pour chercher dans votre liste, les films AlloCiné et l’agenda de Paris. Vous pouvez aussi coller un lien TripAdvisor, AlloCiné, Fnac Spectacles ou Ticketmaster.</p>
+      <p class="help">Tapez un nom pour chercher dans votre liste, l’annuaire des restos, les films AlloCiné et l’agenda de Paris. Vous pouvez aussi coller un lien Mon Resto’ Halal, TripAdvisor, AlloCiné, Fnac Spectacles ou Ticketmaster.</p>
       ${sec('À l’affiche', films.map(push).join(''))}${sec('Ce week-end à Paris', we.map(push).join(''))}`;
     return;
   }
@@ -1539,8 +1775,10 @@ async function cmdSearch(raw) {
   const films = S.data?.cine ? rank([...S.data.cine.affiche, ...(S.data.cine.a_venir || [])].filter((f, i, a) => a.findIndex(x => x.id === f.id) === i), f => f.title).slice(0, 5).map(acFilm)
     : rank((S.disc.film.now || []).concat(S.disc.film.soon || []), f => f.title).slice(0, 5);
   const sorties = S.data?.sorties ? rank(S.data.sorties.events.filter(e => (e.until || e.date) >= t), e => [e.title, e.venue, e.genre].join(' ')).slice(0, 6).map(dataSortie) : [];
+  const restos = quickRestos(q, 6);
+  if (!RD.ready && !RD.err) ensureRestos().then(() => { if (CMD.q === q && $('#cr')) cmdSearch(q); });
   box.innerHTML = sec('Dans notre liste', mine.map(i => rowHtml(i, `data-id="${i.id}"`)).join(''))
-    + sec('Films', films.map(push).join('')) + sec('Sorties', sorties.map(push).join(''))
+    + sec('Restos', restos.map(push).join('')) + sec('Films', films.map(push).join('')) + sec('Sorties', sorties.map(push).join(''))
     + (taReady() ? `<h4 class="cmd-sec">Restos sur TripAdvisor</h4><div id="crTa"><p class="help">Recherche…</p></div>` : '')
     + `<h4 class="cmd-sec">Ajouter « ${esc(q)} » à la main</h4><div class="quick sm">${[['resto', 'Resto'], ['sortie', 'Sortie'], ['film', 'Film']].map(([k, l]) => `<button class="qk" data-act="cmd-new" data-kind="${k}" style="--k:var(--${k})">${ic('plus')}<span>${l}</span></button>`).join('')}</div>`;
   if (taReady()) {
@@ -1597,7 +1835,7 @@ function openDetail(id) {
   const facts = [];
   if (it.kind === 'resto') {
     if (it.cuisine) facts.push(['resto', it.cuisine]); if (it.priceLevel) facts.push(['star', it.priceLevel]);
-    if (it.rating) facts.push(['star', `${String(it.rating).replace('.', ',')}/5 · ${(it.reviews || 0).toLocaleString('fr-FR')} avis TripAdvisor`]);
+    if (it.rating && it.source === 'tripadvisor') facts.push(['star', `${String(it.rating).replace('.', ',')}/5 · ${(it.reviews || 0).toLocaleString('fr-FR')} avis TripAdvisor`]);
     if (it.ranking) facts.push(['arrow', it.ranking]);
   } else if (it.kind === 'sortie') {
     if (it.date) facts.push(['cal', fmtLong(it.date) + (it.time ? ' · ' + it.time : '')]); if (it.genre) facts.push(['ticket', it.genre]);
@@ -1622,8 +1860,8 @@ function openDetail(id) {
       <div class="facts">${facts.map(([i, f]) => `<span class="fact">${ic(i)}${esc(f)}</span>`).join('')}</div>
       ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${it.cast ? `<p class="help">Avec ${esc(it.cast)}</p>` : ''}
       ${it.trailer ? `<div class="trailer" id="trl"><button class="btn hi" style="margin:auto;display:flex;height:100%;width:100%;border-radius:0;background:#000 center/cover;color:#fff;font-size:16px${it.backdrop ? `;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('${esc(it.backdrop)}')` : ''}" data-act="trailer" data-k="${esc(it.trailer)}">${ic('play')}Bande-annonce</button></div>` : ''}
-      ${seancesHtml(it)}
-      <div class="links">${links.map(([u, l, i]) => http(u) ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(l)}</a>` : '').join('')}</div>
+      ${seancesHtml(it)}${it.kind === 'resto' ? restoExtra(it) : ''}
+      <div class="links">${links.map(([u, l, i]) => http(u) ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(l)}</a>` : '').join('')}${it.kind === 'resto' ? restoLinks({ ...it, website: '' }) : ''}</div>
       <div class="kv" style="margin-top:18px"><div><b>Envie ?</b><small>${both(it) ? 'Vous deux 💛' : 'Chacun clique sur son initiale'}</small></div>${likesHtml(it)}</div>
       <div class="kv"><div><b>Dans Tout droit</b><small>${it.plannedAt ? esc(fmtLong(it.plannedAt)) + (it.plannedTime ? ' à ' + esc(it.plannedTime) : '') : 'Pas encore planifié'}</small></div><button class="btn sm ${it.plannedAt ? 'ghost' : ''}" data-act="plan" data-id="${it.id}">${ic('cal')}${it.plannedAt ? 'Changer' : 'Planifier'}</button></div>
       <div class="kv"><div><b>${it.done ? k.doneLabel : k.todoLabel}</b><small>${it.done ? 'Votre note' : 'Marquez-le une fois ' + k.doneLabel.toLowerCase()}</small></div>
@@ -1646,16 +1884,16 @@ function previewObj(d, attr) {
   const added = dupe(d.source, d.extId);
   openDlg(`${dHead(`<span class="ctx">${kind === 'film' ? (d.date > todayIso() ? 'bientôt au ciné' : 'à l’affiche') : kind === 'sortie' ? 'idée de sortie' : 'resto'}</span>`)}
     <div class="dlg-b">
-      <div class="hero ${kind === 'film' ? 'film' : ''}" style="background-image:${esc(cssUrl(d.backdrop || d.image))}"></div>
+      <div class="hero ${kind === 'film' ? 'film' : ''}" style="${d.backdrop || d.image ? `background-image:${esc(cssUrl(d.backdrop || d.image))}` : 'background:radial-gradient(120% 90% at 20% 10%,color-mix(in oklab,var(--k) 40%,var(--paper-2)),var(--paper-2))'}"></div>
       <div class="dhead">${kind === 'film' && d.image ? `<div class="poster-sm" style="background-image:${esc(cssUrl(d.image))}"></div>` : ''}<div><h2 class="dtitle">${esc(d.title)}</h2>
       <div class="meta">${esc(subOf(d))}</div></div></div>
       ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}${d.director ? `<p class="help">De ${esc(d.director)}${d.cast ? ', avec ' + esc(d.cast) : ''}</p>` : ''}
-      ${kind === 'film' ? seancesHtml(d, attr) : ''}
-      <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : kind === 'sortie' ? `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>` : ''}${d.address ? `<a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.lat && d.lng ? d.lat + ',' + d.lng : d.title + ' ' + d.address)}" target="_blank" rel="noopener">${ic('pin')}Itinéraire</a>` : ''}</div>
+      ${kind === 'film' ? seancesHtml(d, attr) : ''}${kind === 'resto' ? restoExtra(d) : ''}
+      <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : kind === 'sortie' ? `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>` : ''}${d.address ? `<a class="btn ghost sm" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.lat && d.lng ? d.lat + ',' + d.lng : d.title + ' ' + d.address)}" target="_blank" rel="noopener">${ic('pin')}Itinéraire</a>` : ''}${kind === 'resto' ? restoLinks(d) : ''}</div>
     </div>
     <div class="dlg-f">${added ? `<button class="btn ghost" data-act="open" data-id="${added.id}">${ic('check')}Déjà dans notre liste, ouvrir</button>` : `<button class="btn ghost" data-act="cand-plan" ${attr}>${ic('cal')}Ajouter et planifier</button><button class="btn" data-act="cand-add" ${attr} data-close="1">${ic('plus')}Ajouter à notre liste</button>`}</div>`, kind);
 }
-function discItem(kind, i) { i = +i; if (kind === 'sortie') return S.disc.sortie.res?.[i]; if (kind === 'film') return i >= 1000 ? S.disc.film.soon?.[i - 1000] : S.disc.film.now?.[i]; }
+function discItem(kind, i) { i = +i; if (kind === 'resto') return i >= 1000 ? S.disc.resto.picks?.[i - 1000] : S.disc.resto.res?.[i]; if (kind === 'sortie') return S.disc.sortie.res?.[i]; if (kind === 'film') return i >= 1000 ? S.disc.film.soon?.[i - 1000] : S.disc.film.now?.[i]; }
 
 async function addFromDisc(kind, i, plan) {
   const d = discItem(kind, i); if (!d) return;
@@ -1697,7 +1935,7 @@ let formState = null;
 function openForm(kind, base = null, opts = {}) {
   formState = { kind, ext: base ? { ...base } : {}, photo: base?.image || '' };
   const it = base || {}; const isEdit = !!(base && base.id && getItem(base.id));
-  const api = kind === 'resto' ? taReady() && 'TripAdvisor' : kind === 'film' ? hasKey('tmdb') && 'TMDB' : hasKey('tm') && 'Ticketmaster';
+  const api = kind === 'resto' ? (taReady() ? 'TripAdvisor' : 'l’annuaire') : kind === 'film' ? hasKey('tmdb') && 'TMDB' : hasKey('tm') && 'Ticketmaster';
   openDlg(`${dHead(isEdit ? `Modifier ${esc(it.title)}` : `Ajouter ${kind === 'resto' ? 'un resto' : kind === 'film' ? 'un film' : 'une sortie'}`)}
     <div class="dlg-b">
       ${!isEdit ? `<label class="l" for="fl">Coller un lien${kind === 'resto' ? ' TripAdvisor' : kind === 'sortie' ? ' Fnac Spectacles / Ticketmaster' : ' AlloCiné / TMDB'}</label>
@@ -1728,11 +1966,12 @@ function openForm(kind, base = null, opts = {}) {
     fs.innerHTML = `<p class="help">Recherche ${api}…</p>`;
     try {
       let rows = [];
-      if (kind === 'resto') rows = (await taSearch(q)).map(r => ({ title: r.name, sub: r.address_obj?.address_string || '', id: r.location_id }));
+      if (kind === 'resto' && !taReady()) { await ensureRestos(); rows = quickRestos(q, 8).map(d => ({ title: d.title, sub: subOf(d), img: d.image, id: d.extId, raw: d })); }
+      else if (kind === 'resto') rows = (await taSearch(q)).map(r => ({ title: r.name, sub: r.address_obj?.address_string || '', id: r.location_id }));
       else if (kind === 'film') rows = ((await tmdb('/search/movie', { query: q, region: 'FR' })).results || []).slice(0, 8).map(m => ({ title: m.title, sub: [m.release_date?.slice(0, 4), (m.genre_ids || []).map(g => TMDB_GENRES[g]).filter(Boolean)[0]].filter(Boolean).join(' · '), img: tmdbImg(m.poster_path, 'w92'), id: m.id }));
       else rows = (await tm({ keyword: q, sort: 'date,asc', startDateTime: tmStamp(new Date()) })).slice(0, 8).map(e => ({ ...tmItem(e), sub: '' })).map(x => ({ title: x.title, sub: [x.date && fmtDay(x.date), x.venue, x.city].filter(Boolean).join(' · '), img: x.image, id: x.extId, raw: x }));
       formState.rows = rows;
-      fs.innerHTML = rows.length ? rows.map((r, i) => `<button data-act="pick" data-i="${i}"><div class="th" style="${r.img ? `background-image:url('${esc(r.img)}')` : ''}">${r.img ? '' : esc(initials(r.title))}</div><div><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></div></button>`).join('') : `<p class="help">Rien trouvé sur ${api} — remplissez les détails à la main.</p>`;
+      fs.innerHTML = rows.length ? rows.map((r, i) => `<button data-act="pick" data-i="${i}"><div class="th" style="${r.img ? `background-image:url('${esc(r.img)}')` : ''}">${r.img ? '' : esc(initials(r.title))}</div><div><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></div></button>`).join('') : `<p class="help">Rien trouvé ${api === 'l’annuaire' ? 'dans l’annuaire' : 'sur ' + api} : remplissez les détails à la main.</p>`;
     } catch (e) { fs.innerHTML = `<p class="err">${api} : ${esc(e.message)}${kind === 'resto' && /Failed to fetch|NetworkError|Load failed/.test(e.message) ? ' — le navigateur est probablement bloqué par TripAdvisor (CORS) : utilisez le proxy (voir README).' : ''}</p>`; }
   });
   ft.addEventListener('input', () => { formState.picked = null; runSearch(ft.value); });
@@ -1979,7 +2218,7 @@ document.addEventListener('click', async e => {
     case 'form-save': saveForm(!!el.dataset.plan); break;
     case 'pick': {
       const r = formState?.rows?.[+el.dataset.i]; if (!r) return;
-      if (formState.kind === 'resto') await pickResto(r.id); else if (formState.kind === 'film') await pickFilm(r.id);
+      if (formState.kind === 'resto' && !r.raw) await pickResto(r.id); else if (formState.kind === 'film') await pickFilm(r.id);
       else { formState.ext = { ...formState.ext, ...r.raw }; showPicked(r.raw); }
       break;
     }
@@ -2001,6 +2240,10 @@ document.addEventListener('click', async e => {
     case 'cmd-new': { const q = CMD.q; openForm(el.dataset.kind, { title: q }); setTimeout(() => $('#ft')?.dispatchEvent(new Event('input')), 80); break; }
     case 'scroll': { const r = $('#' + el.dataset.r); r?.scrollBy({ left: +el.dataset.d * r.clientWidth * .85, behavior: 'smooth' }); break; }
     case 'near': nearMe(); break;
+    case 'rnear': restoNear(el); break;
+    case 'rchip': { const f = S.disc.resto; f[el.dataset.v] = !f[el.dataset.v]; paintFind(true); break; }
+    case 'rcuis': { const f = S.disc.resto; f.cuis = f.cuis === el.dataset.v ? '' : el.dataset.v; paintFind(true); break; }
+    case 'rmore': { S.disc.resto.n += 24; paintFind(); break; }
     case 'random': openRandom(); break;
     case 'rnd': $$('.chip[data-act=rnd]').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === el.dataset.k)); spin(el.dataset.k); break;
     case 'trailer': $('#trl').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.k)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Bande-annonce"></iframe>`; break;
@@ -2019,7 +2262,7 @@ document.addEventListener('click', async e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.matches('.card[tabindex]')) e.target.click();
+  if (e.key === 'Enter' && e.target.matches('.card[tabindex],.rc[tabindex]')) e.target.click();
   if (e.key === 'Enter' && e.target.id === 'ft') { const b = $('#fs button'); if (b) { e.preventDefault(); b.click(); } }
   if (!dlg.open && !e.target.matches('input,textarea,select') && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const ks = HTABS.map(x => x[0]); const n = ks.indexOf(S.tab); const nx = ks[(n + (e.key === 'ArrowRight' ? 1 : -1) + ks.length) % ks.length]; if (scrollY < innerHeight * .6 || e.target.closest('#tabs,.dtabs')) { e.preventDefault(); setTab(nx); $(`#tabs [data-t=${nx}]`)?.focus({ preventScroll: true }); } }
@@ -2033,8 +2276,10 @@ const onInput = debounce(e => {
   if (w === 'tmq') { S.disc.sortie.q = el.value; loadSorties().then(() => { const n = $('[data-in=tmq]'); n?.focus(); n?.setSelectionRange(99, 99); }); }
   if (w === 'city') { S.set.city = el.value.trim(); saveSet(); loadSorties().then(() => { const n = $('[data-in=city]'); n?.focus(); n?.setSelectionRange(99, 99); }); }
   if (w === 'taq') taInline(el.value);
+  if (w === 'rq') { S.disc.resto.q = el.value; paintFind(true); }
 }, 420);
-document.addEventListener('input', e => { if (e.target.dataset.in) onInput(e); });
+document.addEventListener('input', e => { if (e.target.dataset.in && e.target.dataset.in !== 'rzone') onInput(e); });
+document.addEventListener('change', e => { if (e.target.dataset.in === 'rzone') { S.disc.resto.zone = e.target.value; paintFind(true); } });
 async function taInline(q) {
   const box = $('#taSugg'); if (!box) return; if (q.trim().length < 2) { box.innerHTML = ''; return; }
   box.innerHTML = '<p class="help">Recherche TripAdvisor…</p>';
