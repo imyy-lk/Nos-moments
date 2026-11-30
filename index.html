@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nos moments">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a120c'/%3E%3Crect x='14' y='16' width='22' height='30' rx='5' fill='%23857a72'/%3E%3Crect x='30' y='26' width='20' height='22' rx='5' fill='%23968b83' stroke='%23F5EEE6' stroke-opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +69,10 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .corner.bl{left:3.1vw;bottom:4.4vh;font-size:clamp(14px,1.25vw,22px)}
 .corner.br{right:3.1vw;bottom:4.4vh;font-size:clamp(14px,1.25vw,22px);text-transform:capitalize}
 .corner.tr{right:3.1vw;top:3.6vh;display:flex;gap:10px}
+.corner.tl,.corner.tr{margin-top:env(safe-area-inset-top,0px)}
+.corner.bl,.corner.br{margin-bottom:env(safe-area-inset-bottom,0px)}
+.corner.tl,.corner.bl{margin-left:env(safe-area-inset-left,0px)}
+.corner.tr,.corner.br{margin-right:env(safe-area-inset-right,0px)}
 .icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);box-shadow:var(--glass-sh);color:var(--ink);transition:background .3s,transform .3s var(--spring)}
 .icon-btn:hover{background:var(--glass-hi);transform:translateY(-2px)}
 .sync{position:relative}
@@ -147,6 +154,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 /* ───────── Dock (barre compacte) ───────── */
 .dock{position:fixed;z-index:60;top:0;left:0;right:0;padding:10px clamp(10px,3vw,32px);transform:translateY(-120%);transition:transform .5s var(--ease);pointer-events:none}
 .dock.on{transform:none}
+.dock{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.steps{margin:4px 0 0;padding-left:22px;display:grid;gap:10px;color:var(--ink-2);font-size:15px}
+.steps b{color:var(--ink);font-weight:500}
 .dock-in{pointer-events:auto;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:99px;border:1px solid var(--edge);background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 40%),rgba(70,57,49,.96);box-shadow:var(--glass-sh)}
 .brand{font:300 21px var(--serif);font-variation-settings:"opsz" 72;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .dtabs{display:flex;gap:2px;margin:0 auto}
@@ -814,6 +824,7 @@ async function geocode(q) {
 
 /* Liens collés : TripAdvisor, TheFork, Fnac Spectacles, Ticketmaster, AlloCiné, TMDB… */
 const DOMAINS = [
+  [/mon-resto-halal\./, 'resto', 'monrestohalal'], [/openstreetmap\./, 'resto', 'osm'], [/billetreduc\./, 'sortie', 'billetreduc'],
   [/tripadvisor\./, 'resto', 'tripadvisor'], [/thefork|lafourchette/, 'resto', 'thefork'], [/google\.[^/]+\/maps|maps\.app\.goo/, 'resto', 'maps'],
   [/fnacspectacles|francebillet/, 'sortie', 'fnac'], [/ticketmaster\./, 'sortie', 'ticketmaster'], [/seetickets|billetreduc|shotgun|dice\.fm|digitick|billetweb|weezevent|eventbrite|sortiraparis|offi\.fr/, 'sortie', 'web'],
   [/allocine\./, 'film', 'allocine'], [/themoviedb\.org/, 'film', 'tmdb'], [/imdb\.com|senscritique|letterboxd/, 'film', 'web'],
@@ -1826,6 +1837,16 @@ async function cmdSearch(raw) {
     return;
   }
   if (/^https?:\/\/\S+$/i.test(q)) {
+    // Lien d'un resto de l'annuaire ou d'un spectacle BilletReduc : on montre directement la vraie fiche
+    let known = null, from = '';
+    const mrh = q.match(/mon-resto-halal\.com\/restaurant\/([a-z0-9-]+)/i);
+    if (mrh) {
+      if (!RD.ready && !RD.err) ensureRestos().then(() => { if (CMD.q === q && $('#cr')) cmdSearch(q); });
+      const x = RD.all.find(x => x.src === 'mrh' && x.id === mrh[1]); if (x) { known = restoItem(x); from = 'Dans l’annuaire des restos'; }
+    }
+    const brm = q.match(/billetreduc\.com\/spectacle\/[a-z0-9-]*?-?(\d+)(?:[/?#]|$)/i);
+    if (brm && S.data?.sorties) { const e = S.data.sorties.events.find(e => e.id === 'br' + brm[1]); if (e) { known = dataSortie(e); from = 'Spectacle BilletReduc'; } }
+    if (known) { box.innerHTML = sec(from, push(known)); return; }
     const p = parseLink(q); const k = p?.kind || (S.tab === 'cal' ? 'resto' : S.tab);
     box.innerHTML = `<div class="cr"><button class="cr-main" data-act="cmd-link" data-kind="${k}"><span class="th">${ic('link')}</span><span class="tx"><b>${esc(p?.title || 'Ajouter depuis ce lien')}</b><small>${esc(KINDS[k].one)} détecté${k === 'sortie' ? 'e' : ''} sur ${esc((p?.url || q).replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</small></span></button><div class="cr-acts"><button class="btn sm" data-act="cmd-link" data-kind="${k}">${ic('plus')}Ajouter</button></div></div>`;
     return;
@@ -2160,6 +2181,8 @@ function openSettings(sec) {
       <div class="row" style="margin-top:10px"><a class="btn hi" href="${esc(bookmarklet())}" onclick="return false" draggable="true" title="À glisser dans vos favoris">${ic('plus')}Nos moments</a><button class="btn ghost sm" data-act="copy-bm">Copier le code</button></div>
       <p class="help">Sur téléphone : créez un favori n’importe lequel, puis remplacez son adresse par le code copié.</p>
 
+      <h3 class="sh">Application</h3>
+      ${isStandalone() ? '<p class="help">Nos moments est installée sur cet appareil ✓</p>' : `<p class="help">Installe Nos moments sur l’écran d’accueil : ouverture en plein écran, et votre liste reste consultable sans réseau.</p><button class="btn soft" data-act="install" style="margin-top:10px">${ic('down')}Installer l’appli</button>`}
       <h3 class="sh">Données</h3>
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="export">${ic('down')}Exporter (.json)</button><button class="btn ghost sm" data-act="import">${ic('up')}Importer</button><button class="btn ghost sm" data-act="ics">${ic('cal')}Calendrier (.ics)</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
       <p class="help">${live().length} éléments · l'import fusionne (compatible avec l'ancien fichier nos-restos.json).</p>
@@ -2229,6 +2252,47 @@ function checkJoin() {
     Object.assign(S.set, cfg); S.meta.srv = 0; saveSet(); persist();
     toast('Configuré ! Synchronisation…'); setTimeout(() => openSettings(), 400); syncNow();
   } catch { toast('Lien d’invitation invalide'); }
+}
+
+/* ═════════════ Appli installable (PWA) ═════════════ */
+const PWA = { evt: null };
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); PWA.evt = e; offerInstall(); });
+addEventListener('appinstalled', () => { PWA.evt = null; toast('Nos moments est installée ✓'); });
+addEventListener('offline', () => toast('Hors ligne : votre liste reste consultable'));
+addEventListener('online', () => { toast('De retour en ligne'); syncNow(); });
+function offerInstall() {
+  if (isStandalone()) return;
+  let n = 0; try { n = +localStorage.getItem('np-install-asks') || 0; } catch {}
+  if (n >= 2) return;
+  setTimeout(() => {
+    if (isStandalone() || dlg.open) return;
+    try { localStorage.setItem('np-install-asks', n + 1); } catch {}
+    toast('Mettre Nos moments sur l’écran d’accueil ?', PWA.evt ? 'Installer' : 'Comment ?', installApp);
+  }, 12000);
+}
+async function installApp() {
+  if (PWA.evt) { const e = PWA.evt; PWA.evt = null; e.prompt(); await e.userChoice.catch(() => null); return; }
+  openDlg(`${dHead('Installer l’appli')}<div class="dlg-b">${isIOS()
+    ? `<ol class="steps"><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b>, le carré avec une flèche vers le haut.</li><li>Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ol>`
+    : `<ol class="steps"><li>Ouvre le menu du navigateur (⋮ en haut à droite).</li><li>Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</li></ol>`}
+    <p class="help" style="margin-top:16px">L’icône Nos moments arrive avec vos autres applis : elle s’ouvre en plein écran et votre liste reste consultable sans réseau.</p></div>`, 'cal');
+}
+/* Raccourcis de l'icône (appui long) : #go=resto, #go=cmd… */
+function checkGo() {
+  const m = location.hash.match(/^#go=(resto|sortie|film|cal|cmd)$/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (m[1] === 'cmd') openCmd(); else setTab(m[1], true);
+}
+/* Partage vers l'appli (Android) : un lien partagé depuis Google Maps, Instagram, BilletReduc… */
+function checkShare() {
+  const p = new URLSearchParams(location.search); if (!['url', 'text', 'title'].some(k => p.has(k))) return;
+  const txt = [p.get('url'), p.get('text'), p.get('title')].filter(Boolean).join(' ');
+  history.replaceState(null, '', location.pathname + location.hash);
+  const link = (txt.match(/https?:\/\/\S+/) || [])[0];
+  setTimeout(() => openCmd(link || (p.get('title') || p.get('text') || '').trim()), 300);
 }
 
 /* ═════════════ Events ═════════════ */
@@ -2310,6 +2374,7 @@ document.addEventListener('click', async e => {
     case 'rcuis': { const f = S.disc.resto; f.cuis = f.cuis === el.dataset.v ? '' : el.dataset.v; paintFind(true); break; }
     case 'rmore': { S.disc.resto.n += 24; paintFind(); break; }
     case 'random': openRandom(); break;
+    case 'install': installApp(); break;
     case 'rnd': $$('.chip[data-act=rnd]').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === el.dataset.k)); spin(el.dataset.k); break;
     case 'trailer': $('#trl').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.k)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Bande-annonce"></iframe>`; break;
     case 'settings': openSettings(el.dataset.sec); break;
@@ -2380,9 +2445,10 @@ document.addEventListener('click', async e => {
     }
   } catch {}
   S.items.sort((a, b) => (b.created || b.ts || 0) - (a.created || a.ts || 0));
-  initHero(); render(); checkJoin(); checkAdd(); syncNow();
-  addEventListener('hashchange', () => { checkJoin(); checkAdd(); });
-  if (!S.set.me && !location.hash) setTimeout(() => { if (!dlg.open) openDlg(`${dHead('Bienvenue 👋')}<div class="dlg-b"><p class="desc">Qui utilise ce téléphone ? Ça sert aux « envies » (chacun son cœur) et à savoir qui a ajouté quoi.</p><div class="row" style="margin-top:14px">${S.set.names.map(n => `<button class="btn" data-act="me-first" data-n="${esc(n)}">C'est ${esc(n)}</button>`).join('')}</div><p class="help" style="margin-top:16px">Les prénoms se changent dans les réglages.</p></div>`, 'resto'); }, 500);
+  initHero(); render(); checkJoin(); checkAdd(); checkGo(); checkShare(); syncNow();
+  addEventListener('hashchange', () => { checkJoin(); checkAdd(); checkGo(); });
+  if (isIOS() && !isStandalone() && S.set.me) offerInstall();
+  if (!S.set.me && !location.hash && !location.search) setTimeout(() => { if (!dlg.open) openDlg(`${dHead('Bienvenue 👋')}<div class="dlg-b"><p class="desc">Qui utilise ce téléphone ? Ça sert aux « envies » (chacun son cœur) et à savoir qui a ajouté quoi.</p><div class="row" style="margin-top:14px">${S.set.names.map(n => `<button class="btn" data-act="me-first" data-n="${esc(n)}">C'est ${esc(n)}</button>`).join('')}</div><p class="help" style="margin-top:16px">Les prénoms se changent dans les réglages.</p></div>`, 'resto'); }, 500);
 })();
 document.addEventListener('click', e => { const b = e.target.closest('[data-act=me-first]'); if (b) { S.set.me = b.dataset.n; saveSet(); closeDlg(); toast(`Salut ${b.dataset.n} !`); } });
 </script>
