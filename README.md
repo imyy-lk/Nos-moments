@@ -37,6 +37,16 @@ Les restos d'OpenStreetMap sont © les contributeurs d'OpenStreetMap, sous licen
 
 **Pourquoi pas de script Ticketmaster.fr, Fnac Spectacles ni TripAdvisor ?** Ces sites bloquent les requêtes automatiques (Ticketmaster.fr et Carrefour Spectacles répondent `403`, Fnac Spectacles coupe la connexion, TripAdvisor utilise DataDome). Ticketmaster passe donc par son API officielle, et TripAdvisor par le bouton ci-dessous.
 
+## L'appli sur le téléphone
+
+Le site s'installe comme une appli (PWA) : icône « Nos moments » sur l'écran d'accueil, ouverture en plein écran, et la liste, les restos, les films et les sorties restent consultables sans réseau.
+
+- **iPhone** : ouvrir le site dans Safari → bouton Partager → « Sur l'écran d'accueil ».
+- **Android** : le site propose « Installer » (ou menu ⋮ → « Installer l'application »). Ensuite, depuis Google Maps, Instagram, Mon Resto' Halal ou BilletReduc, **Partager → Nos moments** ouvre l'appli avec le lien prêt à ajouter.
+- Appui long sur l'icône : raccourcis Ajouter, Restos, Sorties, Tout droit.
+
+Fichiers : `manifest.webmanifest`, `sw.js` (le réseau d'abord, la copie locale hors ligne), `icons/`.
+
 ## Ajout en un clic : le bouton « + Nos moments »
 
 Réglages → « Ajout en un clic » → glisser le bouton dans la barre de favoris. Sur une fiche **TripAdvisor, Ticketmaster, Fnac Spectacles ou AlloCiné**, un clic l'ajoute au site avec photo, note, nombre d'avis, cuisine, prix, adresse, GPS ou date. C'est votre navigateur qui lit la page (les infos structurées que ces sites publient), donc rien n'est bloqué.
