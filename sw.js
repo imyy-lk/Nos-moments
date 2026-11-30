@@ -3,9 +3,11 @@
  * le réseau ne répond pas (métro, avion). Polices et carte : la copie locale
  * d'abord. Tout le reste (Supabase, API, images) passe sans être touché.
  */
-const V = 'nm-v1';
+const V = 'nm-v2';
+// Le site peut vivre dans un sous-dossier (GitHub Pages : /Nos-moments/)
+const BASE = new URL(self.registration.scope).pathname;
 const SHELL = `${V}-shell`, DATA = `${V}-data`, STATIC = `${V}-static`;
-const PRECACHE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+const PRECACHE = ['', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'].map(u => BASE + u);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(PRECACHE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -45,15 +47,15 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
-      e.respondWith(networkFirst(req, SHELL, '/', 3500));
+    if (req.mode === 'navigate' || url.pathname === BASE || url.pathname === BASE + 'index.html') {
+      e.respondWith(networkFirst(req, SHELL, BASE, 3500));
       return;
     }
-    if (url.pathname.startsWith('/data/') && url.pathname.endsWith('.json')) {
-      e.respondWith(networkFirst(req, DATA, url.pathname, 6000));
+    if (url.pathname.startsWith(BASE + 'data/') && url.pathname.endsWith('.json')) {
+      e.respondWith(networkFirst(req, DATA, '/data/' + url.pathname.split('/').pop(), 6000));
       return;
     }
-    if (url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest') {
+    if (url.pathname.startsWith(BASE + 'icons/') || url.pathname === BASE + 'manifest.webmanifest') {
       e.respondWith(cacheFirst(req, STATIC));
       return;
     }
