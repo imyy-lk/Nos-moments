@@ -9,7 +9,7 @@ Quatre rubriques :
 | Onglet | Source | Ce que ça fait |
 |---|---|---|
 | **Restos** | OpenStreetMap + Mon Resto' Halal (TripAdvisor en option) | Annuaire de tous les restos de Paris et autour : recherche, quartier, « Près de nous », ouvert ce soir, halal, bien notés, terrasse, végé, cuisines. Horaires, note, score halal, site, Instagram, téléphone. Vue carte de notre liste. |
-| **Sorties** | BilletReduc + agenda de la Ville de Paris (Ticketmaster en option) | Top du moment, ce soir, ce week-end, les mieux notés, moins de 15 €, humour, théâtre, concerts, expos, activités… Note des spectateurs et réduction sur chaque carte. Ajout en un clic. |
+| **Sorties** | BilletReduc (Ticketmaster en option) | Top du moment, ce soir, ce week-end, les mieux notés, moins de 15 €, humour, théâtre, concerts, expos, activités… Note des spectateurs et réduction sur chaque carte. Ajout en un clic. |
 | **Ciné** | TMDB (données FR) | Films à l'affiche et prochaines sorties en France, bande-annonce, lien AlloCiné sur chaque film. Wishlist. |
 | **Tout droit** | — | Calendrier : on glisse une envie sur un jour. Les dates de sortie des films et des événements apparaissent en pointillés. Export `.ics` (Google Agenda, iPhone). |
 
@@ -22,7 +22,7 @@ Chaque nuit, GitHub Actions lance des scripts Python et enregistre leurs résult
 | Script | Source | Ce que ça donne |
 |---|---|---|
 | `scripts/allocine.py` | AlloCiné | Films à l'affiche, sorties de la semaine, films attendus, **séances de vos cinémas** (VO/VF). Dans la fiche d'un film, un horaire touché = planifié dans Tout droit. |
-| `scripts/sorties.py` | « Que faire à Paris » (open data Ville de Paris) + Ticketmaster | Concerts, expos, théâtre, humour, sport, gratuit, ce week-end… |
+| `scripts/sorties.py` | Ticketmaster (API officielle, si le secret `TM_API_KEY` existe) | Grands concerts, spectacles et sport. L'agenda de la Ville de Paris est désactivé (trop de conférences municipales) ; `"agenda_paris": true` dans `config.json` pour le remettre. |
 | `scripts/billetreduc.py` | BilletReduc (pages publiques) | Environ 900 spectacles, concerts, expos et activités à Paris avec la note des spectateurs, le nombre d'avis, la réduction et le prix, les rubriques « Top résa », « Top avis », « Pépites » et « Dernière minute : il reste des places ce soir ». Salle, dates et description pour les 260 plus intéressants. |
 | `scripts/restos.py` | OpenStreetMap (API Overpass, sans clé) | Environ 10 800 restos de Paris et de la petite couronne : cuisine, adresse, quartier, horaires, site, téléphone, terrasse, végé, halal… Zone réglable dans `config.json` (`restos.bbox`). |
 | `scripts/halal.py` | Mon Resto' Halal (pages publiques) | Environ 1 400 restos halal d'Île-de-France avec photo, note, nombre d'avis, score halal, alcool ou non, horaires et ce qu'en disent les clients. Une fois par semaine seulement (`FORCE=1` pour forcer). |

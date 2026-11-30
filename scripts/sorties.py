@@ -1,9 +1,12 @@
 """Récupère les idées de sorties et écrit data/sorties.json pour le site.
 
-Deux sources, combinées :
-  1. « Que faire à Paris » : agenda officiel de la Ville de Paris (open data, sans clé).
-  2. Ticketmaster : API Discovery officielle, si le secret GitHub TM_API_KEY existe.
-     (Le site ticketmaster.fr bloque les robots ; l'API, elle, est faite pour ça.)
+Source : Ticketmaster, API Discovery officielle, si le secret GitHub TM_API_KEY
+existe (le site ticketmaster.fr bloque les robots ; l'API, elle, est faite pour ça).
+Les spectacles BilletReduc viennent de scripts/billetreduc.py.
+
+L'agenda de la Ville de Paris (« Que faire à Paris ») est désactivé : trop de
+conférences et d'animations municipales. Pour le remettre : "agenda_paris": true
+dans scripts/config.json.
 
     pip install -r scripts/requirements.txt
     TM_API_KEY=xxxx python scripts/sorties.py     # TM_API_KEY facultatif
@@ -151,12 +154,13 @@ def ticketmaster(cle: str, ville: str, jours: int) -> list[dict]:
 def main() -> int:
     jours = CONFIG.get("jours_sorties", 60)
     evenements: list[dict] = []
-    try:
-        p = paris(jours)
-        print(f"Que faire à Paris : {len(p)} événements")
-        evenements += p
-    except requests.RequestException as e:
-        print(f"! Que faire à Paris : {e}", file=sys.stderr)
+    if CONFIG.get("agenda_paris"):
+        try:
+            p = paris(jours)
+            print(f"Que faire à Paris : {len(p)} événements")
+            evenements += p
+        except requests.RequestException as e:
+            print(f"! Que faire à Paris : {e}", file=sys.stderr)
     cle = os.environ.get("TM_API_KEY", "").strip()
     if cle:
         try:
@@ -168,7 +172,7 @@ def main() -> int:
     else:
         print("Ticketmaster : pas de secret TM_API_KEY, ignoré.")
 
-    if not evenements:
+    if not evenements and (cle or CONFIG.get("agenda_paris")):
         print("Aucune donnée : on garde l'ancien fichier.", file=sys.stderr)
         return 1
     # Doublons (même titre, même jour)

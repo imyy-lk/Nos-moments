@@ -1243,10 +1243,16 @@ async function loadData() {
   for (const e of ev) e.idea = ideaScore(e);
   S.data = { cine: cine && (cine.affiche || []).length ? cine : null, sorties: ev.length ? { ...(sorties || { ville: 'Paris' }), events: ev, br: !!br?.events?.length } : null };
 }
-/* Score « bonne idée » : note et nombre d'avis BilletReduc, rubriques phares, puis l'agenda de Paris */
+/* Score « bonne idée » : note et nombre d'avis BilletReduc, rubriques phares, puis les autres sources */
 function ideaScore(e) {
   if (e.source === 'billetreduc') return 40 + (e.rating || 6) * Math.log10((e.reviews || 0) + 10) * 3 + (e.rails.includes('top') ? 15 : 0) + (e.rails.includes('avis') ? 12 : 0) + (e.rails.includes('pepite') ? 10 : 0);
   return Math.min(e.score || 0, 4000) / (e.cat ? 100 : 400) + (e.image ? 2 : 0);
+}
+/* Idées pour le week-end : à l'affiche entre vendredi et dimanche, les mieux notées d'abord */
+function weekendPicks(n, skip = () => false) {
+  const [fri, sun] = weekend(), t = todayIso();
+  return (S.data?.sorties?.events || []).filter(e => !skip(e) && ((e.date >= fri && e.date <= sun) || (e.source === 'billetreduc' && (e.date || t) <= sun && (e.until || e.date) >= fri && e.rating >= 8)))
+    .sort((a, b) => b.idea - a.idea).slice(0, n).map(dataSortie);
 }
 const filmsOK = () => !!(S.data?.cine || hasKey('tmdb'));
 const sortiesOK = () => !!(S.data?.sorties || hasKey('tm'));
@@ -1271,11 +1277,13 @@ const SRC_LABEL = { billetreduc: 'Réserver sur BilletReduc', ticketmaster: 'Tic
 /* ───────── Vue Sorties ───────── */
 function viewSortie(v) {
   const d = S.disc.sortie; const res = d.res; const local = !!S.data?.sorties;
-  const chips = local ? LOCAL_CHIPS : SORTIE_CHIPS;
+  const evs = local ? S.data.sorties.events : [];
+  const has = { free: evs.some(e => e.free), sport: evs.some(e => e.cat === 'sport'), family: evs.some(e => e.cat === 'family'), activity: evs.some(e => e.cat === 'activity'), expo: evs.some(e => e.cat === 'expo'), music: evs.some(e => e.cat === 'music'), comedy: evs.some(e => e.cat === 'comedy'), arts: evs.some(e => e.cat === 'arts'), best: evs.some(e => e.rating), tonight: evs.some(e => e.tonight || e.date === todayIso()) };
+  const chips = local ? LOCAL_CHIPS.filter(c => has[c.id] !== false) : SORTIE_CHIPS;
   v.innerHTML = `
     <section class="sec">
       <div class="sec-h"><div><h2>Idées de sorties</h2><p>${local
-        ? `Concerts, expos, théâtre, humour, sport à <b>${esc(S.data.sorties.ville || 'Paris')}</b>, d’après ${S.data.sorties.br ? 'les notes des spectateurs de BilletReduc, ' : ''}l’agenda de la Ville de Paris${S.data.sorties.events.some(e => e.source === 'ticketmaster') ? ' et Ticketmaster' : ''}. Mis à jour ${esc((fmtDay((S.data.sorties.updated || '').slice(0, 10)) || 'chaque nuit').replace(/\.$/, ''))}.`
+        ? `Théâtre, humour, concerts, expos et activités à <b>${esc(S.data.sorties.ville || 'Paris')}</b>, classés par ${[S.data.sorties.br && 'les notes des spectateurs de BilletReduc', S.data.sorties.events.some(e => e.source === 'ticketmaster') && 'Ticketmaster', S.data.sorties.events.some(e => e.source === 'paris') && 'l’agenda de la Ville de Paris'].filter(Boolean).join(', ')}. Mis à jour ${esc((fmtDay((S.data.sorties.updated || '').slice(0, 10)) || 'chaque nuit').replace(/\.$/, ''))}.`
         : `Concerts, spectacles, humour, sport… en direct de Ticketmaster${S.set.city ? ` à <b>${esc(S.set.city)}</b>` : ''}.`} Un clic sur <b>+</b> et c'est dans notre liste.</p></div></div>
       ${sortiesOK() ? `
         <div class="row" style="margin-bottom:12px">
@@ -1811,9 +1819,9 @@ async function cmdSearch(raw) {
   if (!q) {
     const films = S.data?.cine ? S.data.cine.affiche.slice(0, 4).map(acFilm) : (S.disc.film.now || []).slice(0, 4);
     const [fri, sun] = weekend();
-    const we = S.data?.sorties ? S.data.sorties.events.filter(e => e.date >= fri && e.date <= sun && e.image).slice(0, 4).map(dataSortie) : [];
+    const we = weekendPicks(4);
     box.innerHTML = `<div class="quick">${[['resto', 'Un resto', 'resto'], ['sortie', 'Une sortie', 'ticket'], ['film', 'Un film', 'film']].map(([k, l, i]) => `<button class="qk" data-act="add" data-kind="${k}" style="--k:var(--${k})">${ic(i)}<span>${l}</span><small>à la main</small></button>`).join('')}</div>
-      <p class="help">Tapez un nom pour chercher dans votre liste, l’annuaire des restos, les films AlloCiné et l’agenda de Paris. Vous pouvez aussi coller un lien Mon Resto’ Halal, TripAdvisor, AlloCiné, Fnac Spectacles ou Ticketmaster.</p>
+      <p class="help">Tapez un nom pour chercher dans votre liste, l’annuaire des restos, les films AlloCiné et les spectacles. Vous pouvez aussi coller un lien Mon Resto’ Halal, TripAdvisor, AlloCiné, Fnac Spectacles ou Ticketmaster.</p>
       ${sec('À l’affiche', films.map(push).join(''))}${sec('Ce week-end à Paris', we.map(push).join(''))}`;
     return;
   }
@@ -1856,8 +1864,8 @@ function momentsHtml() {
   films.slice(0, 2).forEach(x => cards.push({ label: x.own ? 'Ce soir, dans votre wishlist' : 'Ce soir au ciné', d: x.d, own: x.own, seances: x.s.slice(0, 4) }));
   const weOwn = byKind('sortie').filter(i => !i.done && !used.has(i.id) && i.date >= fri && i.date <= sun).slice(0, 2);
   weOwn.forEach(i => cards.push({ label: 'Ce week-end, ' + fmtDay(i.date), d: i, own: true }));
-  if (S.data?.sorties) S.data.sorties.events.filter(e => e.date >= (fri > t ? fri : t) && e.date <= sun && e.image && !dupe(e.source, e.id)).slice(0, 3 - weOwn.length).map(dataSortie)
-    .forEach(d => cards.push({ label: 'Ce week-end, ' + fmtDay(d.date), d, own: false }));
+  if (S.data?.sorties) weekendPicks(Math.max(0, 2 - weOwn.length), e => e.tonight || dupe(e.source, e.id))
+    .forEach(d => cards.push({ label: d.date >= fri && d.date <= sun ? 'Ce week-end, ' + fmtDay(d.date) : 'À voir ce week-end', d, own: false }));
   if (S.data?.sorties?.br && cards.length < 6) {
     const soir = S.data.sorties.events.filter(e => e.tonight && e.rating >= 8 && !dupe(e.source, e.id)).sort((a, b) => b.idea - a.idea)[0];
     if (soir) cards.push({ label: `Ce soir à ${soir.time}, il reste des places`, d: dataSortie(soir), own: false });
