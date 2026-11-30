@@ -4,9 +4,9 @@
   "description": "Nos restos à tester, nos sorties, nos films et notre calendrier Tout droit.",
   "lang": "fr",
   "dir": "ltr",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a120c",
   "theme_color": "#1a120c",
@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-maskable-192.png",
+      "src": "icons/icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/icon-maskable-512.png",
+      "src": "icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -45,10 +45,10 @@
     {
       "name": "Ajouter une envie",
       "short_name": "Ajouter",
-      "url": "/#go=cmd",
+      "url": "./#go=cmd",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -56,10 +56,10 @@
     {
       "name": "Trouver un resto",
       "short_name": "Restos",
-      "url": "/#go=resto",
+      "url": "./#go=resto",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -67,10 +67,10 @@
     {
       "name": "Idées de sorties",
       "short_name": "Sorties",
-      "url": "/#go=sortie",
+      "url": "./#go=sortie",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -78,17 +78,17 @@
     {
       "name": "Tout droit",
       "short_name": "Calendrier",
-      "url": "/#go=cal",
+      "url": "./#go=cal",
       "icons": [
         {
-          "src": "/icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
     }
   ],
   "share_target": {
-    "action": "/",
+    "action": "./",
     "method": "GET",
     "enctype": "application/x-www-form-urlencoded",
     "params": {

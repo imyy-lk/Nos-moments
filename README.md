@@ -1,6 +1,6 @@
 # Nos moments (Imene & Amir)
 
-Un seul fichier `index.html`, hébergeable tel quel sur GitHub Pages.
+Un seul fichier `index.html`, publié par GitHub Pages : **https://imyy-lk.github.io/Nos-moments/** (chaque modification de `main` est mise en ligne en une minute environ).
 
 L'en-tête est une scène en 3D dans une pièce en noyer. La fenêtre éditoriale montre votre resto, film ou sortie phare. Les pastilles au-dessus changent de rubrique (flèches ← → du clavier). Le mur de 8 tuiles montre vos envies : cliquer sur une tuile la fait voler vers la carte en avant-plan et l'ouvre dans la fenêtre (Échap pour revenir). La carte en avant-plan, c'est votre prochain moment. La scène suit légèrement le curseur.
 
@@ -27,7 +27,7 @@ Chaque nuit, GitHub Actions lance des scripts Python et enregistre leurs résult
 | `scripts/restos.py` | OpenStreetMap (API Overpass, sans clé) | Environ 10 800 restos de Paris et de la petite couronne : cuisine, adresse, quartier, horaires, site, téléphone, terrasse, végé, halal… Zone réglable dans `config.json` (`restos.bbox`). |
 | `scripts/halal.py` | Mon Resto' Halal (pages publiques) | Environ 1 400 restos halal d'Île-de-France avec photo, note, nombre d'avis, score halal, alcool ou non, horaires et ce qu'en disent les clients. Une fois par semaine seulement (`FORCE=1` pour forcer). |
 
-Le site lit ces fichiers directement sur le dépôt GitHub (`raw.githubusercontent.com`), et les commits de données portent `[skip netlify]` : la mise à jour de nuit ne redéploie donc pas le site sur Netlify, qui ne publie plus que quand le code change. Le dépôt doit rester public.
+Le site lit ces fichiers directement sur le dépôt GitHub (`raw.githubusercontent.com`), avec la copie publiée par GitHub Pages en secours. Le dépôt doit rester public.
 
 **Première fois :**
 1. Mettre le dossier entier dans le dépôt (avec `.github/`, `scripts/`, `data/`).
