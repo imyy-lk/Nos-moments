@@ -55,6 +55,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Rien de nouveau."
           else
-            git commit -m "Données du $(date +%F)"
+            git commit -m "Données du $(date +%F) [skip netlify]"
             git push
           fi

@@ -60,6 +60,12 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // Données du script de nuit, lues sur le dépôt GitHub
+  if (url.hostname === 'raw.githubusercontent.com' && /\/data\/[\w-]+\.json$/.test(url.pathname)) {
+    e.respondWith(networkFirst(req, DATA, '/data/' + url.pathname.split('/').pop(), 6000));
+    return;
+  }
+
   // Polices Google et carte Leaflet : quelques fichiers qui ne changent pas
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || (url.hostname === 'unpkg.com' && url.pathname.startsWith('/leaflet@'))) {
     e.respondWith(cacheFirst(req, STATIC));
