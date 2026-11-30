@@ -1012,8 +1012,7 @@ const RSRC = { osm: 'osm', mrh: 'monrestohalal' };
 
 function ensureRestos() {
   if (RD.p) return RD.p;
-  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  RD.p = Promise.all([get('data/restos.json'), get('data/halal.json')]).then(([o, h]) => {
+  RD.p = Promise.all([getData('restos.json'), getData('halal.json')]).then(([o, h]) => {
     const all = [], cell = .002, grid = new Map(), gk = (a, b) => Math.floor(a / cell) + ':' + Math.floor(b / cell);
     for (const r of h?.restos || []) {
       const [id, name, lat, lng, cuis, addr, cp, zone, rating, reviews, budget, grade, score, alcohol, hours, photo, tel, gmaps, plus, moins, closed] = r;
@@ -1234,8 +1233,16 @@ function restoLinks(d) {
 }
 
 /* ───────── Données du script nocturne (data/*.json) ───────── */
+/* Données du script de nuit : lues directement sur le dépôt GitHub, pour que la
+ * mise à jour quotidienne ne redéploie pas le site sur Netlify. Copie du site en secours. */
+const DATA_REPO = 'https://raw.githubusercontent.com/imyy-lk/Nos-moments/main/data/';
+const LOCAL_DEV = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
+async function getData(name) {
+  const json = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  return (!LOCAL_DEV && await json(DATA_REPO + name)) || json('data/' + name);
+}
 async function loadData() {
-  const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const get = u => getData(u.replace(/^data\//, ''));
   const [cine, sorties, br] = await Promise.all([get('data/cine.json'), get('data/sorties.json'), get('data/billetreduc.json')]);
   let ev = sorties?.events || [];
   if (br?.events?.length) {

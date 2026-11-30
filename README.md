@@ -27,6 +27,8 @@ Chaque nuit, GitHub Actions lance des scripts Python et enregistre leurs résult
 | `scripts/restos.py` | OpenStreetMap (API Overpass, sans clé) | Environ 10 800 restos de Paris et de la petite couronne : cuisine, adresse, quartier, horaires, site, téléphone, terrasse, végé, halal… Zone réglable dans `config.json` (`restos.bbox`). |
 | `scripts/halal.py` | Mon Resto' Halal (pages publiques) | Environ 1 400 restos halal d'Île-de-France avec photo, note, nombre d'avis, score halal, alcool ou non, horaires et ce qu'en disent les clients. Une fois par semaine seulement (`FORCE=1` pour forcer). |
 
+Le site lit ces fichiers directement sur le dépôt GitHub (`raw.githubusercontent.com`), et les commits de données portent `[skip netlify]` : la mise à jour de nuit ne redéploie donc pas le site sur Netlify, qui ne publie plus que quand le code change. Le dépôt doit rester public.
+
 **Première fois :**
 1. Mettre le dossier entier dans le dépôt (avec `.github/`, `scripts/`, `data/`).
 2. Dans `scripts/config.json`, mettre vos cinémas. L'identifiant est dans l'adresse de la page du cinéma sur AlloCiné (`…csalle=C0159.html` → `C0159`).
