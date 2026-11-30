@@ -72,9 +72,12 @@ def paris(jours: int) -> list[dict]:
         for e in res:
             debut, fin_e = local(e.get("date_start")), local(e.get("date_end"))
             # Prochaine occurrence si la liste existe (« début_fin;début_fin… »)
-            occ = [local(o.split("_")[0]) for o in (e.get("occurrences") or "").split(";") if o]
-            occ = [o for o in occ if o and o >= maintenant - timedelta(hours=3)]
-            prochaine = min(occ) if occ else (debut if debut and debut >= maintenant else None)
+            brut = [o.split("_")[0] for o in (e.get("occurrences") or "").split(";") if o]
+            occ = sorted((local(o), o) for o in brut if local(o))
+            occ = [(o, r) for o, r in occ if o >= maintenant - timedelta(hours=3)]
+            prochaine, brut_p = occ[0] if occ else ((debut, e.get("date_start") or "") if debut and debut >= maintenant else (None, ""))
+            # Heure inconnue : l'agenda stocke minuit UTC (00:00+00:00), soit 01:00 ou 02:00 à Paris
+            sans_heure = not brut_p or "T00:00:00" in brut_p
             duree = (fin_e - debut).days if debut and fin_e else 0
             tags = e.get("qfap_tags") or ""
             cat = next((c for c, rx in CAT_PARIS if re.search(rx, tags, re.I)), "")
@@ -86,8 +89,8 @@ def paris(jours: int) -> list[dict]:
                 "image": e.get("cover_url") or "",
                 "url": e.get("url") or e.get("access_link") or "",
                 "date": (prochaine or debut or maintenant).strftime("%Y-%m-%d") if (prochaine or debut) else "",
-                "time": prochaine.strftime("%H:%M") if prochaine and prochaine.strftime("%H:%M") != "00:00" else "",
-                "until": (e.get("date_end") or "")[:10] if fin_e and duree > 1 else "",
+                "time": prochaine.strftime("%H:%M") if prochaine and not sans_heure and prochaine.strftime("%H:%M") != "00:00" else "",
+                "until": (e.get("date_end") or "")[:10] if fin_e and duree > 1 and (e.get("date_end") or "")[:10] != (prochaine or debut or maintenant).strftime("%Y-%m-%d") else "",
                 "venue": propre(e.get("address_name")),
                 "city": e.get("address_city") or "Paris",
                 "address": ", ".join(x for x in [propre(e.get("address_street")), e.get("address_zipcode"), e.get("address_city")] if x),
