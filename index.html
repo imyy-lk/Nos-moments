@@ -215,6 +215,7 @@ input[type=date],input[type=time]{color-scheme:dark}
 .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}
 .meta span{display:inline-flex;gap:4px;align-items:center}
 .meta .k{color:var(--k);font-weight:500}
+.meta .off{font-weight:600;color:#9FE0B3}
 .meta svg{width:13px;height:13px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
 .badge{position:absolute;z-index:2;font:500 12px var(--ui);padding:4px 9px;border-radius:99px;background:rgba(22,15,10,.78);color:#F8F2EA;display:inline-flex;gap:5px;align-items:center}
@@ -639,6 +640,12 @@ const KINDS = {
 };
 const TMDB_GENRES = { 28: 'Action', 12: 'Aventure', 16: 'Animation', 35: 'Comédie', 80: 'Policier', 99: 'Documentaire', 18: 'Drame', 10751: 'Famille', 14: 'Fantastique', 36: 'Histoire', 27: 'Horreur', 10402: 'Musique', 9648: 'Mystère', 10749: 'Romance', 878: 'Science-fiction', 10770: 'Téléfilm', 53: 'Thriller', 10752: 'Guerre', 37: 'Western' };
 const TM_FR = { 'Music': 'Concert', 'Arts & Theatre': 'Spectacle', 'Sports': 'Sport', 'Family': 'Famille', 'Film': 'Ciné', 'Miscellaneous': 'Divers', 'Comedy': 'Humour', 'Theatre': 'Théâtre', 'Rock': 'Rock', 'Pop': 'Pop', 'Hip-Hop/Rap': 'Rap', 'Classical': 'Classique', 'Dance/Electronic': 'Électro', 'Jazz': 'Jazz', 'R&B': 'R&B', 'Soccer': 'Football', 'Basketball': 'Basket', 'Rugby': 'Rugby', 'Tennis': 'Tennis', 'Opera': 'Opéra', 'Dance': 'Danse', 'Circus & Specialty Acts': 'Cirque', 'Musical': 'Comédie musicale', 'Magic & Illusion': 'Magie', 'Children\'s Theatre': 'Jeune public', 'Spectacular': 'Grand spectacle', 'Fine Art': 'Expo', 'World': 'Musiques du monde', 'French': 'Chanson', 'Undefined': '' };
+const LOCAL_CHIPS = [
+  { id: 'top', label: '🔥 Top du moment' }, { id: 'tonight', label: 'Ce soir' }, { id: 'we', label: 'Ce week-end' }, { id: 'best', label: 'Les mieux notés' },
+  { id: 'deal', label: 'Moins de 15 €' }, { id: 'comedy', label: 'Humour' }, { id: 'arts', label: 'Théâtre & spectacles' }, { id: 'music', label: 'Concerts' },
+  { id: 'expo', label: 'Expos & visites' }, { id: 'activity', label: 'Activités' }, { id: 'family', label: 'En famille' }, { id: 'sport', label: 'Sport' },
+  { id: 'month', label: 'Ce mois-ci' }, { id: 'free', label: 'Gratuit' },
+];
 const SORTIE_CHIPS = [
   { id: 'top', label: '🔥 Top du moment' },
   { id: 'we', label: 'Ce week-end' },
@@ -938,8 +945,10 @@ function discCard(d, kind, i, cls = '') {
   if (kind === 'sortie' && d.date) { const x = fromIso(d.date); extra = `<div class="datebox"><small>${esc(fmt(d.date, { month: 'short' }).replace('.', ''))}</small><b>${x.getDate()}</b></div>`; }
   else if (kind === 'sortie' && d.until) extra = `<span class="badge bl">Jusqu’au ${esc(fmt(d.until, { day: 'numeric', month: 'short' }))}</span>`;
   if (kind === 'film' && d.vote) extra = `<span class="badge tl">${ic('star')}${(d.vote / 2).toFixed(1).replace('.', ',')}</span>`;
+  if (kind === 'sortie' && d.rating) extra += `<span class="badge tl">${ic('star')}${String(d.rating).replace('.', ',')}/10${d.reviews ? ` · ${d.reviews.toLocaleString('fr-FR')} avis` : ''}</span>`;
+  if (kind === 'sortie' && d.tonight && d.time) extra += `<span class="badge tr">Ce soir ${esc(d.time)}</span>`;
   const meta = kind === 'film' ? `${d.date ? `<span class="${d.date > todayIso() ? 'k' : ''}">${d.date > todayIso() ? 'Le ' + esc(fmt(d.date, { day: 'numeric', month: 'short' })) : 'En salle'}</span>` : ''}${d.genre ? `<span>${esc(d.genre.split(',')[0])}</span>` : ''}`
-    : `${d.genre ? `<span class="k">${esc(d.genre)}</span>` : ''}<span>${esc([d.venue, d.city].filter(Boolean).join(' · '))}</span>${d.price ? `<span>${esc(d.price)}</span>` : ''}`;
+    : `${d.genre ? `<span class="k">${esc(d.genre.split(',')[0])}</span>` : ''}<span>${esc([d.venue, d.city].filter(Boolean).join(' · '))}</span>${d.price ? `<span>${esc(d.price)}${d.discount ? ` <b class="off">−${d.discount} %</b>` : ''}</span>` : ''}`;
   return `<article class="card ${cls}" style="--i:${Math.min(i % 1000, 14)}" data-act="preview" data-kind="${kind}" data-i="${i}" tabindex="0">
     ${media(d, extra + `<button class="add-fab ${added ? 'added' : ''}" data-act="disc-add" data-kind="${kind}" data-i="${i}" title="${added ? 'Déjà dans notre liste' : 'Ajouter à notre liste'}" aria-label="Ajouter">${ic(added ? 'check' : 'plus')}</button>`)}
     <div class="body"><h3>${esc(d.title)}</h3><div class="meta">${meta}</div></div></article>`;
@@ -1189,6 +1198,21 @@ function restoExtra(d) {
     ${d.hours ? `<h4 class="mini-h">Horaires</h4>${hoursHtml(d.hours)}` : ''}
     ${d.plus?.length ? `<h4 class="mini-h">Ce qu’en disent les clients, d’après Mon Resto’ Halal</h4><ul class="fb">${d.plus.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${d.moins?.length ? `<ul class="fb neg">${d.moins.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}` : ''}`;
 }
+function sortieExtra(d) {
+  const f = [], t = todayIso();
+  if (!d.noDate) {
+    if (d.tonight && d.time) f.push(['clock', `Ce soir à ${d.time}, il reste des places`]);
+    else if (d.date && d.until && d.until > d.date) f.push(['cal', `Du ${fmt(d.date, { day: 'numeric', month: 'long' })} au ${fmt(d.until, { day: 'numeric', month: 'long', year: 'numeric' })}`]);
+    else if (d.date) f.push(['cal', capFirst(fmtLong(d.date)) + (d.time ? ' à ' + d.time : '')]);
+    else if (d.until) f.push(['cal', `À l’affiche jusqu’au ${fmt(d.until, { day: 'numeric', month: 'long', year: 'numeric' })}`]);
+    if (d.venue) f.push(['pin', d.venue]);
+  }
+  if (d.rating) f.push(['star', `${String(d.rating).replace('.', ',')}/10${d.reviews ? `, ${d.reviews.toLocaleString('fr-FR')} avis de spectateurs` : ''}`]);
+  if (d.price && !d.noDate) f.push(['ticket', d.price + (d.discount ? ` (−${d.discount} %)` : '')]);
+  if ((d.rails || []).includes('top')) f.push(['arrow', 'Parmi les plus réservés']);
+  else if ((d.rails || []).includes('pepite')) f.push(['heart', 'Pépite à découvrir']);
+  return f.length ? `<div class="facts">${f.map(([i, x]) => `<span class="fact">${ic(i)}${esc(x)}</span>`).join('')}</div>` : '';
+}
 function restoLinks(d) {
   const out = [];
   if (http(d.website)) out.push(`<a class="btn ghost sm" href="${esc(d.website)}" target="_blank" rel="noopener">${ic('link')}Site du resto</a>`);
@@ -1201,8 +1225,28 @@ function restoLinks(d) {
 /* ───────── Données du script nocturne (data/*.json) ───────── */
 async function loadData() {
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [cine, sorties] = await Promise.all([get('data/cine.json'), get('data/sorties.json')]);
-  S.data = { cine: cine && (cine.affiche || []).length ? cine : null, sorties: sorties && (sorties.events || []).length ? sorties : null };
+  const [cine, sorties, br] = await Promise.all([get('data/cine.json'), get('data/sorties.json'), get('data/billetreduc.json')]);
+  let ev = sorties?.events || [];
+  if (br?.events?.length) {
+    const t = todayIso(), fresh = br.day === t;
+    const mine = br.events.map(e => {
+      const soir = fresh && e.tonight;
+      const debut = soir ? t : e.du && e.du > t ? e.du : '';
+      return { id: e.id, source: 'billetreduc', title: e.title, image: '', url: e.url, date: debut, time: soir ? e.tonight : '', until: e.au && e.au > (debut || t) ? e.au : '',
+        venue: e.venue, city: e.city || 'Paris', address: e.address, genre: e.genre, cat: e.cat, free: false,
+        price: e.price ? 'dès ' + (Number.isInteger(e.price) ? String(e.price) : e.price.toFixed(2)).replace('.', ',') + ' €' : '', priceNum: e.price || 0, discount: e.discount || 0,
+        rating: e.rating || 0, reviews: e.reviews || 0, rails: e.rails || [], tonight: !!soir, desc: e.desc || '', dates: e.du || e.au ? 1 : 0 };
+    }).filter(e => (e.until || e.date || t) >= t);
+    const seen = new Set(mine.map(e => norm(e.title)));
+    ev = [...mine, ...ev.filter(e => !seen.has(norm(e.title)))];
+  }
+  for (const e of ev) e.idea = ideaScore(e);
+  S.data = { cine: cine && (cine.affiche || []).length ? cine : null, sorties: ev.length ? { ...(sorties || { ville: 'Paris' }), events: ev, br: !!br?.events?.length } : null };
+}
+/* Score « bonne idée » : note et nombre d'avis BilletReduc, rubriques phares, puis l'agenda de Paris */
+function ideaScore(e) {
+  if (e.source === 'billetreduc') return 40 + (e.rating || 6) * Math.log10((e.reviews || 0) + 10) * 3 + (e.rails.includes('top') ? 15 : 0) + (e.rails.includes('avis') ? 12 : 0) + (e.rails.includes('pepite') ? 10 : 0);
+  return Math.min(e.score || 0, 4000) / (e.cat ? 100 : 400) + (e.image ? 2 : 0);
 }
 const filmsOK = () => !!(S.data?.cine || hasKey('tmdb'));
 const sortiesOK = () => !!(S.data?.sorties || hasKey('tm'));
@@ -1213,7 +1257,8 @@ function acFilm(f) {
 function dataSortie(e) {
   const t = todayIso();
   return { kind: 'sortie', source: e.source, extId: e.id, title: e.title, image: e.image || '', url: e.url || '', date: e.date >= t ? e.date : '', time: e.date >= t ? e.time || '' : '',
-    until: e.until || '', venue: e.venue || '', city: e.city || '', address: e.address || '', lat: e.lat || null, lng: e.lng || null, genre: e.genre || '', price: e.price || '', desc: e.desc || '' };
+    until: e.until || '', venue: e.venue || '', city: e.city || '', address: e.address || '', lat: e.lat || null, lng: e.lng || null, genre: e.genre || '', price: e.price || '', desc: e.desc || '',
+    rating: e.rating || 0, reviews: e.reviews || 0, discount: e.discount || 0, rails: e.rails || [], tonight: !!e.tonight };
 }
 function seancesFor(it) {
   const c = S.data?.cine; if (!c || it.kind !== 'film') return [];
@@ -1221,16 +1266,16 @@ function seancesFor(it) {
   const n = new Date(Date.now() - 15 * 60e3); const now = `${iso(n)}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
   return (c.seances?.[id] || []).filter(s => s.start >= now);
 }
-const SRC_LABEL = { ticketmaster: 'Ticketmaster', paris: 'Que faire à Paris', tripadvisor: 'TripAdvisor', tmdb: 'TMDB', fnac: 'Fnac Spectacles', allocine: 'AlloCiné', thefork: 'TheFork', osm: 'OpenStreetMap', monrestohalal: 'Mon Resto’ Halal' };
+const SRC_LABEL = { billetreduc: 'Réserver sur BilletReduc', ticketmaster: 'Ticketmaster', paris: 'Que faire à Paris', tripadvisor: 'TripAdvisor', tmdb: 'TMDB', fnac: 'Fnac Spectacles', allocine: 'AlloCiné', thefork: 'TheFork', osm: 'OpenStreetMap', monrestohalal: 'Mon Resto’ Halal' };
 
 /* ───────── Vue Sorties ───────── */
 function viewSortie(v) {
   const d = S.disc.sortie; const res = d.res; const local = !!S.data?.sorties;
-  const chips = local ? [...SORTIE_CHIPS, { id: 'expo', label: 'Expos' }, { id: 'free', label: 'Gratuit' }] : SORTIE_CHIPS;
+  const chips = local ? LOCAL_CHIPS : SORTIE_CHIPS;
   v.innerHTML = `
     <section class="sec">
       <div class="sec-h"><div><h2>Idées de sorties</h2><p>${local
-        ? `Concerts, expos, théâtre, humour, sport à <b>${esc(S.data.sorties.ville || 'Paris')}</b>, d’après l’agenda de la Ville de Paris${S.data.sorties.events.some(e => e.source === 'ticketmaster') ? ' et Ticketmaster' : ''}. Mis à jour ${esc(fmtDay((S.data.sorties.updated || '').slice(0, 10)) || 'chaque nuit')}.`
+        ? `Concerts, expos, théâtre, humour, sport à <b>${esc(S.data.sorties.ville || 'Paris')}</b>, d’après ${S.data.sorties.br ? 'les notes des spectateurs de BilletReduc, ' : ''}l’agenda de la Ville de Paris${S.data.sorties.events.some(e => e.source === 'ticketmaster') ? ' et Ticketmaster' : ''}. Mis à jour ${esc((fmtDay((S.data.sorties.updated || '').slice(0, 10)) || 'chaque nuit').replace(/\.$/, ''))}.`
         : `Concerts, spectacles, humour, sport… en direct de Ticketmaster${S.set.city ? ` à <b>${esc(S.set.city)}</b>` : ''}.`} Un clic sur <b>+</b> et c'est dans notre liste.</p></div></div>
       ${sortiesOK() ? `
         <div class="row" style="margin-bottom:12px">
@@ -1252,14 +1297,22 @@ async function loadSorties() {
   if (S.data?.sorties) {
     const t = todayIso(); const q = norm(d.q); const [fri, sun] = weekend();
     const eom = iso(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0));
-    const cat = { music: 'music', arts: 'arts', comedy: 'comedy', sport: 'sport', family: 'family', expo: 'expo' }[d.chip];
+    const cat = { music: 'music', arts: 'arts', comedy: 'comedy', sport: 'sport', family: 'family', expo: 'expo', activity: 'activity' }[d.chip];
     let ev = S.data.sorties.events.filter(e => (e.until ? e.until >= t : e.date >= t));
+    if (d.chip === 'tonight') ev = ev.filter(e => e.tonight || (e.date === t && (e.time || '') >= '17:00' && !e.until));
+    if (d.chip === 'best') ev = ev.filter(e => e.rating >= 9 && e.reviews >= 40);
+    if (d.chip === 'deal') ev = ev.filter(e => e.free || (e.priceNum && e.priceNum <= 15));
+    if (d.chip === 'top') ev = ev.filter(e => e.source === 'billetreduc' ? e.rating >= 8 || e.rails.includes('top') || e.rails.includes('pepite') : e.cat && e.image);
     if (d.chip === 'we') ev = ev.filter(e => e.date >= fri && e.date <= sun || (e.until && e.date <= sun && e.until >= fri));
     if (d.chip === 'month') ev = ev.filter(e => e.date <= eom);
     if (d.chip === 'free') ev = ev.filter(e => e.free);
     if (cat) ev = ev.filter(e => e.cat === cat);
     if (q) ev = ev.filter(e => norm([e.title, e.venue, e.genre, e.address].join(' ')).includes(q));
-    if (d.chip === 'we' || d.chip === 'month') ev.sort((a, b) => (a.date || t).localeCompare(b.date || t));
+    if (d.chip === 'we') { const inWe = e => e.date >= fri && e.date <= sun ? 0 : 1; ev.sort((a, b) => inWe(a) - inWe(b) || b.idea - a.idea); }
+    else if (d.chip === 'month') ev.sort((a, b) => (a.date || t).localeCompare(b.date || t) || b.idea - a.idea);
+    else if (d.chip === 'tonight') ev.sort((a, b) => b.idea - a.idea);
+    else if (d.chip === 'best') ev.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+    else if (!q || d.chip === 'top') ev.sort((a, b) => b.idea - a.idea);
     d.res = ev.slice(0, 40).map(dataSortie); d.err = ''; d.loading = false;
     if (S.tab === 'sortie') { viewSortie($('#view')); renderHero(); }
     return;
@@ -1488,7 +1541,7 @@ function heroTiles(kind) {
   }
   byKind(kind).filter(i => !i.done).sort((a, b) => both(b) - both(a) || (b.plannedAt ? 1 : 0) - (a.plannedAt ? 1 : 0) || (b.created || 0) - (a.created || 0)).forEach(i => push(tileItem(i)));
   const disc = kind === 'film' ? [...(S.disc.film.now || []).map((d, i) => [d, i]), ...(S.disc.film.soon || []).map((d, i) => [d, 1000 + i])]
-    : kind === 'sortie' ? (S.disc.sortie.res || []).map((d, i) => [d, i]) : (S.disc.resto.picks || []).map((d, i) => [d, 1000 + i]);
+    : kind === 'sortie' ? (S.disc.sortie.res || []).map((d, i) => [d, i]).filter(([d]) => d.image) : (S.disc.resto.picks || []).map((d, i) => [d, 1000 + i]);
   disc.forEach(([d, i]) => { if (!dupe(d.source, d.extId)) push(tileDisc(d, kind, i)); });
   CATS[kind].forEach(([l, v]) => push({ key: 'c:' + kind + ':' + l, kind, title: l, sub: '', ref: { t: 'cat', kind, v: v || l } }));
   return out;
@@ -1805,6 +1858,10 @@ function momentsHtml() {
   weOwn.forEach(i => cards.push({ label: 'Ce week-end, ' + fmtDay(i.date), d: i, own: true }));
   if (S.data?.sorties) S.data.sorties.events.filter(e => e.date >= (fri > t ? fri : t) && e.date <= sun && e.image && !dupe(e.source, e.id)).slice(0, 3 - weOwn.length).map(dataSortie)
     .forEach(d => cards.push({ label: 'Ce week-end, ' + fmtDay(d.date), d, own: false }));
+  if (S.data?.sorties?.br && cards.length < 6) {
+    const soir = S.data.sorties.events.filter(e => e.tonight && e.rating >= 8 && !dupe(e.source, e.id)).sort((a, b) => b.idea - a.idea)[0];
+    if (soir) cards.push({ label: `Ce soir à ${soir.time}, il reste des places`, d: dataSortie(soir), own: false });
+  }
   const resto = byKind('resto').filter(i => !i.done && !i.plannedAt).sort((a, b) => both(b) - both(a) || (b.created || 0) - (a.created || 0))[0];
   if (resto) cards.push({ label: both(resto) ? 'Envie à deux' : 'À tester bientôt', d: resto, own: true });
   if (!cards.length) return '';
@@ -1860,7 +1917,7 @@ function openDetail(id) {
       <div class="facts">${facts.map(([i, f]) => `<span class="fact">${ic(i)}${esc(f)}</span>`).join('')}</div>
       ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}${it.cast ? `<p class="help">Avec ${esc(it.cast)}</p>` : ''}
       ${it.trailer ? `<div class="trailer" id="trl"><button class="btn hi" style="margin:auto;display:flex;height:100%;width:100%;border-radius:0;background:#000 center/cover;color:#fff;font-size:16px${it.backdrop ? `;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('${esc(it.backdrop)}')` : ''}" data-act="trailer" data-k="${esc(it.trailer)}">${ic('play')}Bande-annonce</button></div>` : ''}
-      ${seancesHtml(it)}${it.kind === 'resto' ? restoExtra(it) : ''}
+      ${seancesHtml(it)}${it.kind === 'resto' ? restoExtra(it) : ''}${it.kind === 'sortie' && it.rating ? sortieExtra({ ...it, noDate: true }) : ''}
       <div class="links">${links.map(([u, l, i]) => http(u) ? `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(l)}</a>` : '').join('')}${it.kind === 'resto' ? restoLinks({ ...it, website: '' }) : ''}</div>
       <div class="kv" style="margin-top:18px"><div><b>Envie ?</b><small>${both(it) ? 'Vous deux 💛' : 'Chacun clique sur son initiale'}</small></div>${likesHtml(it)}</div>
       <div class="kv"><div><b>Dans Tout droit</b><small>${it.plannedAt ? esc(fmtLong(it.plannedAt)) + (it.plannedTime ? ' à ' + esc(it.plannedTime) : '') : 'Pas encore planifié'}</small></div><button class="btn sm ${it.plannedAt ? 'ghost' : ''}" data-act="plan" data-id="${it.id}">${ic('cal')}${it.plannedAt ? 'Changer' : 'Planifier'}</button></div>
@@ -1888,7 +1945,7 @@ function previewObj(d, attr) {
       <div class="dhead">${kind === 'film' && d.image ? `<div class="poster-sm" style="background-image:${esc(cssUrl(d.image))}"></div>` : ''}<div><h2 class="dtitle">${esc(d.title)}</h2>
       <div class="meta">${esc(subOf(d))}</div></div></div>
       ${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}${d.director ? `<p class="help">De ${esc(d.director)}${d.cast ? ', avec ' + esc(d.cast) : ''}</p>` : ''}
-      ${kind === 'film' ? seancesHtml(d, attr) : ''}${kind === 'resto' ? restoExtra(d) : ''}
+      ${kind === 'film' ? seancesHtml(d, attr) : ''}${kind === 'resto' ? restoExtra(d) : ''}${kind === 'sortie' ? sortieExtra(d) : ''}
       <div class="links">${http(d.url) ? `<a class="btn ghost sm" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('ext')}${esc(SRC_LABEL[d.source] || 'Voir')}</a>` : ''}${kind === 'film' ? (d.source === 'allocine' ? '' : `<a class="btn ghost sm" href="${allocine(d.title)}" target="_blank" rel="noopener">${ic('film')}AlloCiné</a>`) : kind === 'sortie' ? `<a class="btn ghost sm" href="${fnacSearch(d.title)}" target="_blank" rel="noopener">${ic('ticket')}Fnac Spectacles</a>` : ''}${d.address ? `<a class="btn ghost sm" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.lat && d.lng ? d.lat + ',' + d.lng : d.title + ' ' + d.address)}" target="_blank" rel="noopener">${ic('pin')}Itinéraire</a>` : ''}${kind === 'resto' ? restoLinks(d) : ''}</div>
     </div>
     <div class="dlg-f">${added ? `<button class="btn ghost" data-act="open" data-id="${added.id}">${ic('check')}Déjà dans notre liste, ouvrir</button>` : `<button class="btn ghost" data-act="cand-plan" ${attr}>${ic('cal')}Ajouter et planifier</button><button class="btn" data-act="cand-add" ${attr} data-close="1">${ic('plus')}Ajouter à notre liste</button>`}</div>`, kind);
