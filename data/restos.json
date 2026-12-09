@@ -1,4 +1,4 @@
-{"updated": "2026-12-08T05:33:53Z", "osm": "2026-12-08T05:32:51Z", "zone": "Paris", "source": "© les contributeurs d’OpenStreetMap (ODbL)", "fields": ["id", "nom", "lat", "lng", "cuisine", "adresse", "cp", "quartier", "site", "tel", "horaires", "flags", "instagram"], "flags": ["terrasse", "végétarien", "vegan", "halal", "sans gluten", "réservation", "livraison", "à emporter", "chaîne", "casher"],"restos":[
+{"updated": "2026-12-09T06:04:42Z", "osm": "2026-12-09T06:03:38Z", "zone": "Paris", "source": "© les contributeurs d’OpenStreetMap (ODbL)", "fields": ["id", "nom", "lat", "lng", "cuisine", "adresse", "cp", "quartier", "site", "tel", "horaires", "flags", "instagram"], "flags": ["terrasse", "végétarien", "vegan", "halal", "sans gluten", "réservation", "livraison", "à emporter", "chaîne", "casher"],"restos":[
 ["n10000005003","Ô Château",48.86427,2.34413,"","68 Rue Jean-Jacques Rousseau","75001","1er","","","Mo-Sa 12:00-24:00",1,""],
 ["n10000522748","Restaurant Émeraude Verdun",48.8762,2.36197,"","14 Avenue de Verdun","75010","10e","https://www.paris.fr/services-et-infos-pratiques/social-et-solidarites/seniors-a-paris/seniors-a-paris-aides-droits-et-lieux-de-ressources-2458#les-services-aux-parisiens-agees_17","","",0,""],
 ["n1000230458","Les Deux Stations",48.84733,2.25886,"","131 Boulevard Exelmans","75016","16e","https://lesdeuxstations.com","+33 1 46 51 89 19","Mo 11:00-00:30; Tu-Sa 11:00-00:00",0,""],
@@ -6906,7 +6906,6 @@
 ["n4954891341","Okinawa Sushi",48.87158,2.34576,"","5 Rue Rougemont","75009","9e","","","",0,""],
 ["n4954891342","Lojo",48.87171,2.34605,"","8 Rue Rougemont","75009","9e","","","",0,""],
 ["n4954891344","Shimizu",48.87212,2.34656,"Sushi","","","9e","","","",0,""],
-["n4954891431","Kémia",48.87198,2.34761,"","1 Rue Bergère","","10e","","","",0,""],
 ["n4954891624","Le Balto",48.86672,2.34926,"","","","2e","","","",1,""],
 ["n4954891723","Bistrot Romain",48.87153,2.33856,"","","","2e","","","",0,""],
 ["n4954891729","Tesoro d'Italia",48.87169,2.34579,"Pâtes","7 Rue Rougemont","75009","9e","https://tesoroditalia.ff","+33147706311","Mo-Sa 12:00-15:00,18:30-23:00",0,"https://www.instagram.com/tesoroditalia_paris/"],
@@ -7875,7 +7874,7 @@
 ["n5897513859","Amore amaro",48.88078,2.34135,"Italien","47 Avenue Trudaine","75009","9e","","","",0,""],
 ["n5897513862","Le Pantruche",48.88047,2.33974,"Français","3 Rue Victor Massé","75009","9e","https://www.lapantruchoise.com/lepantruche","+33 1 48 78 55 60","Mo-Fr 12:30-14:00, 19:30-21:30",1,""],
 ["n5904589385","Bouche",48.86813,2.37842,"Français","85 Rue Jean-Pierre Timbaud","75011","11e","https://www.boucheparis.com/","","We-Fr 18:30-00:30; Sa 12:00-16:00,18:30-00:30; Su 12:00-16:00",1,""],
-["n5905667304","La carte de l'Afrique",48.87208,2.3804,"","39 bis Rue de Tourtille","","20e","https://www.traiteurcip20.com/","","Su-Tu 12:00-15:00,18:00-22:00",0,""],
+["n5905667304","FAMI (La cantine réunionnaise)",48.87208,2.3804,"","39 bis Rue de Tourtille","","20e","https://www.famirestaurant.com/","","We 12:00-14:30,19:00-22:30; Th-Sa 12:00-14:30",0,""],
 ["n5905847507","Aux Crus de Bourgogne",48.86582,2.3466,"Français","3 Rue Bachaumont","75002","2e","https://www.auxcrusdebourgogne.com","+33 1 42 33 48 24","19:30-22:30",1,""],
 ["n5906253881","Wok Addict",48.87491,2.3307,"Asiatique","94 Rue de la Victoire","75009","9e","","","",128,""],
 ["n5909622878","PARIS - BUENOS AIRES",48.84977,2.32541,"Argentin, Barbecue","11 Rue Dupin","75006","6e","https://www.paris-buenosaires.fr","+33 1 42 22 64 56","Mo-Sa 12:00-14:30,19:00-23:00",0,""],
@@ -10213,7 +10212,7 @@
 ["n9628867009","Le petit veg",48.88273,2.3595,"Indien","23 Rue Cail","75010","10e","http://www.instagram.com/lepetit.veg","+33 1 83 97 25 28","Tu-Su 11:30-22:00",134,""],
 ["n9629687717","Restaurant Cèna",48.87672,2.31313,"","23 Rue Treilhard","75008","8e","","","",0,""],
 ["n9638785938","Auberge Le cheval noir",48.89538,2.42619,"Pizza, Français","","","Pantin","https://www.lechevalnoir.fr/restaurant/","","",0,""],
-["n963925097","Coté Sushi",48.85991,2.28026,"Sushi","","","16e","","+33140721515","",129,""],
+["n963925097","Coté Sushi",48.85991,2.28026,"Sushi","","","16e","https://restaurants.cotesushi.com/fr/restaurant-sushi/65-av-paul-doumer-paris-16/","+33140721515","Mo-Th,Su 10:45-14:30,18:00-22:30; Fr-Sa 10:45-14:30,18:00-23:00",129,""],
 ["n9644265110","Exotica",48.8467,2.28679,"Libanais","75 Avenue Émile Zola","75015","15e","","+33 1 45 75 19 91","",131,""],
 ["n9644935817","Yujin",48.87109,2.34164,"","53 Passage des Panoramas","75002","2e","","","Mo-Fr 12:00-14:30, We-Sa 19:00-24:00",0,""],
 ["n9654678034","DokiDoki",48.86448,2.34415,"","59 bis Rue Jean-Jacques Rousseau","75001","1er","","","Mo-Su 12:00-22:30+",0,""],
