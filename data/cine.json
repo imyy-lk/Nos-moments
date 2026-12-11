@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:05",
+ "updated": "2026-12-11T05:59",
  "source": "AlloCiné",
  "cinemas": [
   {
@@ -18,7 +18,7 @@
    "director": "Alexandre Smia",
    "cast": "Denis Ménochet, André Dussollier, Reda Kateb",
    "press": 3.4,
-   "spectators": 3.7,
+   "spectators": 3.6,
    "synopsis": "Fraîchement élu, le président Paul Archambault doit affronter une crise sans précédent : son homologue russe, cible d'un attentat, brandit un ultimatum nucléaire menaçant un allié de la France. Face au risque d'escalade militaire, le président réunit son état-major dans le bunker de l'Elysée. Dans le secret du Poste de Commandement Jupiter, Paul va devoir prendre une décision vertigineuse.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000022995.html"
   },
@@ -102,7 +102,7 @@
    "director": "Jean-Pierre Jeunet",
    "cast": "Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud",
    "press": 3.3,
-   "spectators": 4.1,
+   "spectators": 4.0,
    "synopsis": "Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Son quotidien est rythmé par les confidences des personnes de passage ou habitués du lieu, qui viennent trouver un peu de réconfort dans sa loge. Un jour, elle reçoit la visite d'un policier, Julien Seul, venu déposer les cendres de sa mère sur la tombe de l'homme qu'elle aimait. Intrigué par l’histoire de Violette, dont le mari a disparu mystérieusement, peu de temps après leur arrivée au cimetière, il décide d’enquêter, faisant sans le vouloir remonter à la surface de douloureux souvenirs ainsi que des vérités ",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018371.html"
   },
@@ -158,7 +158,7 @@
    "director": "Clément Michel",
    "cast": "André Dussollier, Valérie Donzelli, Kyan Khojandi",
    "press": 3.0,
-   "spectators": 2.9,
+   "spectators": 3.0,
    "synopsis": "Claude, 75 ans, aussi charmant qu’irresponsable, est mis à la porte par sa (quatrième) femme. Il se retrouve alors en garde alternée chez ses enfants, qu'il a pourtant évité toute sa vie.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000038378.html"
   },
@@ -200,7 +200,7 @@
    "director": "Alessandro Carloni, Erica Rivinoja",
    "cast": "Ahmed Sylla, Bill Hader, Xochitl Gomez",
    "press": 3.4,
-   "spectators": 3.3,
+   "spectators": 3.1,
    "synopsis": "Le Chat Chapeauté s’embarque pour sa mission la plus délicate de sa carrière : redonner le sourire à Gabby et Sebastian, tous deux frère et sœur, qui ont beaucoup de mal à s’adapter à leur nouvelle vie depuis qu’ils ont déménagé.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=204864.html"
   },
@@ -228,7 +228,7 @@
    "director": "Travis Knight",
    "cast": "Peyton Elizabeth Lee, Jacob Tremblay, Mahershala Ali",
    "press": 4.1,
-   "spectators": 4.2,
+   "spectators": 4.3,
    "synopsis": "Prue, une jeune fille courageuse, part à la recherche de son petit frère, enlevé et retenu dans la forêt interdite peuplée de créatures enchantées, d’alliés inattendus et d’adversaires redoutables. Ce qui débute comme une quête intime se transforme rapidement en une aventure spectaculaire aux enjeux colossaux, et c’est le destin de tout un monde caché qui dépend désormais de ses choix.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=296439.html"
   },
@@ -261,20 +261,6 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=298873.html"
   },
   {
-   "id": "298024",
-   "title": "Wild Horse Nine",
-   "poster": "https://fr.web.img3.acsta.net/img/19/2c/192c21b88207a32bb9c1a043c51f053b.jpg",
-   "date": "2026-11-04",
-   "runtime": 118,
-   "genres": "Thriller",
-   "director": "Martin McDonagh",
-   "cast": "Sam Rockwell, John Malkovich, Steve Buscemi",
-   "press": 3.9,
-   "spectators": 4.1,
-   "synopsis": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé…",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=298024.html"
-  },
-  {
    "id": "1000033622",
    "title": "Mariage au goût d'orange",
    "poster": "https://fr.web.img6.acsta.net/img/1b/50/1b50049fc981113046fe9dc7c9aaa209.jpg",
@@ -301,6 +287,20 @@
    "spectators": 3.2,
    "synopsis": "Si vous êtes sages, vous aurez des cadeaux du Père Noël.Si vous ne l’êtes pas, vous aurez ce que vous méritez.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=312651.html"
+  },
+  {
+   "id": "298024",
+   "title": "Wild Horse Nine",
+   "poster": "https://fr.web.img3.acsta.net/img/19/2c/192c21b88207a32bb9c1a043c51f053b.jpg",
+   "date": "2026-11-04",
+   "runtime": 118,
+   "genres": "Thriller",
+   "director": "Martin McDonagh",
+   "cast": "Sam Rockwell, John Malkovich, Steve Buscemi",
+   "press": 3.9,
+   "spectators": 4.1,
+   "synopsis": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé…",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=298024.html"
   },
   {
    "id": "1000020311",
@@ -345,20 +345,6 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=229490.html"
   },
   {
-   "id": "323550",
-   "title": "L'Affaire Marie-Claire",
-   "poster": "https://fr.web.img6.acsta.net/img/4a/3c/4a3cf95bb345d5d71bdc7acf3430323b.jpg",
-   "date": "2026-11-04",
-   "runtime": 102,
-   "genres": "Historique, Judiciaire, Thriller",
-   "director": "Lauriane Escaffre, Yvo Muller",
-   "cast": "Charlotte Gainsbourg, Cécile de France, Grégory Gadebois",
-   "press": 3.2,
-   "spectators": 4.1,
-   "synopsis": "Novembre 1972. Au tribunal de Bobigny, un procès hors norme secoue la France entière. Marie-Claire Chevalier, 16 ans, est accusée d’avoir avorté illégalement. À la barre, sa mère et toutes les femmes qui l’ont aidée. Leur avocate, Gisèle Halimi, fait un pari fou, insensé : elle leur demande de ne pas plaider coupable. Gisèle va faire ce qui n’a jamais été fait auparavant, elle va accuser et attaquer la loi, au risque de tout perdre.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=323550.html"
-  },
-  {
    "id": "1000031164",
    "title": "Fatherland",
    "poster": "https://fr.web.img2.acsta.net/img/7f/46/7f464f4f65963547a0178df4eb1ea0f1.jpg",
@@ -373,18 +359,18 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000031164.html"
   },
   {
-   "id": "1000043822",
-   "title": "Congo Boy",
-   "poster": "https://fr.web.img6.acsta.net/img/27/d1/27d1fc7fc7f29782118a7c970398c815.jpg",
-   "date": "2026-11-25",
-   "runtime": 90,
-   "genres": "Drame",
-   "director": "Rafiki Fariala",
-   "cast": "Bradley Fiomona, Dieufera Sana, Hubert Ngbolo",
-   "press": 3.7,
+   "id": "323550",
+   "title": "L'Affaire Marie-Claire",
+   "poster": "https://fr.web.img6.acsta.net/img/4a/3c/4a3cf95bb345d5d71bdc7acf3430323b.jpg",
+   "date": "2026-11-04",
+   "runtime": 102,
+   "genres": "Historique, Judiciaire, Thriller",
+   "director": "Lauriane Escaffre, Yvo Muller",
+   "cast": "Charlotte Gainsbourg, Cécile de France, Grégory Gadebois",
+   "press": 3.2,
    "spectators": 4.1,
-   "synopsis": "Bangui. Robert a 17 ans et rêve de faire carrière dans la musique. Mais il n'est pas un Centrafricain comme les autres. Il est un réfugié congolais. Lorsque ses parents sont arrêtés, il doit s'occuper seul de ses quatre jeunes frère et sœurs.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000043822.html"
+   "synopsis": "Novembre 1972. Au tribunal de Bobigny, un procès hors norme secoue la France entière. Marie-Claire Chevalier, 16 ans, est accusée d’avoir avorté illégalement. À la barre, sa mère et toutes les femmes qui l’ont aidée. Leur avocate, Gisèle Halimi, fait un pari fou, insensé : elle leur demande de ne pas plaider coupable. Gisèle va faire ce qui n’a jamais été fait auparavant, elle va accuser et attaquer la loi, au risque de tout perdre.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=323550.html"
   },
   {
    "id": "1000044336",
@@ -399,6 +385,20 @@
    "spectators": 3.7,
    "synopsis": "Le réalisateur du film « À BICYCLETTE ! », Mathias Mlekuz, embarque son ami Philippe pour une toute nouvelle aventure singulière à travers la France : accompagner Manolo, le fils cadet qui a pour projet de recueillir les 500 parrainages pour se lancer dans la campagne présidentielle et devenir président ! Une véritable odyssée sous forme de parcours initiatique tendre et humoristique qui révélera à chacun les sentiments profonds qui les unissent.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000044336.html"
+  },
+  {
+   "id": "1000043822",
+   "title": "Congo Boy",
+   "poster": "https://fr.web.img6.acsta.net/img/27/d1/27d1fc7fc7f29782118a7c970398c815.jpg",
+   "date": "2026-11-25",
+   "runtime": 90,
+   "genres": "Drame",
+   "director": "Rafiki Fariala",
+   "cast": "Bradley Fiomona, Dieufera Sana, Hubert Ngbolo",
+   "press": 3.7,
+   "spectators": 4.1,
+   "synopsis": "Bangui. Robert a 17 ans et rêve de faire carrière dans la musique. Mais il n'est pas un Centrafricain comme les autres. Il est un réfugié congolais. Lorsque ses parents sont arrêtés, il doit s'occuper seul de ses quatre jeunes frère et sœurs.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000043822.html"
   },
   {
    "id": "1000032461",
@@ -485,20 +485,6 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018671.html"
   },
   {
-   "id": "58525",
-   "title": "Casino Royale",
-   "poster": "https://fr.web.img5.acsta.net/img/21/65/21653a8be4a3eac32ec40cd03bab99b8.jpg",
-   "date": "2006-11-22",
-   "runtime": 138,
-   "genres": "Action, Espionnage, Thriller",
-   "director": "Martin Campbell",
-   "cast": "Daniel Craig, Eva Green, Mads Mikkelsen",
-   "press": 3.9,
-   "spectators": 4.0,
-   "synopsis": "Les débuts de James Bond au service secret de sa Majesté, comment il acquiert le statut d'agent 007 et sa première mission consistant à déjouer les plans machiavéliques du Chiffre, le banquier d'une organisation terroriste internationale.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=58525.html"
-  },
-  {
    "id": "302095",
    "title": "Du fioul dans les artères",
    "poster": "https://fr.web.img5.acsta.net/img/0e/76/0e7668d9363d3f802f54dc5dd2e92ae3.jpg",
@@ -569,20 +555,6 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000052290.html"
   },
   {
-   "id": "310503",
-   "title": "L'Âge d'Or",
-   "poster": "https://fr.web.img2.acsta.net/img/71/de/71de9133eec5b0baa90d1b47a127e8ce.jpg",
-   "date": "2026-11-11",
-   "runtime": 113,
-   "genres": "Drame, Historique",
-   "director": "Bérenger Thouin",
-   "cast": "Souheila Yacoub, Vassili Schneider, Yile Yara Vianello",
-   "press": 3.4,
-   "spectators": 3.7,
-   "synopsis": "La vie hors-norme de Jeanne Lavaur n’appartient qu’à elle-même. Elle traverse le XXème siècle et défie son destin, depuis son enfance dans la boucherie de ses parents jusqu’à son rêve de devenir comtesse. D’une guerre à l’autre, du Paris des années folles au Brésil, son chemin croise l’Histoire et embrasse le monde, aux côtés de Guillaume de Barante et de l’intrépide Céleste.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=310503.html"
-  },
-  {
    "id": "318225",
    "title": "La Gradiva",
    "poster": "https://fr.web.img2.acsta.net/img/23/a7/23a7c2106f6141b87e1381da3beaf635.jpg",
@@ -595,6 +567,20 @@
    "spectators": 4.0,
    "synopsis": "Un groupe de lycéens français part en voyage scolaire à Naples pour découvrir les ruines de Pompéi et ses corps pétrifiés par le Vésuve. C’est là que le vertige les saisit brutalement. L’un après l’autre, ils se laissent submerger par le désir et la colère jusqu’à s’y abandonner complètement.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=318225.html"
+  },
+  {
+   "id": "310503",
+   "title": "L'Âge d'Or",
+   "poster": "https://fr.web.img2.acsta.net/img/71/de/71de9133eec5b0baa90d1b47a127e8ce.jpg",
+   "date": "2026-11-11",
+   "runtime": 113,
+   "genres": "Drame, Historique",
+   "director": "Bérenger Thouin",
+   "cast": "Souheila Yacoub, Vassili Schneider, Yile Yara Vianello",
+   "press": 3.4,
+   "spectators": 3.7,
+   "synopsis": "La vie hors-norme de Jeanne Lavaur n’appartient qu’à elle-même. Elle traverse le XXème siècle et défie son destin, depuis son enfance dans la boucherie de ses parents jusqu’à son rêve de devenir comtesse. D’une guerre à l’autre, du Paris des années folles au Brésil, son chemin croise l’Histoire et embrasse le monde, aux côtés de Guillaume de Barante et de l’intrépide Céleste.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=310503.html"
   },
   {
    "id": "326160",
@@ -611,6 +597,20 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=326160.html"
   },
   {
+   "id": "58525",
+   "title": "Casino Royale",
+   "poster": "https://fr.web.img5.acsta.net/img/21/65/21653a8be4a3eac32ec40cd03bab99b8.jpg",
+   "date": "2006-11-22",
+   "runtime": 138,
+   "genres": "Action, Espionnage, Thriller",
+   "director": "Martin Campbell",
+   "cast": "Daniel Craig, Eva Green, Mads Mikkelsen",
+   "press": 3.9,
+   "spectators": 4.0,
+   "synopsis": "Les débuts de James Bond au service secret de sa Majesté, comment il acquiert le statut d'agent 007 et sa première mission consistant à déjouer les plans machiavéliques du Chiffre, le banquier d'une organisation terroriste internationale.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=58525.html"
+  },
+  {
    "id": "1000043825",
    "title": "Viendra la révolution",
    "poster": "https://fr.web.img2.acsta.net/img/94/35/9435f8e0a5d0503bf784deded4d1dd3c.jpg",
@@ -620,7 +620,7 @@
    "director": "Pegah Ahangarani",
    "cast": "Pegah Ahangarani, Manijeh Hekmat",
    "press": 4.2,
-   "spectators": 4.0,
+   "spectators": 4.1,
    "synopsis": "À travers cinq portraits de ses proches, autant de figures de résistance, Pegah Ahangarani trace le récit intime de sa vie. Puisant dans ses archives personnelles, vidéos familiales, images de manifestations, articles de presse et enregistrements sonores, elle traverse plus de quarante années d’histoire de l’Iran. Des premiers élans de 1979 jusqu’à la guerre déclenchée en 2026, elle tisse un dialogue entre mémoire individuelle et histoire collective, dressant le portrait d’un pays marqué par la répression politique mais porté sans relâche par le désir de liberté et l’espoir d’une révolution.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000043825.html"
   },
@@ -634,20 +634,31 @@
    "director": "Grant Gee",
    "cast": "Anders Danielsen Lie, Bill Pullman, Laurie Metcalf",
    "press": 3.5,
-   "spectators": 3.1,
+   "spectators": 3.3,
    "synopsis": "Juin 1961, New York : le légendaire pianiste de jazz Bill Evans a trouvé sa voix musicale et a créé le trio parfait, comprenant le bassiste Scott LaFaro. Une résidence au Village Vanguard de New York culmine avec l'enregistrement en direct de deux des plus grands disques de jazz de tous les temps en une seule nuit. Dix jours plus tard, LaFaro meurt dans un accident de voiture. Affaibli par le chagrin, Evans arrête de jouer.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000014226.html"
   },
   {
-   "id": "1000024810",
-   "title": "La Bola Negra",
-   "poster": "https://fr.web.img2.acsta.net/img/2a/aa/2aaaeec1f24dd816fb91b12be2a8d8d9.jpg",
-   "runtime": 160,
-   "genres": "Drame",
+   "id": "1000022811",
+   "title": "The Last Pickpocket in New York ",
+   "poster": "https://fr.web.img3.acsta.net/img/86/5e/865e07afd33e1d6f2aede0414620f15d.jpg",
+   "runtime": 89,
+   "genres": "Thriller",
    "spectators": null,
    "press": null,
-   "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. LA BOLA NEGRA traverse le temps pour révéler ce qui les unit.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000024810.html"
+   "synopsis": "Harry est le dernier pickpocket de New York. Un jour, il dérobe une mystérieuse clef USB à un jeune mafieux et se retrouve pris en chasse par une dangereuse organisation criminelle…",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000022811.html"
+  },
+  {
+   "id": "1000002678",
+   "title": "I Play Rocky",
+   "poster": "https://fr.web.img3.acsta.net/img/c9/87/c987728956b7340e22556d9a7502af9d.jpg",
+   "runtime": 128,
+   "genres": "Biopic",
+   "spectators": null,
+   "press": null,
+   "synopsis": "L'incroyable histoire vraie d'un acteur inconnu, animé par une conviction inébranlable : il n'était pas seulement destiné à écrire Rocky, il était destiné à être Rocky Balboa. ",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000002678.html"
   },
   {
    "id": "314882",
@@ -683,6 +694,17 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000037949.html"
   },
   {
+   "id": "1000055612",
+   "title": "Spider-Man: \"Brand New\" Brand New Day",
+   "poster": "https://fr.web.img6.acsta.net/img/ba/3e/ba3e4b5cd714efedcfc48a661e55ba61.jpg",
+   "runtime": 152,
+   "genres": "Science Fiction, Action",
+   "spectators": 3.94,
+   "press": null,
+   "synopsis": "C’est un tout nouveau jour pour Peter Parker. Dans un monde qui ne se souvient plus de lui, il poursuit sans relâche sa lutte contre la criminalité. Mais le sentiment d’avoir été oublié par ses amis qui avancent désormais sans lui provoque un changement chez Peter qu’il n’est peut-être pas en mesure de contrôler. Et pourtant, c’est cette mutation qui pourrait être sa seule chance de s’opposer à un adversaire terrifiant, capable d’agir sans jamais être repéré et prêt à s’attaquer à la ville et à tous les proches de Spider-Man. Car si le monde ne se souvient plus de Peter Parker, lui ne l’a pas ",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055612.html"
+  },
+  {
    "id": "1000018854",
    "title": "Resident Evil",
    "poster": "https://fr.web.img4.acsta.net/img/1d/65/1d653b3f832f0f7ca7016e650207798f.jpg",
@@ -692,39 +714,6 @@
    "press": 3.89,
    "synopsis": "Bryan, coursier médical, s'engage dans une course effrénée pour survivre, alors qu'autour de lui le monde s'enfonce dans un chaos total.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018854.html"
-  },
-  {
-   "id": "1000022811",
-   "title": "The Last Pickpocket in New York ",
-   "poster": "https://fr.web.img3.acsta.net/img/86/5e/865e07afd33e1d6f2aede0414620f15d.jpg",
-   "runtime": 89,
-   "genres": "Thriller",
-   "spectators": null,
-   "press": null,
-   "synopsis": "Harry est le dernier pickpocket de New York. Un jour, il dérobe une mystérieuse clef USB à un jeune mafieux et se retrouve pris en chasse par une dangereuse organisation criminelle…",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000022811.html"
-  },
-  {
-   "id": "1000002678",
-   "title": "I Play Rocky",
-   "poster": "https://fr.web.img3.acsta.net/img/c9/87/c987728956b7340e22556d9a7502af9d.jpg",
-   "runtime": 128,
-   "genres": "Biopic",
-   "spectators": null,
-   "press": null,
-   "synopsis": "L'incroyable histoire vraie d'un acteur inconnu, animé par une conviction inébranlable : il n'était pas seulement destiné à écrire Rocky, il était destiné à être Rocky Balboa. ",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000002678.html"
-  },
-  {
-   "id": "1000055612",
-   "title": "Spider-Man: \"Brand New\" Brand New Day",
-   "poster": "https://fr.web.img6.acsta.net/img/ba/3e/ba3e4b5cd714efedcfc48a661e55ba61.jpg",
-   "runtime": 152,
-   "genres": "Science Fiction, Action",
-   "spectators": 3.86,
-   "press": null,
-   "synopsis": "C’est un tout nouveau jour pour Peter Parker. Dans un monde qui ne se souvient plus de lui, il poursuit sans relâche sa lutte contre la criminalité. Mais le sentiment d’avoir été oublié par ses amis qui avancent désormais sans lui provoque un changement chez Peter qu’il n’est peut-être pas en mesure de contrôler. Et pourtant, c’est cette mutation qui pourrait être sa seule chance de s’opposer à un adversaire terrifiant, capable d’agir sans jamais être repéré et prêt à s’attaquer à la ville et à tous les proches de Spider-Man. Car si le monde ne se souvient plus de Peter Parker, lui ne l’a pas ",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055612.html"
   },
   {
    "id": "1000056086",
@@ -771,7 +760,7 @@
    "director": "Jean-Pierre Jeunet",
    "cast": "Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud",
    "press": 3.3,
-   "spectators": 4.1,
+   "spectators": 4.0,
    "synopsis": "Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Son quotidien est rythmé par les confidences des personnes de passage ou habitués du lieu, qui viennent trouver un peu de réconfort dans sa loge. Un jour, elle reçoit la visite d'un policier, Julien Seul, venu déposer les cendres de sa mère sur la tombe de l'homme qu'elle aimait. Intrigué par l’histoire de Violette, dont le mari a disparu mystérieusement, peu de temps après leur arrivée au cimetière, il décide d’enquêter, faisant sans le vouloir remonter à la surface de douloureux souvenirs ainsi que des vérités ",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000018371.html"
   },
@@ -785,7 +774,7 @@
    "director": "Alessandro Carloni, Erica Rivinoja",
    "cast": "Ahmed Sylla, Bill Hader, Xochitl Gomez",
    "press": 3.4,
-   "spectators": 3.3,
+   "spectators": 3.1,
    "synopsis": "Le Chat Chapeauté s’embarque pour sa mission la plus délicate de sa carrière : redonner le sourire à Gabby et Sebastian, tous deux frère et sœur, qui ont beaucoup de mal à s’adapter à leur nouvelle vie depuis qu’ils ont déménagé.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=204864.html"
   },
@@ -799,7 +788,7 @@
    "director": "Travis Knight",
    "cast": "Peyton Elizabeth Lee, Jacob Tremblay, Mahershala Ali",
    "press": 4.1,
-   "spectators": 4.2,
+   "spectators": 4.3,
    "synopsis": "Prue, une jeune fille courageuse, part à la recherche de son petit frère, enlevé et retenu dans la forêt interdite peuplée de créatures enchantées, d’alliés inattendus et d’adversaires redoutables. Ce qui débute comme une quête intime se transforme rapidement en une aventure spectaculaire aux enjeux colossaux, et c’est le destin de tout un monde caché qui dépend désormais de ses choix.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=296439.html"
   },
@@ -841,7 +830,7 @@
    "director": "Pegah Ahangarani",
    "cast": "Pegah Ahangarani, Manijeh Hekmat",
    "press": 4.2,
-   "spectators": 4.0,
+   "spectators": 4.1,
    "synopsis": "À travers cinq portraits de ses proches, autant de figures de résistance, Pegah Ahangarani trace le récit intime de sa vie. Puisant dans ses archives personnelles, vidéos familiales, images de manifestations, articles de presse et enregistrements sonores, elle traverse plus de quarante années d’histoire de l’Iran. Des premiers élans de 1979 jusqu’à la guerre déclenchée en 2026, elle tisse un dialogue entre mémoire individuelle et histoire collective, dressant le portrait d’un pays marqué par la répression politique mais porté sans relâche par le désir de liberté et l’espoir d’une révolution.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000043825.html"
   },
@@ -855,23 +844,9 @@
    "director": "Grant Gee",
    "cast": "Anders Danielsen Lie, Bill Pullman, Laurie Metcalf",
    "press": 3.5,
-   "spectators": 3.1,
+   "spectators": 3.3,
    "synopsis": "Juin 1961, New York : le légendaire pianiste de jazz Bill Evans a trouvé sa voix musicale et a créé le trio parfait, comprenant le bassiste Scott LaFaro. Une résidence au Village Vanguard de New York culmine avec l'enregistrement en direct de deux des plus grands disques de jazz de tous les temps en une seule nuit. Dix jours plus tard, LaFaro meurt dans un accident de voiture. Affaibli par le chagrin, Evans arrête de jouer.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000014226.html"
-  },
-  {
-   "id": "1000055991",
-   "title": "All in Blue",
-   "poster": "https://fr.web.img6.acsta.net/img/74/25/742557d1496aa051f5e87e0fb32cfdf1.jpg",
-   "date": "2026-12-10",
-   "runtime": 85,
-   "genres": "Documentaire",
-   "director": "David Amouzegh",
-   "cast": "Kameto",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Kamel rêve de gagner les Worlds de League of Legends. Ne pouvant y parvenir comme joueur, il crée la Karmine Corp, une équipe devenue un phénomène majeur de l’esport européen.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055991.html"
   },
   {
    "id": "1000056086",
@@ -886,6 +861,20 @@
    "spectators": null,
    "synopsis": "Godzilla Minus Zero/Minus Color est une remasterisation en noir et blanc de Godzilla Minus Zero, projetée exclusivement au cinéma les 11 et 13 décembre.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000056086.html"
+  },
+  {
+   "id": "1000055991",
+   "title": "All in Blue",
+   "poster": "https://fr.web.img6.acsta.net/img/74/25/742557d1496aa051f5e87e0fb32cfdf1.jpg",
+   "date": "2026-12-10",
+   "runtime": 85,
+   "genres": "Documentaire",
+   "director": "David Amouzegh",
+   "cast": "Kameto",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Kamel rêve de gagner les Worlds de League of Legends. Ne pouvant y parvenir comme joueur, il crée la Karmine Corp, une équipe devenue un phénomène majeur de l’esport européen.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055991.html"
   },
   {
    "id": "1000044048",
@@ -925,23 +914,9 @@
    "director": "Benjamin Weiss",
    "cast": "",
    "press": null,
-   "spectators": 3.0,
+   "spectators": 2.9,
    "synopsis": "Des Aînées suisses attaquent leur pays pour son inaction climatique et gagnent devant la justice européenne.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000051781.html"
-  },
-  {
-   "id": "1000046828",
-   "title": "Tanger blues",
-   "poster": "https://fr.web.img6.acsta.net/img/b7/10/b7108ac32065471faf2e68f7621b137c.jpg",
-   "date": "2026-12-09",
-   "runtime": 102,
-   "genres": "Comédie dramatique, Thriller",
-   "director": "Ali Mesbahi",
-   "cast": "Julie Fournier, Yasser El Bekri, Karina Testa",
-   "press": 1.1,
-   "spectators": 2.5,
-   "synopsis": "Elsa Delcourt, une avocate en pleine crise, voit son monde s'effondrer. Après une confrontation violente avec son compagnon, elle décide de partir seule à Tanger. Déterminée à échapper aux attentes qui l'étouffent, son voyage devient plus qu'une simple fuite : c'est une quête de liberté, un bras d'honneur à un monde qui veut la voir rentrer dans le rang.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000046828.html"
   },
   {
    "id": "1000016226",
@@ -953,9 +928,23 @@
    "director": "Agnieszka Smoczyńska",
    "cast": "Noomi Rapace, Andrzej Konopka, Reika Kirishima",
    "press": 2.1,
-   "spectators": 2.1,
+   "spectators": 2.2,
    "synopsis": "Dans une société gouvernée par une IA sensible, un détective privé enquêtant sur un meurtre tombe sur un groupe rebelle capable d'ébranler le chef numérique.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000016226.html"
+  },
+  {
+   "id": "1000046828",
+   "title": "Tanger blues",
+   "poster": "https://fr.web.img6.acsta.net/img/b7/10/b7108ac32065471faf2e68f7621b137c.jpg",
+   "date": "2026-12-09",
+   "runtime": 102,
+   "genres": "Comédie dramatique, Thriller",
+   "director": "Ali Mesbahi",
+   "cast": "Julie Fournier, Yasser El Bekri, Karina Testa",
+   "press": 1.1,
+   "spectators": 2.7,
+   "synopsis": "Elsa Delcourt, une avocate en pleine crise, voit son monde s'effondrer. Après une confrontation violente avec son compagnon, elle décide de partir seule à Tanger. Déterminée à échapper aux attentes qui l'étouffent, son voyage devient plus qu'une simple fuite : c'est une quête de liberté, un bras d'honneur à un monde qui veut la voir rentrer dans le rang.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000046828.html"
   },
   {
    "id": "1000050084",
@@ -995,7 +984,7 @@
    "director": "Rajkumar Hirani",
    "cast": "Sanjay Dutt, Arshad Warsi, Gracy Singh",
    "press": null,
-   "spectators": null,
+   "spectators": 2.8,
    "synopsis": "Munna Bhai, un gangster de Mumbai, fait croire à ses parents qu’il est médecin afin de réaliser le rêve de son père. Lorsque son mensonge est découvert, son père, profondément déçu, retourne au village. Déterminé à regagner son estime, Munna décide de s’inscrire dans une faculté de médecine, où il retrouve le docteur Asthana, à l’origine de l’humiliation de son père.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=68389.html"
   },
@@ -1008,7 +997,7 @@
    "genres": "Drame",
    "director": "Eva Chen",
    "cast": "Ariel Deng",
-   "press": 2.6,
+   "press": 2.8,
    "spectators": null,
    "synopsis": "Lily, jeune romancière en devenir, procrastine à l'approche de l'obtention de son diplôme. À mesure que les frontières entre les rêves de Lily, sa réalité et le roman qu'elle écrit commencent à se brouiller, elle devra affronter ses peurs les plus profondes — et décider si elle va, si elle veut, aller au bout.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000025551.html"
@@ -1058,102 +1047,18 @@
  ],
  "a_venir": [
   {
-   "id": "1000056086",
-   "title": "Godzilla Minus Zero/Minus Color",
-   "poster": "https://fr.web.img5.acsta.net/img/94/aa/94aabb136b4deab4bbe5536ee9e1bd32.jpg",
-   "date": "2026-12-11",
-   "runtime": 0,
-   "genres": "",
-   "director": "Takashi Yamazaki",
-   "cast": "Ryûnosuke Kamiki, Minami Hamabe, Yamada Yuki",
+   "id": "324508",
+   "title": "Dune : Troisième partie",
+   "poster": "https://fr.web.img6.acsta.net/img/21/29/2129fe829e43bdd836a3219ee3636b3c.jpg",
+   "date": "2026-12-16",
+   "runtime": 151,
+   "genres": "Action, Aventure, Science Fiction",
+   "director": "Denis Villeneuve",
+   "cast": "Timothée Chalamet, Zendaya, Jason Momoa",
    "press": null,
    "spectators": null,
-   "synopsis": "Godzilla Minus Zero/Minus Color est une remasterisation en noir et blanc de Godzilla Minus Zero, projetée exclusivement au cinéma les 11 et 13 décembre.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000056086.html"
-  },
-  {
-   "id": "1000050084",
-   "title": "Mr Bhaarath",
-   "poster": "https://fr.web.img6.acsta.net/img/67/4f/674f7073c5507ec51d434fbb549ece59.jpg",
-   "date": "2026-12-11",
-   "runtime": 0,
-   "genres": "",
-   "director": "Niranjan",
-   "cast": "Bhaarath Balraj, Samyuktha Viswanathan, Bala Saravanan",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Un jeune homme innocent, qui voit le monde avec un regard enfantin et spontané, bouleverse involontairement les projets de mariage de son frère aîné, fondés sur une ancienne tradition familiale. Au fil des événements, une romance inattendue voit le jour et sa sincérité finit par changer la vision des autres, donnant naissance à une...",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000050084.html"
-  },
-  {
-   "id": "68389",
-   "title": "Munna Bhai M.B.B.S.",
-   "poster": "https://fr.web.img6.acsta.net/img/d3/f0/d3f0d6dc3a4d7292efe61164391e7bd9.jpg",
-   "date": "2026-12-11",
-   "runtime": 0,
-   "genres": "",
-   "director": "Rajkumar Hirani",
-   "cast": "Sanjay Dutt, Arshad Warsi, Gracy Singh",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Munna Bhai, un gangster de Mumbai, fait croire à ses parents qu’il est médecin afin de réaliser le rêve de son père. Lorsque son mensonge est découvert, son père, profondément déçu, retourne au village. Déterminé à regagner son estime, Munna décide de s’inscrire dans une faculté de médecine, où il retrouve le docteur Asthana,...",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=68389.html"
-  },
-  {
-   "id": "1000050550",
-   "title": "Makkal Kaavalan",
-   "poster": "https://fr.web.img3.acsta.net/img/28/dc/28dcb78fe119ba6944cb56be7e49cb66.jpg",
-   "date": "2026-12-11",
-   "runtime": 0,
-   "genres": "",
-   "director": "Santosh Kumar",
-   "cast": "Manikandan K, Divya Sripada, Kavitha Ravi",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Un homme intègre, qui aspire à une vie paisible et digne, se retrouve confronté à un système gangrené par la corruption. Pris au piège entre soumission et révolte, il décide de résister. Ce qui n’était au départ qu’un combat pour sa propre survie le transforme, malgré lui, en défenseur du peuple.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000050550.html"
-  },
-  {
-   "id": "146827",
-   "title": "Annamalai",
-   "poster": "https://fr.web.img4.acsta.net/img/a3/35/a3352fa5c294d878f29e848f6c9cf2b9.jpg",
-   "date": "2026-12-12",
-   "runtime": 0,
-   "genres": "",
-   "director": "Suresh Krishna",
-   "cast": "Rajinikanth, Sarath Babu, Khushbu Sundar",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Annamalai, un humble laitier issu d’un milieu modeste, devient un homme d’affaires prospère grâce à son travail et à sa détermination. Son amitié avec Ashok, son ami d’enfance issu d’une famille riche, est mise à rude épreuve lorsque leurs différences sociales et leurs ambitions provoquent un conflit entre eux. Alors que les...",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=146827.html"
-  },
-  {
-   "id": "1000046257",
-   "title": "Le lac des cygnes (Opéra de Paris)",
-   "poster": "https://fr.web.img5.acsta.net/img/a2/32/a2323739cd38d060e85a85646eef1359.jpg",
-   "date": "2026-12-13",
-   "runtime": 0,
-   "genres": "",
-   "director": "Isabelle Julien",
-   "cast": "Sae Eun Park, Paul Marque, Pablo Legasa",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Le prince Siegfried est sommé par ses parents de choisir une épouse, mais au bord d'un lac il rencontre une mystérieuse femme-cygne, Odette, ensorcelée par le sorcier Rothbart. Seul un serment sincère peut la sauver. Captivé, il lui jure un amour éternel, jusqu'à sa rencontre avec Odile, le cygne noir...",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000046257.html"
-  },
-  {
-   "id": "1000055253",
-   "title": "La Voie de la Nature : L'appel de l'hygiénisme",
-   "poster": "https://fr.web.img6.acsta.net/img/74/76/7476dca5e5c03fc228b8f23df69c35d3.jpg",
-   "date": "2026-12-15",
-   "runtime": 0,
-   "genres": "",
-   "director": "Fabien Moine",
-   "cast": "",
-   "press": null,
-   "spectators": null,
-   "synopsis": "l'hygiénisme est la discipline mère de la naturopathie, dont la médiatisation grandissante a fait oublier les origines. fabien moine part à sa rencontre aux côtés de douze témoins qui la font vivre aujourd'hui, parmi eux monique poupart, alain mosseri, julien allaire, raphaël pérez, éric darche et pierre dufraisse. du jura à la corse, en...",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055253.html"
+   "synopsis": "Près de vingt ans après avoir pris le contrôle de l’Empire, Paul Atréides règne désormais en empereur impitoyable. Alors que d’anciens alliés refont surface, que de nouvelles menaces émergent et que la trahison rôde à chaque instant, Paul doit affronter les conséquences de la brutalité de son règne. Hanté par des visions annonçant la chute de l’Empire et le retour de celle qu’il croyait perdue à jamais, Paul se retrouve entraîné dans une vaste et mystérieuse conspiration dont Chani pourrait détenir la clé. Tandis que la rébellion gagne du terrain et que ses adversaires resserrent leur étau, Pa",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=324508.html"
   },
   {
    "id": "269068",
@@ -1170,20 +1075,6 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=269068.html"
   },
   {
-   "id": "324508",
-   "title": "Dune : Troisième partie",
-   "poster": "https://fr.web.img6.acsta.net/img/21/29/2129fe829e43bdd836a3219ee3636b3c.jpg",
-   "date": "2026-12-16",
-   "runtime": 151,
-   "genres": "Action, Aventure, Science Fiction",
-   "director": "Denis Villeneuve",
-   "cast": "Timothée Chalamet, Zendaya, Jason Momoa",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Près de vingt ans après avoir pris le contrôle de l’Empire, Paul Atréides règne désormais en empereur impitoyable. Alors que d’anciens alliés refont surface, que de nouvelles menaces émergent et que la trahison rôde à chaque instant, Paul doit affronter les conséquences de la brutalité de son règne. Hanté par des visions annonçant la chute de l’Empire et le retour de celle qu’il croyait perdue à jamais, Paul se retrouve entraîné dans une vaste et mystérieuse conspiration dont Chani pourrait détenir la clé. Tandis que la rébellion gagne du terrain et que ses adversaires resserrent leur étau, Pa",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=324508.html"
-  },
-  {
    "id": "1000024810",
    "title": "La Bola Negra",
    "poster": "https://fr.web.img6.acsta.net/img/2a/aa/2aaaeec1f24dd816fb91b12be2a8d8d9.jpg",
@@ -1196,6 +1087,160 @@
    "spectators": null,
    "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. LA BOLA NEGRA traverse le temps pour révéler ce qui les unit.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000024810.html"
+  },
+  {
+   "id": "1000022460",
+   "title": "Je vois des immeubles tomber comme la foudre",
+   "poster": "https://fr.web.img5.acsta.net/img/95/a8/95a8bd858ab190fb111b99e7b5574923.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Clio Barnard",
+   "cast": "Anthony Boyle, Joe Cole, Jay Lycurgo",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Cinq amis. Cinq vies. D'innombrables espoirs. Patrick, Shiv, Rian, Oli et Conor ont grandi à Birmingham. Ils jouaient ensemble, séchaient les cours ensemble et rêvaient ensemble du futur. Aujourd'hui, ils ont trente ans et sont rattrapés par le quotidien. Seul Rian a quitté la ville et fait fortune à Londres. Quand il revient s’installer à...",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000022460.html"
+  },
+  {
+   "id": "275256",
+   "title": "Léo, le chant des océans",
+   "poster": "https://fr.web.img3.acsta.net/img/97/66/97666bf650063193c0d28528d50df967.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Reza Memari",
+   "cast": "",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Léo, jeune baleine à bosse, rêve de trouver sa voix pour suivre la destinée de son père, dont le chant magique protégeait autrefois les fonds marins. Quand le redoutable Léviathan se réveille, seul Léo a le pouvoir de l’arrêter. Accompagné de ses amis Willy et Darya, il se lance dans une aventure extraordinaire à la recherche du chant...",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=275256.html"
+  },
+  {
+   "id": "319971",
+   "title": "Carmen, l’oiseau rebelle",
+   "poster": "https://fr.web.img3.acsta.net/img/99/f5/99f561c6fd04c19f09b4622b4b71ee5a.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Sébastien Laudenbach",
+   "cast": "Camélia Jordana, Milo Machado-Graner, Soumaye Bocoum",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=319971.html"
+  },
+  {
+   "id": "1000047461",
+   "title": "Route Algéricaine",
+   "poster": "https://fr.web.img6.acsta.net/img/b9/59/b959b138229fef2217754790d265380b.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Rabah Ameur-Zaïmeche",
+   "cast": "Slimane Dazi, Salim Ameur-Zaïmeche, Ameziane Alioui",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Slimane, un vieux routier fatigué et malade, et Smaïn, son rippeur, ont pour mission de convoyer une cargaison au fin fond du Sahara algérien. En route, ils se font violemment agresser et dérober leur camion. Anna, une jeune chercheuse universitaire, et Sofiane, son compagnon de voyage, découvrent bientôt les deux hommes agonisants et leur...",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000047461.html"
+  },
+  {
+   "id": "1000050663",
+   "title": "Le Facteur Humain",
+   "poster": "https://fr.web.img6.acsta.net/img/84/13/8413008ff19b8207660477e6abeed047.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Nicolas Saada",
+   "cast": "Stéphane Bak, Mathilde Ollivier, Grégoire Colin",
+   "press": null,
+   "spectators": null,
+   "synopsis": "",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000050663.html"
+  },
+  {
+   "id": "1000028361",
+   "title": "Classe Libre",
+   "poster": "https://fr.web.img5.acsta.net/img/95/39/9539dda44514f15fb62f43c906f9f799.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Ambroise Sabbagh",
+   "cast": "",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Ils ont une vingtaine d’années et veulent devenir acteurs. Pendant deux ans, seize apprentis comédiens ont joué, ri et douté ensemble. Maintenant, ils préparent leur dernier spectacle avant de se lancer dans l'inconnu, rêvant du même destin que leurs prédécesseurs.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000028361.html"
+  },
+  {
+   "id": "309190",
+   "title": "Six mois dans la maison rose et bleue",
+   "poster": "https://fr.web.img6.acsta.net/img/a1/09/a109c0328321f69e9a6db319d948c9c5.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Bruno Santamaría Razo",
+   "cast": "Jade Reyes, Sofía Espinosa, Gabino Rodriguez",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Mexico, début des années 90. Bruno grandit dans une famille joyeuse et insouciante. Le jour de ses onze ans, il apprend que son père est malade. Trente ans plus tard, Bruno filme. Il cherche à se souvenir de ces six mois dans la maison rose et bleue de son enfance.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=309190.html"
+  },
+  {
+   "id": "1000053016",
+   "title": "Là où l'herbe est plus verte",
+   "poster": "https://fr.web.img6.acsta.net/img/63/4c/634c5b95768e69016fdf52008e9352d1.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Coco Tassel",
+   "cast": "",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Sylvain est un agriculteur qui considère le bio comme un retour en arrière.En nous immergeant dans son quotidien, celui d’un homme confronté aux transformations de son métier, le film cherche à le comprendre.Il raconte non sans poésie la complexité et les contradictions du monde rural.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000053016.html"
+  },
+  {
+   "id": "1000032465",
+   "title": "Linka Linka",
+   "poster": "https://fr.web.img4.acsta.net/img/1f/54/1f548f76476186febaf5de7554e07706.jpg",
+   "date": "2026-12-16",
+   "runtime": 0,
+   "genres": "",
+   "director": "Kangdrun",
+   "cast": "Dechen Banzom, Tsekyi Metok, Tsering Yangkyi",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Une réalisatrice revient à Lhassa pour tourner un film sur son enfance. Le temps d’une nuit, entre disputes avec son père et rencontre avec la jeune femme qui a inspiré son personnage, l’été oublié de sa mémoire refait surface.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000032465.html"
+  },
+  {
+   "id": "1000055368",
+   "title": "Love Bite",
+   "poster": "https://fr.web.img6.acsta.net/img/ab/02/ab02769bceb671f377c8e02bb377bfd6.jpg",
+   "date": "2026-12-18",
+   "runtime": 0,
+   "genres": "",
+   "director": "Selvin Raj Xavier",
+   "cast": "Bjorn Surrao, Santhanam, Adithya Kathir",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Quand des phénomènes surnaturels s'abattent sur leur quotidien et que les morts reviennent à la vie, des gens ordinaires doivent s'unir pour survivre. Une comédie horrifique aussi drôle qu'effrayante.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000055368.html"
+  },
+  {
+   "id": "1000056620",
+   "title": "Les 24h du Mans 2026",
+   "poster": "https://fr.web.img3.acsta.net/img/bb/31/bb313936ee3502570a370fbf1625c68c.jpg",
+   "date": "2026-12-18",
+   "runtime": 0,
+   "genres": "",
+   "director": "Christophe Hanquet, Julien Coibion",
+   "cast": "",
+   "press": null,
+   "spectators": null,
+   "synopsis": "Plongez au cœur de la 94e édition des 24 Heures du Mans, troisième manche du Championnat du monde d’Endurance FIA WEC. Parties loin sur la grille, les Toyota adoptent une stratégie audacieuse qui leur permet de remonter dans la hiérarchie.",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000056620.html"
   },
   {
    "id": "274111",
@@ -1240,6 +1285,20 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000022651.html"
   },
   {
+   "id": "1000004507",
+   "title": "Angry Birds - La grande envolée",
+   "poster": "https://fr.web.img3.acsta.net/img/ab/52/ab526f846201e888649223195b50d77d.jpg",
+   "date": "2026-12-23",
+   "runtime": 98,
+   "genres": "Animation, Aventure, Comédie",
+   "director": "John Rice",
+   "cast": "Jason Sudeikis, Josh Gad, Rachel Bloom",
+   "press": null,
+   "spectators": null,
+   "synopsis": "En cette période de fêtes de fin d’année, un Angry Bird va devoir relever son plus grand défi : survivre à la paternité… tout en sauvant le monde !",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000004507.html"
+  },
+  {
    "id": "1000051707",
    "title": "You Can See Everything",
    "poster": "https://fr.web.img2.acsta.net/img/b4/56/b45682ba461782651cb4202b9a1c41f6.jpg",
@@ -1252,20 +1311,6 @@
    "spectators": null,
    "synopsis": "Trente-quatre jours avant son incarcération, la célèbre fondatrice de Theranos, Elizabeth Holmes, invite une équipe de tournage sceptique à documenter ses moindres faits et gestes. Ce qui commence comme un portrait intime devient un voyage époustouflant de trois ans.",
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000051707.html"
-  },
-  {
-   "id": "1000026193",
-   "title": "Les Cœurs affamés",
-   "poster": "https://fr.web.img3.acsta.net/img/91/ab/91abe5e588536a8e640791f469a3032a.jpg",
-   "date": "2026-12-30",
-   "runtime": 103,
-   "genres": "Comédie, Romance",
-   "director": "Nanni Moretti",
-   "cast": "Louis Garrel, Jasmine Trinca, Angela Finocchiaro",
-   "press": null,
-   "spectators": null,
-   "synopsis": "En plein match de tennis, Matteo voit surgir une inconnue en robe de mariée. Elle échange quelques balles avec lui, puis disparait aussi soudainement qu’elle est apparue.Matteo n’arrive pas à oublier cette brève et improbable rencontre.Pendant sept ans, leurs vies suivent des trajectoires parallèles. Ils se frôlent, se croisent mais leurs cœurs affamés ne sont pas apaisés.Jusqu’au jour où le destin les réunit à nouveau…",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000026193.html"
   },
   {
    "id": "1000028341",
@@ -1296,32 +1341,18 @@
    "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000024109.html"
   },
   {
-   "id": "1000024561",
-   "title": "The Take",
-   "poster": "https://fr.web.img6.acsta.net/commons/v9/common/empty/empty_portrait.png",
-   "date": "2027-01-15",
-   "runtime": 0,
-   "genres": "",
-   "director": "Fernando Meirelles",
-   "cast": "Denzel Washington, Robert Pattinson, Daisy Edgar-Jones",
+   "id": "1000034048",
+   "title": "7h40 ce matin-là",
+   "poster": "https://fr.web.img5.acsta.net/img/ef/62/ef6203c4da58607d4eff5413af9d516e.jpg",
+   "date": "2027-01-20",
+   "runtime": 115,
+   "genres": "Comédie dramatique",
+   "director": "Nicole Garcia",
+   "cast": "Marion Cotillard, Théodore Pellerin, Artus",
    "press": null,
    "spectators": null,
-   "synopsis": "Un agent de sécurité de banque, un caissier et un maître voleur sont pris dans un jeu mortel d'escroqueries et de trahisons.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000024561.html"
-  },
-  {
-   "id": "1000026607",
-   "title": "Mystik",
-   "poster": "https://fr.web.img6.acsta.net/img/4a/39/4a3994a03e2e35c28deccc76f826d3e1.jpg",
-   "date": "2027-02-17",
-   "runtime": 0,
-   "genres": "",
-   "director": "Azedine Kasri, Raphaël Quenard",
-   "cast": "Raphaël Quenard, François Cluzet, Magalie Lépine Blondeau",
-   "press": null,
-   "spectators": null,
-   "synopsis": "Lionel est policier municipal à Casseneuil, petit village du Lot-et-Garonne. Moqué par les siens, il rêve d’être aimé pour ce qu’il est. Lorsque son amour d'enfance Angèle, devenue star d’une émission de télévision qu’elle anime avec son chat Mystik, revient pour une soirée en son hommage, Lionel retombe amoureux. Pour gagner du temps afin de la séduire, Lionel s'embarque dans un projet aventureux : kidnapper Mystik.",
-   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000026607.html"
+   "synopsis": "Automne 2011. Un matin, une femme arrive en lisière d’une ville de la Drôme. Un centre commercial, un garage, une cafétéria où elle se fait engager comme serveuse. Alice a passé vingt ans au Québec, c’est ce qu’elle dit. Dans un garage voisin, elle se lie avec un jeune mécano de vingt-cinq ans, Milo. Sans rien dire d’elle, elle se rapproche de lui, observe sa vie et ses liens troubles avec la jeunesse dorée d’un proche manoir. Milo est en quête de quelque chose, Alice aussi…",
+   "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000034048.html"
   },
   {
    "id": "326985",
@@ -1367,92 +1398,31 @@
   }
  ],
  "seances": {
-  "1000024810": [
+  "1000022811": [
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T20:45",
+    "start": "2026-12-11T19:30",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000024810&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=20:45&code=PMR; 2D; Avant Premiere equipe; VO; "
-   },
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022811&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:30&code=PMR; 2D; Avant Premiere equipe; VO; "
+   }
+  ],
+  "1000002678": [
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T20:55",
+    "start": "2026-12-11T20:30",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000024810&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=20:55&code=PMR; 2D; Avant Premiere equipe; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000002678&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=20:30&code=PMR; 2D; Avant Premiere; VO; "
    }
   ],
   "1000018371": [
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T10:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=10:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=12:15&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:15&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T18:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=18:15&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:15&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:00",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -1466,7 +1436,7 @@
     "cinemaId": "C0159",
     "start": "2026-12-11T12:15",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=12:15&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=12:15&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -1480,7 +1450,7 @@
     "cinemaId": "C0159",
     "start": "2026-12-11T15:15",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=15:15&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=15:15&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -1494,7 +1464,7 @@
     "cinemaId": "C0159",
     "start": "2026-12-11T18:15",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=18:15&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=18:15&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -1508,7 +1478,7 @@
     "cinemaId": "C0159",
     "start": "2026-12-11T21:15",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:15&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018371&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:15&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -1767,86 +1737,44 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:35",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:35&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=14:10&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:45&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:20&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:50&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:00",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T11:35",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:35&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:35&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T14:10",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=14:10&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=14:10&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T16:45",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=16:45&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=16:45&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T19:20",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=19:20&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=19:20&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T21:50",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:50&code=SME; AUDIO; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000033622&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:50&code=SME; AUDIO; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -2018,41 +1946,6 @@
    }
   ],
   "296439": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.296439&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; apd10a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:50",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.296439&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:50&code=SME; AUDIO; apd10a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.296439&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:40&code=SME; AUDIO; apd10a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.296439&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=17:30&code=SME; AUDIO; apd10a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T20:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.296439&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=20:25&code=SME; AUDIO; apd10a; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -2230,48 +2123,6 @@
    }
   ],
   "204864": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:40&code=SME; AUDIO; apd06a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=12:05&code=SME; AUDIO; apd06a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:30&code=SME; AUDIO; apd06a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:55",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:55&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:20&code=SME; AUDIO; apd06a; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.204864&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=21:45&code=SME; AUDIO; apd06a; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -2487,30 +2338,16 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T13:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=13:30&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T13:30",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=13:30&code=PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=13:30&code=2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T19:00",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:00&code=PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:00&code=2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -2569,72 +2406,7 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.229490&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=19:00&code=PMR; 2D; VO; "
    }
   ],
-  "58525": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.58525&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:15&code=2D; VO; "
-   }
-  ],
   "1000031164": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T10:50",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=10:50&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=12:45&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:40&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:35&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T18:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=18:30&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T20:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=20:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031164&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=22:20&code=PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -2920,48 +2692,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:30&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:35&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:10&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=21:45&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:00",
     "version": "VO",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.298024&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
@@ -3174,48 +2904,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:25&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:40&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:20&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:55",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=21:55&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:00",
     "version": "VO",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
@@ -3424,42 +3112,107 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000036932&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=21:55&code=SME; AUDIO; PMR; 2D; VO; "
    }
   ],
+  "314882": [
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T14:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T19:05",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T14:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T19:05",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T14:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T19:05",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T14:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T19:05",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T14:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
+   }
+  ],
   "1000043822": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:10&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=13:20&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=15:30&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=17:40&code=SME; AUDIO; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -3692,211 +3445,48 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000043822&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=22:00&code=SME; AUDIO; PMR; 2D; VO; "
    }
   ],
-  "314882": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T19:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T19:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T19:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T19:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=19:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=09:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T14:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.314882&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=14:00&code=SME; AUDIO; PMR; 2D; VO; "
-   }
-  ],
   "1000014559": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:05&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:40&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:15&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:50",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:50&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:30&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=22:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T09:05",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:05&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:05&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T11:40",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=11:40&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=11:40&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T14:15",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:15&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:15&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T16:50",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=16:50&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=16:50&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T19:30",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:30&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:30&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T22:00",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=22:00&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000014559&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=22:00&code=SME; AUDIO; 2D; VO; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -4071,27 +3661,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:05",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.321790&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:05&code=SME; AUDIO; apd08a; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.321790&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=14:10&code=SME; AUDIO; apd08a; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.321790&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:20&code=SME; AUDIO; apd08a; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:05",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.321790&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:05&code=SME; AUDIO; apd08a; 2D; VF; "
@@ -4199,37 +3768,9 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:10&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:05",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=12:05&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:10&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=22:15&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:10",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:10&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000044336&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:10&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -4352,55 +3893,6 @@
    }
   ],
   "1000038378": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:15&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:20&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:25&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:35",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:35&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:40&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000038378&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:45&code=SME; AUDIO; PMR; 2D; VF; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -4651,55 +4143,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:15&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:20&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:30&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:40&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:50&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T20:00",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=20:00&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=22:15&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:15",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.316136&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:15&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
@@ -4944,55 +4387,6 @@
    }
   ],
   "302095": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:20&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:25&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:30&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:35",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:35&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:40&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:45&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.302095&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:50&code=SME; AUDIO; PMR; 2D; VF; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -5243,48 +4637,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:20&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:45&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=14:15&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:45&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:15&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:40&code=PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:20",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:20&code=PMR; 2D; VF; "
@@ -5493,226 +4845,7 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000031015&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261215&perft=21:40&code=PMR; 2D; VF; "
    }
   ],
-  "312651": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:20&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:45&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:10&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:35&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T09:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:35&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T12:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=12:10&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T14:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:40&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T17:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=17:10&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T09:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=09:20&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T11:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=11:45&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T14:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=14:10&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=16:35&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T19:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=19:00&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T21:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=21:25&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=09:00&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T11:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=11:20&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T16:50",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=16:50&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T22:05",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=22:05&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T09:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=09:20&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T11:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=11:45&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T14:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=14:10&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=16:35&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T19:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=19:00&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T21:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=21:25&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T09:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=09:20&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T11:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=11:45&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T14:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=14:10&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T16:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=16:35&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
-   }
-  ],
   "1000039483": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000039483&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:25&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000039483&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=14:10&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:00",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000039483&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:00&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -5823,100 +4956,51 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:30",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:35",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:35&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:40&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:45&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:50&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:30",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:30&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T11:30",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:30&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T13:30",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=13:30&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=13:30&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T15:35",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=15:35&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=15:35&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T17:40",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=17:40&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=17:40&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T19:45",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=19:45&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=19:45&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T21:50",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:50&code=SME; AUDIO; apd06a; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:50&code=SME; AUDIO; apd06a; PMR; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -6115,56 +5199,177 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.313265&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261215&perft=21:50&code=SME; AUDIO; apd06a; 2D; VF; "
    }
   ],
+  "312651": [
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T09:35",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:35&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T12:10",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=12:10&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T14:40",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=14:40&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T17:10",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=17:10&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T09:20",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=09:20&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T11:45",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=11:45&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T14:10",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=14:10&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T16:35",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=16:35&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T19:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=19:00&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T21:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=21:25&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=09:00&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T11:20",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=11:20&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T16:50",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=16:50&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T22:05",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=22:05&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T09:20",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=09:20&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T11:45",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=11:45&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T14:10",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=14:10&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T16:35",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=16:35&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T19:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=19:00&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T21:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=21:25&code=SME; AUDIO; GRETA; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T09:20",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=09:20&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T11:45",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=11:45&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T14:10",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=14:10&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T16:35",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312651&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=16:35&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
+   }
+  ],
   "1000022995": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:40&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:45&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=13:50&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:55",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:55&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T18:00",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=18:00&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T20:05",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=20:05&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022995&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=22:10&code=SME; AUDIO; PMR; 2D; VF; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -6415,48 +5620,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T09:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=09:45&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:05",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=12:05&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=14:25&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:50",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:50&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=19:15&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:35",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:35&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T09:45",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000027620&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=09:45&code=SME; AUDIO; PMR; 2D; VF; "
@@ -6666,48 +5829,6 @@
    }
   ],
   "312529": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T09:50",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=09:50&code=SME; AUDIO; GRETA; apd06a; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=12:20&code=SME; AUDIO; GRETA; apd06a; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:45&code=SME; AUDIO; GRETA; apd06a; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=17:10&code=SME; AUDIO; GRETA; apd06a; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:35&code=SME; AUDIO; GRETA; apd06a; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T22:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.312529&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=22:00&code=SME; AUDIO; GRETA; apd06a; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -6923,27 +6044,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T10:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000017168&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=10:10&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T15:55",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000017168&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=15:55&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000017168&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:45&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T10:10",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000017168&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=10:10&code=SME; AUDIO; PMR; 2D; VF; "
@@ -7041,34 +6141,6 @@
    }
   ],
   "1000004528": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T10:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000004528&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=10:15&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000004528&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=13:35&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:55",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000004528&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:55&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T20:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000004528&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=20:15&code=SME; AUDIO; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -7211,41 +6283,6 @@
    }
   ],
   "1000021740": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T10:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000021740&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=10:30&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T13:20",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000021740&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=13:20&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000021740&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:10&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T19:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000021740&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=19:00&code=SME; AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000021740&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=21:45&code=SME; AUDIO; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -7426,27 +6463,6 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T11:10",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.318225&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:10&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:20",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.318225&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:20&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.318225&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:25&code=SME; AUDIO; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T11:10",
     "version": "VF",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.318225&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:10&code=SME; AUDIO; 2D; VF; "
@@ -7554,44 +6570,23 @@
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T11:15",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=11:15&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:25",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=16:25&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:40",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=21:40&code=SME; AUDIO; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
     "start": "2026-12-11T11:15",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:15&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=11:15&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T16:25",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=16:25&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=16:25&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
     "start": "2026-12-11T21:40",
     "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:40&code=SME; AUDIO; PMR; 2D; VF; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Localization.Version.French,Format.Projection.Digital&perfd=20261211&perft=21:40&code=SME; AUDIO; 2D; VF; "
    },
    {
     "cinema": "UGC Ciné Cité Les Halles",
@@ -7678,163 +6673,7 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000028064&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261215&perft=21:40&code=SME; AUDIO; PMR; 2D; VF; "
    }
   ],
-  "1000037949": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=21:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=21:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-12T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=21:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=21:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-14T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=21:00&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T11:25",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=11:25&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T16:15",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=16:15&code=PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-15T21:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=21:00&code=PMR; 2D; VO; "
-   }
-  ],
   "1000016814": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:10",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000016814&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=12:10&code=AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T14:35",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000016814&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=14:35&code=AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T17:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000016814&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=17:00&code=AUDIO; PMR; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T09:00",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000016814&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=09:00&code=AUDIO; PMR; 2D; VO; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -8032,21 +6871,114 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000016814&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=21:50&code=AUDIO; PMR; 2D; VO; "
    }
   ],
+  "1000037949": [
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T11:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=11:25&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T16:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=16:15&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-11T21:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=21:00&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T11:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=11:25&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T16:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=16:15&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-12T21:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261212&perft=21:00&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T11:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=11:25&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T16:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=16:15&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T21:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=21:00&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T11:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=11:25&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T16:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=16:15&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-14T21:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261214&perft=21:00&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T11:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=11:25&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T16:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=16:15&code=PMR; 2D; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-15T21:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000037949&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=21:00&code=PMR; 2D; VO; "
+   }
+  ],
   "1000018384": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T12:55",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018384&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=12:55&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-10T18:45",
-    "version": "VF",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018384&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261210&perft=18:45&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
-   },
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -8111,14 +7043,23 @@
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018384&tags=Showtime.Accessibility.Accessible,Localization.Version.French,Format.Projection.Digital&perfd=20261215&perft=13:00&code=SME; AUDIO; GRETA; PMR; 2D; VF; "
    }
   ],
-  "1000018854": [
+  "1000055612": [
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
-    "start": "2026-12-10T22:20",
+    "start": "2026-12-11T19:40",
     "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018854&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261210&perft=22:20&code=SME; AUDIO; PMR; 2D; VO; "
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000055612&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:40&code=SME; AUDIO; GRETA; PMR; 2D; VO; "
    },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-13T13:45",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000055612&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=13:45&code=SME; AUDIO; GRETA; 2D; VO; "
+   }
+  ],
+  "1000018854": [
    {
     "cinema": "UGC Ciné Cité Les Halles",
     "cinemaId": "C0159",
@@ -8153,40 +7094,6 @@
     "start": "2026-12-15T22:20",
     "version": "VO",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000018854&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261215&perft=22:20&code=SME; AUDIO; 2D; VO; "
-   }
-  ],
-  "1000022811": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T19:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000022811&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:30&code=PMR; 2D; Avant Premiere equipe; VO; "
-   }
-  ],
-  "1000002678": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T20:30",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000002678&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=20:30&code=PMR; 2D; Avant Premiere; VO; "
-   }
-  ],
-  "1000055612": [
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-11T19:40",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000055612&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261211&perft=19:40&code=SME; AUDIO; GRETA; 2D; VO; "
-   },
-   {
-    "cinema": "UGC Ciné Cité Les Halles",
-    "cinemaId": "C0159",
-    "start": "2026-12-13T13:45",
-    "version": "VO",
-    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.1000055612&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261213&perft=13:45&code=SME; AUDIO; GRETA; 2D; VO; "
    }
   ],
   "1000056086": [
@@ -8282,6 +7189,69 @@
     "start": "2026-12-16T21:30",
     "version": "VO",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261216&perft=21:30&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T08:45",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=08:45&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T10:30",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=10:30&code=SME; AUDIO; GRETA; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T11:50",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=11:50&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T13:40",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=13:40&code=SME; AUDIO; GRETA; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T15:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=15:00&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T17:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=17:00&code=SME; AUDIO; GRETA; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T18:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=18:15&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T20:15",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=20:15&code=SME; AUDIO; GRETA; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T21:30",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.324508&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=21:30&code=SME; AUDIO; GRETA; PMR; 2D; Prevente; VO; "
    }
   ],
   "269068": [
@@ -8403,6 +7373,83 @@
     "start": "2026-12-16T21:30",
     "version": "VO",
     "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261216&perft=21:30&code=PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T09:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=09:00&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T10:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=10:00&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T12:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=12:25&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T13:25",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=13:25&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T14:30",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=14:30&code=PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T16:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=16:00&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T17:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=17:00&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T18:00",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=18:00&code=PMR; 2D; Prevente; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T19:30",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=19:30&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T20:35",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Auditorium.Experience.InfinityVision,Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=20:35&code=PMR; 2D; Infinity Vision; VO; "
+   },
+   {
+    "cinema": "UGC Ciné Cité Les Halles",
+    "cinemaId": "C0159",
+    "start": "2026-12-17T21:30",
+    "version": "VO",
+    "resa": "https://relay.mvtx.us/ticketing/dbz?code_theater=C0159&gid_entity=movie.movie._.269068&tags=Showtime.Accessibility.Accessible,Localization.Subtitle.French,Localization.Version.Original,Format.Projection.Digital&perfd=20261217&perft=21:30&code=PMR; 2D; Prevente; VO; "
    }
   ]
  }
